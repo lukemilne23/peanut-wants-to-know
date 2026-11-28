@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peanut Wants to Know: The Open Book</title>
+<meta name="description" content="Ten rhyming picture books for ages 2 to 5, written by a dad for his daughter. Turn the pages and meet Peanut.">
+<link rel="icon" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* The Open Book: the site is a picture book on a table. One spread at a time on big screens,
+   one page at a time on phones. Palette from the books (D65): navy storyteller, pink Peanut, cream paper. */
+:root {
+  --paper: #FBF3E2;
+  --paper-2: #F4E7CB;
+  --ink: #1B3A5C;
+  --pink: #D6336C;
+  --pink-soft: #FF9EC0;
+  --sea: #1F6F8B;
+  --table: #12283F;
+  --display: "Fredoka", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+  --body: "Andika", "Segoe UI", Arial, sans-serif;
+  --pg: 520px;              /* one page's edge, set by script to fit the screen */
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: radial-gradient(ellipse at 50% 40%, #1E4266 0%, var(--table) 70%);
+  color: var(--ink); font-family: var(--body); overflow: hidden;
+  display: flex; flex-direction: column;
+}
+button { font: inherit; }
+:focus-visible { outline: 3px solid var(--pink-soft); outline-offset: 3px; border-radius: 8px; }
+
+/* Top bar */
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; color: var(--paper); }
+.bar .brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 600; font-size: 1.15rem; letter-spacing: .01em; }
+.bar .brand img { width: 34px; height: 34px; border-radius: 50%; background: #fff; }
+.bar .tools { display: flex; gap: 8px; align-items: center; }
+.chipbtn { background: rgba(251,243,226,.12); color: var(--paper); border: 1.5px solid rgba(251,243,226,.35); border-radius: 999px; padding: 7px 16px; cursor: pointer; font-family: var(--display); font-weight: 500; }
+.chipbtn:hover { background: var(--pink); border-color: var(--pink); }
+
+/* Stage and book */
+.stage { flex: 1; display: flex; align-items: center; justify-content: center; position: relative; min-height: 0; padding: 0 12px; }
+.book { display: flex; position: relative; }
+.page { box-shadow: 0 24px 40px rgba(0,0,0,.4); }
+.page {
+  width: var(--pg); height: var(--pg); background: var(--paper); position: relative; overflow: hidden;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.book.two .page:first-child { border-radius: 10px 2px 2px 10px; }
+.book.two .page:last-child { border-radius: 2px 10px 10px 2px; }
+.book.one .page { border-radius: 10px; }
+/* the gutter: a soft fold where the pages meet */
+.book.two::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 46px; transform: translateX(-50%); pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(27,58,92,.16) 46%, rgba(27,58,92,.28) 50%, rgba(27,58,92,.16) 54%, transparent); }
+.page.blank { background: transparent; box-shadow: none; }
+.book.two .page.blank { visibility: hidden; }
+
+/* turning */
+@media (prefers-reduced-motion: no-preference) {
+  .book.turn-fwd .page:last-child { animation: turnF .45s ease both; transform-origin: left center; }
+  .book.turn-back .page:first-child { animation: turnB .45s ease both; transform-origin: right center; }
+  .book.one.turn-fwd .page, .book.one.turn-back .page { animation: slide .35s ease both; }
+}
+@keyframes turnF { from { transform: perspective(1600px) rotateY(-28deg); filter: brightness(.88); } to { transform: none; } }
+@keyframes turnB { from { transform: perspective(1600px) rotateY(28deg); filter: brightness(.88); } to { transform: none; } }
+@keyframes slide { from { opacity: .3; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+
+/* corner arrows */
+.turn { position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; border: 0; cursor: pointer;
+  background: var(--paper); color: var(--ink); font-size: 1.6rem; font-family: var(--display); box-shadow: 0 6px 18px rgba(0,0,0,.3); }
+.turn:hover { background: var(--pink); color: #fff; }
+.turn[disabled] { opacity: 0; pointer-events: none; }
+.turn.prev { left: 14px; } .turn.next { right: 14px; }
+
+.count { display: none; }
+.phone-nav { display: contents; }
+.foot { display: flex; justify-content: center; align-items: center; gap: 14px; padding: 10px 18px 14px; color: rgba(251,243,226,.8); font-family: var(--display); font-size: .95rem; }
+.dots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; max-width: 70vw; }
+.dots button { width: 9px; height: 9px; border-radius: 50%; border: 0; padding: 0; background: rgba(251,243,226,.3); cursor: pointer; }
+.dots button.on { background: var(--pink-soft); transform: scale(1.3); }
+
+/* ---------- page content, sized to the page ---------- */
+.pad { position: absolute; inset: 0; padding: calc(var(--pg) * .08); display: flex; flex-direction: column; overflow-y: auto; }
+.t-body { font-size: max(14px, calc(var(--pg) * .029)); line-height: 1.6; }
+.t-body p { margin: 0 0 .8em; }
+.kick { font-family: var(--display); font-weight: 500; color: var(--sea); font-size: max(12px, calc(var(--pg) * .026)); letter-spacing: .02em; margin: 0 0 .3em; }
+h1, h2, h3 { font-family: var(--display); margin: 0 0 .4em; line-height: 1.12; text-wrap: balance; }
+h2 { font-size: max(22px, calc(var(--pg) * .062)); font-weight: 600; }
+h3 { font-size: max(17px, calc(var(--pg) * .04)); font-weight: 600; }
+.running { position: absolute; left: 0; right: 0; bottom: calc(var(--pg) * .03); text-align: center; font-family: var(--display); font-size: max(11px, calc(var(--pg) * .022)); color: rgba(27,58,92,.55); }
+
+/* cover */
+.cover { justify-content: center; align-items: center; text-align: center; gap: calc(var(--pg) * .02);
+  background: radial-gradient(circle at 50% 38%, #fff8ea 0%, var(--paper) 55%, var(--paper-2) 100%); }
+.cover .wm { width: 78%; mix-blend-mode: multiply; }
+.cover .tag { font-family: var(--display); font-weight: 500; font-size: max(15px, calc(var(--pg) * .038)); color: var(--ink); margin: 0; }
+.cover .refrain { font-family: var(--display); font-weight: 600; color: var(--pink); font-size: max(17px, calc(var(--pg) * .046)); margin: .4em 0 0; }
+.cover .by { font-size: max(13px, calc(var(--pg) * .028)); margin-top: .6em; }
+.cover .hint { position: absolute; bottom: calc(var(--pg) * .05); left: 0; right: 0; font-family: var(--display); color: var(--sea); font-size: max(12px, calc(var(--pg) * .026)); }
+@media (prefers-reduced-motion: no-preference) { .cover .hint { animation: nudge 1.8s ease-in-out infinite; } }
+@keyframes nudge { 50% { transform: translateX(8px); } }
+
+/* note */
+.note h2 { color: var(--pink); text-align: center; }
+.note .ic { width: calc(var(--pg) * .13); margin: 0 auto calc(var(--pg) * .015); mix-blend-mode: multiply; }
+.note .sig { font-family: var(--display); font-weight: 600; color: var(--pink); text-align: center; margin-top: auto; }
+.note .sig span { display: block; color: var(--ink); font-weight: 500; }
+
+/* contents */
+.toc .set { margin-bottom: calc(var(--pg) * .014); }
+.toc h2 { font-size: max(18px, calc(var(--pg) * .046)); }
+.toc .set h3 { font-size: max(13px, calc(var(--pg) * .027)); margin: 0 0 .25em; border-left: 5px solid var(--c); padding-left: .5em; }
+.toc ol { list-style: none; margin: 0; padding: 0 0 0 calc(5px + .5em); display: grid; gap: .1em; }
+.toc a { display: flex; justify-content: space-between; gap: 10px; color: var(--ink); text-decoration: none; font-size: max(12px, calc(var(--pg) * .024)); padding: .06em 0; border-bottom: 1px dotted rgba(27,58,92,.25); }
+.toc a:hover { color: var(--pink); }
+.toc a .who { color: var(--sea); font-size: .85em; white-space: nowrap; }
+
+/* full-bleed art pages */
+.art img.full { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.verse { position: absolute; top: calc(var(--pg) * .045); left: calc(var(--pg) * .045); right: calc(var(--pg) * .045);
+  font-family: var(--display); font-weight: 600; font-size: max(13px, calc(var(--pg) * .036)); line-height: 1.38; color: var(--ink);
+  background: rgba(251,243,226,.86); backdrop-filter: blur(3px); border-radius: calc(var(--pg) * .03); padding: calc(var(--pg) * .03) calc(var(--pg) * .035);
+  box-shadow: 0 4px 16px rgba(27,58,92,.14); text-align: center; }
+.verse .pk { color: var(--pink); }
+.verse .cheer { font-weight: 700; }
+.verse.dark { background: rgba(14,30,60,.72); color: var(--paper); }
+.verse.dark .pk { color: var(--pink-soft); }
+.where { position: absolute; bottom: calc(var(--pg) * .03); right: calc(var(--pg) * .035); background: rgba(27,58,92,.75); color: var(--paper);
+  font-family: var(--display); font-size: max(11px, calc(var(--pg) * .022)); padding: .2em .8em; border-radius: 999px; }
+
+/* book cover page */
+.bc { padding: calc(var(--pg) * .06); display: flex; align-items: center; justify-content: center; position: absolute; inset: 0; background: var(--paper-2); }
+.bc img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px; box-shadow: 0 10px 26px rgba(27,58,92,.3); }
+.card { width: 100%; aspect-ratio: 1; border-radius: 10px; background: var(--c); color: var(--paper); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6em; text-align: center; padding: 8%;
+  background-image: radial-gradient(circle at 30% 20%, rgba(255,255,255,.16), transparent 55%), radial-gradient(circle at 80% 90%, rgba(0,0,0,.18), transparent 50%); box-shadow: 0 10px 26px rgba(27,58,92,.3); }
+.card img { width: 30%; border-radius: 50%; background: #fff; }
+.card .ct { font-family: var(--display); font-weight: 600; font-size: max(18px, calc(var(--pg) * .06)); line-height: 1.1; }
+.card .cb { font-size: max(12px, calc(var(--pg) * .026)); opacity: .85; }
+
+/* details */
+.badge { display: inline-block; background: var(--pink); color: #fff; padding: .1em .8em; border-radius: 999px; font-family: var(--display); font-weight: 600; font-size: .85em; }
+.chip { display: inline-block; font-family: var(--display); font-weight: 500; font-size: .8em; padding: .1em .7em; border-radius: 999px; }
+.chip.ready { background: #E4F1DA; color: #2F5E22; } .chip.making { background: #FFF0C9; color: #6B4A06; }
+.shout { font-family: var(--display); font-weight: 600; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: .15em 1em; margin: .4em 0 1em; font-size: .92em; }
+.facts dt { font-family: var(--display); font-weight: 600; } .facts dd { margin: 0; }
+.buy { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.btn { display: inline-block; font-family: var(--display); font-weight: 600; font-size: .9em; padding: .55em 1.1em; border-radius: 999px; border: 2px solid var(--ink); background: var(--ink); color: var(--paper); text-decoration: none; cursor: pointer; }
+.btn.alt { background: transparent; color: var(--ink); }
+.btn:hover { background: var(--pink); border-color: var(--pink); color: #fff; }
+.btn[aria-disabled="true"] { background: var(--paper-2); border-color: var(--paper-2); color: #5b6b7c; cursor: default; }
+.soon { font-family: var(--display); font-weight: 500; color: var(--sea); margin-top: auto; }
+.compact .mini { width: 52%; margin: 0 0 .8em; }
+.compact .mini .card .ct { font-size: max(14px, calc(var(--pg) * .036)); }
+
+/* letters + back cover */
+form { display: grid; gap: .6em; margin-top: .4em; }
+label { font-family: var(--display); font-weight: 500; font-size: .9em; display: block; margin-bottom: .15em; }
+input[type=email], input[type=text] { width: 100%; font: inherit; color: var(--ink); background: #fffaf0; border: 2px solid #c9b994; border-radius: 12px; padding: .45em .7em; }
+.check { display: flex; gap: .5em; align-items: flex-start; font-size: .85em; }
+.check input { margin-top: .3em; }
+.msg { font-family: var(--display); color: var(--sea); min-height: 1.2em; font-size: .9em; }
+.back { background: var(--ink); color: var(--paper); }
+.back .pad { justify-content: space-between; }
+.back h2 { color: var(--paper); }
+.back a { color: var(--pink-soft); }
+.back .links { display: grid; gap: .35em; font-family: var(--display); }
+.back .fine { font-size: .8em; opacity: .8; }
+.back .ic { width: calc(var(--pg) * .16); border-radius: 50%; background: #fff; }
+
+/* contents overlay */
+.drawer { position: fixed; inset: 0; background: rgba(10,22,38,.6); display: none; align-items: center; justify-content: center; z-index: 20; padding: 16px; }
+.drawer.open { display: flex; }
+.drawer .sheet { background: var(--paper); border-radius: 16px; max-width: 560px; width: 100%; max-height: 86vh; overflow: auto; padding: 24px 26px; position: relative; }
+.drawer .close { position: absolute; top: 10px; right: 12px; border: 0; background: none; font-size: 1.6rem; cursor: pointer; color: var(--ink); }
+.drawer .sheet { --pg: 600px; }
+.drawer .sheet.privacy p { font-size: .95rem; }
+
+/* phones: one page at a time, pages may grow taller than square for text */
+@media (max-width: 899px), (max-aspect-ratio: 5/4) {
+  body { overflow: auto; }
+  .stage { padding: 0 12px; align-items: flex-start; }
+  .stage { flex-direction: column; align-items: center; }
+  .turn { position: static; transform: none; width: 50px; height: 50px; }
+  .turn[disabled] { opacity: .25; }
+  .phone-nav { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 14px; }
+  .book.one .page.text { height: auto; min-height: var(--pg); }
+  .book.one .page.text .pad { position: relative; inset: auto; min-height: var(--pg); }
+  .dots { display: none; }
+  .count { display: block !important; }
+  .bar .brand span { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><img src="images/logo-icon.jpg" alt=""><span>Peanut Wants to Know</span></div>
+  <div class="tools">
+    <button class="chipbtn" id="contentsBtn" aria-haspopup="dialog">Contents</button>
+  </div>
+</header>
+<main class="stage" aria-live="polite">
+  <div class="book" id="book"></div>
+  <div class="phone-nav">
+    <button class="turn prev" id="prev" aria-label="Previous page">&#8249;</button>
+    <button class="turn next" id="next" aria-label="Next page">&#8250;</button>
+  </div>
+</main>
+<footer class="foot"><div class="dots" id="dots" aria-label="Pages"></div><span class="count" id="count"></span></footer>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script>
+/*DATA*/
+
+/* Settings, as on the main site: paste each Amazon link when the book goes live. */
+const AMAZON = {}; // e.g. AMAZON.b1 = { au: "https://...", us: "https://..." }
+const SIGNUP_ENDPOINT = "";
+
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function coverHTML(b) {
+  if (b.hasCover) return `<img src="images/${b.id}-cover.jpg" alt="Front cover of ${esc(b.title)}" width="900" height="900">`;
+  return `<div class="card" style="--c:${b.colour}" role="img" aria-label="${esc(b.title)}, cover coming soon">
+    <img src="images/logo-icon.jpg" alt=""><span class="badge">${esc(b.lesson)}</span><span class="ct">${esc(b.title)}</span><span class="cb">by Peanut's Dad</span></div>`;
+}
+function chip(b) { return b.status === "ready" ? '<span class="chip ready">Finished</span>' : '<span class="chip making">In the making</span>'; }
+function buy(b) {
+  if (b.status !== "ready") return `<p class="soon">This one is still being made. Join the letters at the back of the book and I'll tell you when it's ready.</p>`;
+  const a = AMAZON[b.id] || {};
+  const one = (k, label) => a[k] ? `<a class="btn alt" href="${a[k]}" rel="noopener">Buy on ${label}</a>` : `<a class="btn alt" aria-disabled="true">Coming soon to ${label}</a>`;
+  return `<div class="buy">${one("au", "Amazon.com.au")}${one("us", "Amazon.com")}</div>`;
+}
+function running(b) { return `<div class="running">${esc(b.setName)} &middot; Book ${b.n}</div>`; }
+
+function pageHTML(p) {
+  if (!p) return { cls: "blank", html: "" };
+  const b = p.b ? DATA.books[p.b] : null;
+  switch (p.t) {
+    case "cover": return { cls: "text", html: `<div class="pad cover">
+        <img class="wm" src="images/logo-wordmark.jpg" alt="Peanut Wants to Know">
+        <p class="tag">Ten rhyming picture books for ages 2 to 5</p>
+        <p class="refrain">Who is that? I want to KNOW!</p>
+        <p class="by">by Peanut's Dad</p>
+        <p class="hint">Turn the page &rarr;</p></div>` };
+    case "note": return { cls: "text", html: `<div class="pad note t-body">
+        <img class="ic" src="images/logo-icon.jpg" alt="">
+        <p class="kick" style="text-align:center">At the back of every book</p>
+        <h2>A note from Peanut's Dad</h2>
+        ${DATA.note.map((x) => `<p>${x}</p>`).join("")}
+        <p class="sig">Peanut's Dad</p></div>` };
+    case "contents": return { cls: "text", html: `<div class="pad toc t-body" style="padding-top:calc(var(--pg)*.06);padding-bottom:calc(var(--pg)*.05)">${tocHTML()}</div>` };
+    case "bookcover": return { cls: "", html: `<div class="bc">${coverHTML(b)}</div>` };
+    case "details": return { cls: "text", html: `<div class="pad t-body">
+        <p class="kick">${esc(b.setName)}, Book ${b.n} ${chip(b)}</p>
+        <h2>${esc(b.title)}</h2>
+        <p>${esc(b.lead)}<br><span class="shout">${esc(b.shout)}</span></p>
+        <p>${esc(b.more)}</p>
+        <dl class="facts"><dt>Learning</dt><dd>${esc(b.lesson)}</dd><dt>Reading with</dt><dd>${esc(b.grownup.replace("with ", ""))}</dd><dt>Ages</dt><dd>2 to 5</dd></dl>
+        ${buy(b)}</div>${running(b)}` };
+    case "compact": return { cls: "text", html: `<div class="pad t-body compact">
+        <div class="mini">${coverHTML(b)}</div>
+        <p class="kick">${esc(b.setName)}, Book ${b.n} ${chip(b)}</p>
+        <h3>${esc(b.title)}</h3>
+        <p>${esc(b.lead)}<br><span class="shout">${esc(b.shout)}</span></p>
+        <p style="margin-top:auto"><span class="badge">${esc(b.lesson)}</span> &nbsp;${esc(b.grownup)}</p></div>` };
+    case "art": return { cls: "art", html: `<img class="full" src="images/${b.id}-page${p.n}.jpg" alt="A page from ${esc(b.title)}">
+        <div class="verse${p.dark ? " dark" : ""}">${p.lines.join("<br>")}</div>
+        <span class="where">${esc(b.title)} &middot; ${esc(p.where)}</span>` };
+    case "lastnote": return { cls: "text", html: `<div class="pad note t-body">
+        <p class="kick" style="text-align:center">From A Long Line of Love, Book 10</p>
+        <h2>The last note</h2>
+        ${DATA.lastNote.map((x) => `<p>${x}</p>`).join("")}
+        <p class="sig">Stay curious, and keep remembering.<span>Peanut's Dad</span></p></div>` };
+    case "letters": return { cls: "text", html: `<div class="pad t-body">
+        <p class="kick">Letters from Peanut's Dad</p>
+        <h2>Write to me, and I'll write back</h2>
+        <p>Now and then I'll send a short note: when a new book is ready, a free colouring page from the art, and a read-together idea. No more than once a month.</p>
+        <form id="signup" novalidate>
+          <div><label for="su-name">Your first name</label><input id="su-name" name="name" type="text" autocomplete="given-name"></div>
+          <div><label for="su-email">Email</label><input id="su-email" name="email" type="email" required autocomplete="email"></div>
+          <label class="check" for="su-ok"><input id="su-ok" type="checkbox" required> Yes, send me occasional emails. I can unsubscribe any time.</label>
+          <div><button class="btn" type="submit">Sign me up</button></div>
+          <p class="msg" role="status"></p>
+        </form></div>` };
+    case "read": return { cls: "text", html: `<div class="pad t-body">
+        <p class="kick">Read together</p>
+        <h2>Some small ideas for bedtime</h2>
+        <p><strong>Let them say the line.</strong> When you reach &ldquo;Who is that?&rdquo;, pause and let your little one finish it.</p>
+        <p><strong>Point before you read.</strong> Look at the picture first, then turn to the words.</p>
+        <p><strong>Hunt for the traces.</strong> You never see the grown-ups' faces, only a hand, big shoes or round sunglasses. Ask who they think it is.</p>
+        <p><strong>Say &ldquo;I don't know.&rdquo;</strong> You don't need the answers. Wonder out loud together.</p></div>` };
+    case "back": return { cls: "text back", html: `<div class="pad t-body">
+        <div><img class="ic" src="images/logo-icon.jpg" alt=""></div>
+        <div><h2>Thank you for reading with us</h2>
+        <p>Did your little one shout along with Peanut? I'd love to hear about it.<br>Email <strong>hello@peanutwantstoknow.com.au</strong></p></div>
+        <div class="links">
+          <a href="#contents" data-go="contents">Back to the contents</a>
+          <a href="#" data-privacy>Privacy</a>
+        </div>
+        <p class="fine">&copy; 2026 Peanut's Dad Books. Picture books by Peanut's Dad. Written in Australia.</p></div>` };
+  }
+}
+
+function tocHTML(inDrawer) {
+  const spreadOf = (id) => DATA.spreads.findIndex((s) => s.id === id || s.pages.some((p) => p && p.b === id));
+  const sets = DATA.sets.map((st) => {
+    const items = Object.values(DATA.books).filter((b) => b.set === st.id).map((b) =>
+      `<li><a href="#${spreadId(spreadOf(b.id))}" data-go="${spreadId(spreadOf(b.id))}"><span>${b.n}. ${esc(b.title)}</span><span class="who">${esc(b.grownup.replace("with ", ""))}</span></a></li>`).join("");
+    return `<div class="set" style="--c:${st.colour}"><h3>${esc(st.name)}</h3><ol>${items}</ol></div>`;
+  }).join("");
+  return `<p class="kick">Contents</p><h2${inDrawer ? ' id="drawerTitle"' : ""}>Ten books, three sets, and one to keep</h2>${sets}
+    <div class="set" style="--c:#1B3A5C"><ol>
+      <li><a href="#last-note" data-go="last-note"><span>The last note, and letters from Peanut's Dad</span><span class="who"></span></a></li>
+      <li><a href="#back" data-go="back"><span>Read together, and say hello</span><span class="who"></span></a></li></ol></div>`;
+}
+
+/* ---------- layout and paging ---------- */
+const bookEl = $("#book"), dots = $("#dots");
+const twoUp = () => matchMedia("(min-width: 900px) and (min-aspect-ratio: 5/4)").matches;
+let views = [], cur = 0;
+const spreadId = (i) => (DATA.spreads[i] || {}).id || "cover";
+
+function buildViews() {
+  views = [];
+  DATA.spreads.forEach((s, si) => {
+    if (twoUp()) views.push({ si, pages: s.pages });
+    else s.pages.forEach((p) => { if (p) views.push({ si, pages: [p] }); });
+  });
+}
+function size() {
+  const top = $(".bar").offsetHeight, foot = $(".foot").offsetHeight;
+  let pg;
+  if (twoUp()) pg = Math.min((innerHeight - top - foot - 30), (innerWidth - 170) / 2);
+  else pg = Math.min(innerWidth - 24, 640);
+  document.documentElement.style.setProperty("--pg", Math.max(260, Math.floor(pg)) + "px");
+}
+function render(dir) {
+  const v = views[cur];
+  bookEl.className = "book " + (v.pages.length === 2 ? "two" : "one") + (dir ? (dir > 0 ? " turn-fwd" : " turn-back") : "");
+  bookEl.innerHTML = v.pages.map((p) => { const r = pageHTML(p); return `<section class="page ${r.cls}">${r.html}</section>`; }).join("");
+  $("#prev").disabled = cur === 0;
+  $("#next").disabled = cur === views.length - 1;
+  dots.innerHTML = views.map((_, i) => `<button class="${i === cur ? "on" : ""}" aria-label="Go to page ${i + 1}" data-i="${i}"></button>`).join("");
+  $("#count").textContent = `Page ${cur + 1} of ${views.length}`;
+  const id = spreadId(v.si);
+  if (location.hash.slice(1) !== id) history.replaceState(null, "", "#" + id);
+  wire();
+}
+function go(i, dir) { if (i < 0 || i >= views.length || i === cur) return; cur = i; render(dir ?? 0); }
+function goSpread(id) {
+  const si = DATA.spreads.findIndex((s) => s.id === id);
+  if (si < 0) return;
+  const vi = views.findIndex((v) => v.si === si);
+  go(vi, vi > cur ? 1 : -1);
+}
+function wire() {
+  bookEl.querySelectorAll("[data-go]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); goSpread(a.dataset.go); }));
+  bookEl.querySelectorAll("[data-privacy]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); openPrivacy(); }));
+  const f = $("#signup");
+  if (f) f.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const m = f.querySelector(".msg");
+    if (!f.reportValidity()) return;
+    m.textContent = SIGNUP_ENDPOINT ? "Thanks! Check your inbox to confirm." : "This form isn't connected yet. It goes live with the website launch.";
+  });
+}
+$("#prev").onclick = () => go(cur - 1, -1);
+$("#next").onclick = () => go(cur + 1, 1);
+dots.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) go(+b.dataset.i, +b.dataset.i > cur ? 1 : -1); });
+addEventListener("keydown", (e) => {
+  if ($("#drawer").classList.contains("open")) { if (e.key === "Escape") closeDrawer(); return; }
+  if (e.target.closest("input, textarea")) return;
+  if (e.key === "ArrowRight") go(cur + 1, 1);
+  if (e.key === "ArrowLeft") go(cur - 1, -1);
+});
+let sx = null;
+bookEl.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
+bookEl.addEventListener("touchend", (e) => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); sx = null; });
+
+/* drawer: contents and privacy */
+function openDrawer(html) { $("#sheet").innerHTML = `<button class="close" aria-label="Close">&times;</button>` + html; $("#drawer").classList.add("open");
+  $("#sheet .close").onclick = closeDrawer; $("#sheet").querySelectorAll("[data-go]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); closeDrawer(); goSpread(a.dataset.go); })); $("#sheet .close").focus(); }
+function closeDrawer() { $("#drawer").classList.remove("open"); $("#sheet").classList.remove("privacy"); }
+$("#drawer").addEventListener("click", (e) => { if (e.target.id === "drawer") closeDrawer(); });
+$("#contentsBtn").onclick = () => openDrawer(`<div class="toc t-body">${tocHTML(true)}</div>`);
+function openPrivacy() {
+  $("#sheet").classList.add("privacy");
+  openDrawer(`<h2 id="drawerTitle">Privacy</h2>
+   <p>We only collect what we need to write back to you, we never sell it, and we never collect information about children.</p>
+   <p><strong>Letters from Peanut's Dad:</strong> your first name (optional) and email. <strong>Messages:</strong> whatever you choose to send us.</p>
+   <p>Our email service stores these details for us, and may keep them outside Australia. Every email has an unsubscribe link, and you can ask us to see, correct or delete your details at hello@peanutwantstoknow.com.au. You can also contact the Office of the Australian Information Commissioner at oaic.gov.au.</p>`);
+}
+
+/* start */
+function start(keepHash) {
+  const want = keepHash && location.hash.slice(1);
+  buildViews(); size();
+  cur = 0;
+  if (want) { const si = DATA.spreads.findIndex((s) => s.id === want); const vi = views.findIndex((v) => v.si === si); if (vi >= 0) cur = vi; }
+  render(0);
+}
+let mode = twoUp();
+addEventListener("resize", () => {
+  const id = spreadId(views[cur].si);
+  if (twoUp() !== mode) { mode = twoUp(); buildViews(); cur = Math.max(0, views.findIndex((v) => v.si === DATA.spreads.findIndex((s) => s.id === id))); }
+  size(); render(0);
+});
+addEventListener("hashchange", () => { const id = location.hash.slice(1); if (id && id !== spreadId(views[cur].si)) goSpread(id); });
+start(true);
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share Your Story | Peanut Wants to Know</title>
+<meta name="description" content="Tell Peanut's Dad about your family's reading moments, leave a review, or get in touch.">
+<link rel="canonical" href="https://peanutwantstoknow.com/share.html">
+<meta property="og:title" content="Share Your Story | Peanut Wants to Know">
+<meta property="og:description" content="Tell Peanut's Dad about your family's reading moments, leave a review, or get in touch.">
+<meta property="og:image" content="https://peanutwantstoknow.com/images/og-card.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Peanut Wants to Know, home">
+      <img class="wordmark" src="images/logo-wordmark.jpg" alt="Peanut Wants to Know" width="720" height="384">
+    </a>
+    <nav class="nav" aria-label="Main">
+<a href="index.html">Home</a>
+<a href="books.html">The Books</a>
+<a href="letter.html">A Note from Peanut's Dad</a>
+<a href="meet-peanut.html">Meet Peanut</a>
+<a href="read-together.html">Read Together</a>
+<a href="share.html" aria-current="page">Share Your Story</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head"><div class="wrap">
+  <h1>Share Your Story</h1>
+  <p class="lede">Did your little one shout along with Peanut? Find the grown-ups' traces? Want to read it again and again? I'd love to hear about it. Every message gets read, by me.</p>
+</div></section>
+
+<section><div class="wrap share-grid">
+  <form class="feedback-form" novalidate>
+    <div class="row">
+      <div class="field"><label for="fb-name">Your first name</label><input id="fb-name" name="name" type="text" required autocomplete="given-name"></div>
+      <div class="field"><label for="fb-town">Your town (optional)</label><input id="fb-town" name="town" type="text" autocomplete="address-level2"></div>
+    </div>
+    <div class="field"><label for="fb-email">Email, so I can reply</label><input id="fb-email" name="email" type="email" required autocomplete="email"></div>
+    <div class="field"><label for="fb-book">Which book?</label>
+      <select id="fb-book" name="book"><option value="">Choose a book</option><option value="Colours on the Reef">Colours on the Reef</option><option value="Out on Poppy's Boat">Out on Poppy's Boat</option><option value="The Rock Pool">The Rock Pool</option><option value="The Daintree Rainforest">The Daintree Rainforest</option><option value="Outback Camping">Outback Camping</option><option value="The Flower Farm">The Flower Farm</option><option value="More than one">More than one</option></select></div>
+    <div class="field"><label for="fb-msg">Your story</label><textarea id="fb-msg" name="message" rows="6" required></textarea></div>
+    <label class="check" for="fb-quote"><input id="fb-quote" name="may_quote" type="checkbox"> You can share my words on this website with my first name and town.</label>
+    <button class="btn" type="submit">Send to Peanut's Dad</button>
+    <p class="form-msg" role="status" aria-live="polite"></p>
+    <p class="fine">Please don't include your child's full name or photos. See our <a href="privacy.html">privacy policy</a>.</p>
+  </form>
+
+  <div>
+    <h2>From families</h2>
+    <div class="callout">
+      <p>The first families are reading now. With their permission, their stories will appear here.</p>
+    </div>
+    <h3>Leaving a review</h3>
+    <p>If a book found a place on your shelf, an honest review on Amazon helps other parents find it. It means a lot to a small, home-made series.</p>
+    <ul class="list"><li>Colours on the Reef: <a class="link-btn" data-review="b1">Review on Amazon</a></li><li>Out on Poppy's Boat: <a class="link-btn" data-review="b2">Review on Amazon</a></li><li>The Rock Pool: <a class="link-btn" data-review="b3">Review on Amazon</a></li><li>The Daintree Rainforest: <a class="link-btn" data-review="b4">Review on Amazon</a></li><li>Outback Camping: <a class="link-btn" data-review="b5">Review on Amazon</a></li><li>The Flower Farm: <a class="link-btn" data-review="b6">Review on Amazon</a></li></ul>
+    <h3>Anything else</h3>
+    <p>For schools, libraries and everything else, email <strong>hello@peanutwantstoknow.com</strong></p>
+  </div>
+</div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <p><strong>Peanut Wants to Know</strong><br>Picture books by Peanut's Dad, published by Peanut's Dad Books.</p>
+      <p class="fine">&copy; <span id="year">2026</span> Peanut's Dad Books. Written in Australia.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="books.html">The Books</a>
+      <a href="letter.html">A Note from Peanut's Dad</a>
+      <a href="share.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

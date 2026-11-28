@@ -6,6 +6,8 @@ import pathlib, shutil
 ROOT = pathlib.Path(__file__).parent
 SRC, DIST = ROOT / "src", ROOT / "docs"  # GitHub Pages publishes the docs folder
 SITE = "https://peanutwantstoknow.com"
+EMAIL = "luke@peanutwantstoknow.com"   # public contact address (28 Nov: luke@ for now)
+FORMS_LIVE = False  # 28 Nov: forms show "coming soon" until MailerLite and Formspree are set up
 
 NAV = [
     ("index.html", "Home"),
@@ -220,6 +222,21 @@ def buy_buttons(b, cls="btn alt"):
 def signup(heading="Letters from Peanut's Dad", text=None):
     text = text or ("Every now and then I'll send a short note: when a new book is ready, a free colouring page "
                     "from the art, and a read-together idea for the week. No more than once a month, and you can leave any time.")
+    if not FORMS_LIVE:
+        return f"""
+<section class="section"><div class="wrap">
+  <div class="signup">
+    <div>
+      <h2>{heading}</h2>
+      <p>{text}</p>
+    </div>
+    <div class="soon-card">
+      <span class="chip making">Coming soon</span>
+      <h3>The letters start soon</h3>
+      <p>Sign-ups open shortly. In the meantime, you're welcome to say hello at <strong>{EMAIL}</strong>.</p>
+    </div>
+  </div>
+</div></section>"""
     return f"""
 <section class="section"><div class="wrap">
   <div class="signup">
@@ -314,7 +331,7 @@ def home():
 
 def book_row(b):
     action = buy_buttons(b) if b["status"] == "ready" else (
-        '<p class="soon">This one is still being made. Join the letters below and I\'ll tell you when it\'s ready.</p>')
+        '<p class="soon">This one is still being made, and it\'s coming soon.</p>')
     st = next(x for x in SETS if x["id"] == b["set"])
     label = st["name"] if b["set"] != "one" else "A book to keep"
     return f"""
@@ -447,7 +464,7 @@ def read_together():
       <li><strong>The Wild Australia Set:</strong> a frog UNDER a leaf, a day-and-night camp scene, and a ladybird to count the spots on</li>
       <li><strong>The Out and About Set:</strong> zoo opposites, a five senses walk, and a rainbow after the rain</li>
     </ul>
-    <p>Join the letters below and they'll come to you first, as soon as they're ready.</p>
+    <p>They're coming soon, along with the letters from Peanut's Dad.</p>
   </div>
 </div></section>
 {signup("Get the colouring pages first")}"""
@@ -459,6 +476,28 @@ def read_together():
 def share():
     opts = "".join(f'<option value="{b["title"]}">{b["title"]}</option>' for b in BOOKS if b["status"] == "ready")
     reviews = "".join(f'<li>{b["title"]}: <a class="link-btn" data-review="{b["id"]}">Review on Amazon</a></li>' for b in BOOKS if b["status"] == "ready")
+    story_form = """  <form class="feedback-form" novalidate>
+    <div class="row">
+      <div class="field"><label for="fb-name">Your first name</label><input id="fb-name" name="name" type="text" required autocomplete="given-name"></div>
+      <div class="field"><label for="fb-town">Your town (optional)</label><input id="fb-town" name="town" type="text" autocomplete="address-level2"></div>
+    </div>
+    <div class="field"><label for="fb-email">Email, so I can reply</label><input id="fb-email" name="email" type="email" required autocomplete="email"></div>
+    <div class="field"><label for="fb-book">Which book?</label>
+      <select id="fb-book" name="book"><option value="">Choose a book</option>OPTS<option value="More than one">More than one</option></select></div>
+    <div class="field"><label for="fb-msg">Your story</label><textarea id="fb-msg" name="message" rows="6" required></textarea></div>
+    <label class="check" for="fb-quote"><input id="fb-quote" name="may_quote" type="checkbox"> You can share my words on this website with my first name and town.</label>
+    <button class="btn" type="submit">Send to Peanut's Dad</button>
+    <p class="form-msg" role="status" aria-live="polite"></p>
+    <p class="fine">Please don't include your child's full name or photos. See our <a href="privacy.html">privacy policy</a>.</p>
+  </form>
+""".replace("OPTS", opts)
+    story_soon = f"""  <div class="soon-card">
+    <span class="chip making">Coming soon</span>
+    <h2>Story sharing opens soon</h2>
+    <p>A form to send in your family's reading moments is on its way. Until then, I'd love to hear from you by email at <strong>{EMAIL}</strong>.</p>
+    <p class="fine">Please don't include your child's full name or photos.</p>
+  </div>"""
+    story_box = story_form if FORMS_LIVE else story_soon
     body = f"""
 <section class="page-head"><div class="wrap">
   <h1>Share Your Story</h1>
@@ -466,20 +505,7 @@ def share():
 </div></section>
 
 <section><div class="wrap share-grid">
-  <form class="feedback-form" novalidate>
-    <div class="row">
-      <div class="field"><label for="fb-name">Your first name</label><input id="fb-name" name="name" type="text" required autocomplete="given-name"></div>
-      <div class="field"><label for="fb-town">Your town (optional)</label><input id="fb-town" name="town" type="text" autocomplete="address-level2"></div>
-    </div>
-    <div class="field"><label for="fb-email">Email, so I can reply</label><input id="fb-email" name="email" type="email" required autocomplete="email"></div>
-    <div class="field"><label for="fb-book">Which book?</label>
-      <select id="fb-book" name="book"><option value="">Choose a book</option>{opts}<option value="More than one">More than one</option></select></div>
-    <div class="field"><label for="fb-msg">Your story</label><textarea id="fb-msg" name="message" rows="6" required></textarea></div>
-    <label class="check" for="fb-quote"><input id="fb-quote" name="may_quote" type="checkbox"> You can share my words on this website with my first name and town.</label>
-    <button class="btn" type="submit">Send to Peanut's Dad</button>
-    <p class="form-msg" role="status" aria-live="polite"></p>
-    <p class="fine">Please don't include your child's full name or photos. See our <a href="privacy.html">privacy policy</a>.</p>
-  </form>
+  {story_box}
 
   <div>
     <h2>From families</h2>
@@ -490,7 +516,7 @@ def share():
     <p>If a book found a place on your shelf, an honest review on Amazon helps other parents find it. It means a lot to a small, home-made series.</p>
     <ul class="list">{reviews}</ul>
     <h3>Anything else</h3>
-    <p>For schools, libraries and everything else, email <strong>hello@peanutwantstoknow.com</strong></p>
+    <p>For schools, libraries and everything else, email <strong>{EMAIL}</strong></p>
   </div>
 </div></section>"""
     return page("share.html", "Share Your Story",
@@ -499,12 +525,12 @@ def share():
 
 
 def privacy():
-    body = """
+    body = f"""
 <section class="page-head"><div class="wrap narrow">
   <h1>Privacy</h1>
   <p class="lede">Short version: we only collect what we need to write back to you, we never sell it, and we never collect information about children.</p>
   <h2>Who we are</h2>
-  <p>This website is run by Peanut's Dad Books, the publisher of the Peanut Wants to Know picture books. You can reach us at hello@peanutwantstoknow.com.</p>
+  <p>This website is run by Peanut's Dad Books, the publisher of the Peanut Wants to Know picture books. You can reach us at {EMAIL}.</p>
   <h2>What we collect</h2>
   <ul class="list">
     <li><strong>Letters from Peanut's Dad:</strong> your first name (optional) and email, and the fact that you said yes to emails.</li>

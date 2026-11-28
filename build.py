@@ -149,8 +149,9 @@ def look_inside_old(b):
 
 
 def status_chip(b):
-    return ('<span class="chip ready">Finished</span>' if b["status"] == "ready"
-            else '<span class="chip making">In the making</span>')
+    # 28 Nov (Luke): no "Finished" tag; only books still being made get a tag
+    return "" if b["status"] == "ready" else '<span class="chip making">Coming soon</span>'
+
 
 
 HAT_SVG = '<svg class="o" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="24" r="14" fill="#2A9DB5"/><path d="M12 20c3-2 6 1 9-1s5 3 8 1" stroke="#8DBF6A" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M5 17c0-9 7-14 15-14s15 5 15 14c-5 2-25 2-30 0z" fill="#D6336C"/></svg>'

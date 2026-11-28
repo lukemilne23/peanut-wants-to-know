@@ -117,6 +117,11 @@ INSIDE = {
            (2, "Spread 10", ["It's a dingo! Up high,", "singing songs to the sky!", "**Peanut giggles. Peanut grins.**", "**A MOON song! Peanut WINS!**"])],
     "b6": [(1, "Spread 6", ["Snapdragons, tall in a row.", "Squeeze one gently... SNAP! Hello!", "A red ladybird! Count the spots:", "one, two, three... lots and lots!"]),
            (2, "Spread 7", ["Poppy grows POPPIES! It's true!", "Bright red flowers, just for you!", "Hiding in the red, something green...", "BOING! The bounciest bug she's seen!"])],
+    # Books 7 and 8 (website pack, 28 Nov): approved verse (D90, D102), approved art (D121)
+    "b7": [(1, "Spread 2", ["A giraffe, as TALL as a tree!", "Peanut's SHORT as short can be.", "Up on Daddy's shoulders... WOW!", "[[\u201cLook at me! I'm TALL now!\u201d]]"]),
+           (2, "Spread 10", ["It's the lion! Just a yawn,", "soft and QUIET on the lawn.", "**Peanut giggles. Peanut grins.**", "**A sleepy lion! Peanut WINS!**"])],
+    "b8": [(2, "Spread 7", ["LOOK! What's sunning on a log?", "Short and stumpy... not a frog!", "Out pops a tongue, as BLUE as the sky!", "[[\u201cA blue-tongue lizard! Hello! Hi!\u201d]]"]),
+           (1, "Spread 11", ["Splash! Poppy's line goes TUG and pull.", "Peanut can FEEL it... the line is full!", "Up comes a fish with a golden belly!", "[[\u201cA yellowbelly! Wobbly as jelly!\u201d]]"])],
 }
 
 

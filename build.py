@@ -73,21 +73,21 @@ BOOKS = [
          shout="\u201cClose your eyes and LISTEN well... / someone's laughing! Can you tell?\u201d",
          more="Poppy takes Peanut on the walks he once took Mummy on, full of birds, lizards and things to wonder about."),
     dict(id="b9", n=9, set="out", status="making", title="Rainy Day at Nanny and Poppy's", lesson="Weather", grownup="with Nanny and Poppy",
-         lead="A whole day of weather at Nanny and Poppy's house.",
-         shout="\u201cThe STORM rolls off, the sun peeks through... / a RAINBOW! Red and green and blue!\u201d",
+         lead="Peanut wants to know what the weather will do today.",
+         shout="SUNNY, WINDY, CLOUDY, then a BOOM of thunder! And a RAINBOW over Nanny and Poppy's garden!",  # approved blurb D130
          more="Sunshine, wind, clouds, puddles, a clap of thunder, and plenty of cuddles."),
-    dict(id="b10", n=10, set="one", status="making", title="A Long Line of Love", lesson="Long ago, now, one day", grownup="with Nanny, Poppy, GG and Daddy",
+    dict(id="b10", n=10, set="one", status="making", title="A Long Line of Love", lesson="Long ago and now", grownup="with Nanny, Poppy, GG and Daddy",
          lead="A special book about the people who came before us, and the things we still do together.",
          shout="\u201cLONG AGO, and NOW, and ONE DAY too... / a long, long line of love, to you!\u201d",
          more="Peanut does the things her great-grandparents once did, and finds out that's how they live on."),
 ]
 BY_SET = {st["id"]: [b for b in BOOKS if b["set"] == st["id"]] for st in SETS}
 
-NOTE_LAST = [  # approved 27 Nov (D119), Book 10 only
+NOTE_LAST = [  # approved 27 Nov (D119), wording updated 1 Dec (D135), Book 10 only
     "This last book is a little different. It's about the people who love our children: the ones they know, and the ones they only just missed.",
-    "My daughter is still a baby. She'll never meet Grumpy, Nanna Evie or Gran, but she'll grow up with what they left behind: hot chips after swimming, an old recipe book stuffed with clippings, tiles across the table with a cup of tea, and far too many presents at Christmas. They live on in the things we still do together.",
+    "Peanut will never meet Grumpy, Nanna Evie or Gran, but she'll grow up with what they left behind: hot chips after swimming, an old recipe book stuffed with clippings, tiles across the table with a cup of tea, and far too many presents at Christmas. They live on in the things we still do together.",
     "Bake the old recipes, tell the stories and play one more game before bed. One day your kids will pass them on too.",
-    "I made these ten books so my daughter would grow up asking questions, knowing where she comes from, and feeling loved by a long line of people. I hope they do the same in your home.",
+    "I made these ten books so Peanut would grow up asking questions, knowing where she comes from, and feeling loved by a long line of people. I hope they do the same in your home.",
     "Thank you for reading with us.",
 ]
 

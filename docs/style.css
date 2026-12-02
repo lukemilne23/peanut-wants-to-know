@@ -745,3 +745,19 @@ html, body { overflow-x: clip; }
 .ch-tag { display: inline-block; font: 600 .85rem var(--display); color: #fff; background: var(--sea-deep); border-radius: 999px; padding: 2px 10px; margin-bottom: 6px; }
 .ch-picks .ch-pick:nth-child(2) .ch-tag { background: var(--pink); }
 @media (max-width: 860px) { .ch-opts.many { grid-template-columns: 1fr 1fr; } .ch-opts.many .ch-opt { min-height: 52px; padding: 10px 12px; font-size: 1rem; } }
+
+/* Mobile fit (2 Dec, from Luke's phone): grid and flex children may shrink below their content,
+   and long words such as the email address wrap instead of pushing the page wider */
+:where(.hero .wrap, .signup, .brave, .traces-wrap, .printables, .share-grid, .next, .book-top, .note-split, .gift,
+  .chooser, .series-head, .sea-head, .trio, .tips, .why-write, .perks, .grid, .peeks, .peek, .lb-slide, .ch-pick,
+  .site-foot .wrap, .contact-card, .soon-card) > * { min-width: 0; }
+.soon-card strong, .contact-email, .site-foot p, .signup p, .ch-why { overflow-wrap: anywhere; }
+.brave .art, .printables .art, .traces-wrap .art { width: 100%; height: auto; }
+@media (max-width: 420px) {
+  .signup { padding: 22px 18px; gap: 18px; }
+  .soon-card { padding: 18px; }
+  .soon-card h3 { font-size: 1.3rem; }
+}
+@media (max-width: 480px) { .gp { font-size: .88rem; line-height: 1.2; } .gp-row { gap: 10px; } }
+@media (max-width: 360px) { .soon-card { padding: 16px 14px; } .soon-card strong { font-size: .92em; } .signup { padding: 20px 14px; } }
+@media (max-width: 340px) { .wrap { padding: 0 14px; } .soon-card strong { font-size: .84em; } }

@@ -6,7 +6,8 @@ import pathlib, shutil, re, json
 ROOT = pathlib.Path(__file__).parent
 SRC, DIST = ROOT / "src", ROOT / "docs"  # GitHub Pages publishes the docs folder
 SITE = "https://peanutwantstoknow.com"
-EMAIL = "luke@peanutwantstoknow.com"   # public contact address (28 Nov: luke@ for now)
+EMAIL = "luke@peanutwantstoknow.com"
+EMAIL_SHOW = EMAIL.replace("@", "@<wbr>")  # on phones the address breaks after the @, not mid-word   # public contact address (28 Nov: luke@ for now)
 FORMS_LIVE = False  # 28 Nov: forms show "coming soon" until MailerLite and Formspree are set up
 
 NAV = [
@@ -301,7 +302,7 @@ def signup(heading="Letters from Peanut's Dad", text=None):
     <div class="soon-card">
       <span class="chip making">Coming soon</span>
       <h3>The letters start soon</h3>
-      <p>Sign-ups open shortly. In the meantime, you're welcome to say hello at <strong>{EMAIL}</strong>.</p>
+      <p>Sign-ups open shortly. In the meantime, you're welcome to say hello at <strong>{EMAIL_SHOW}</strong>.</p>
     </div>
   </div>
 </div></section>"""
@@ -671,7 +672,7 @@ def share():
     story_soon = f"""  <div class="soon-card">
     <span class="chip making">Coming soon</span>
     <h2>Story sharing opens soon</h2>
-    <p>A form to send in your family's reading moments is on its way. Until then, I'd love to hear from you by email at <strong>{EMAIL}</strong>.</p>
+    <p>A form to send in your family's reading moments is on its way. Until then, I'd love to hear from you by email at <strong>{EMAIL_SHOW}</strong>.</p>
     <p class="fine">Please don't include your child's full name or photos.</p>
   </div>"""
     story_box = story_form if FORMS_LIVE else story_soon
@@ -683,7 +684,7 @@ def share():
   <p class="lede">Did your little one shout along with Peanut? Spot the grown-ups' traces? Ask for it again and again? I'd love to hear about it. Every message gets read, by me.</p>
   <div class="contact-card">
     <p class="kicker">Email Peanut's Dad</p>
-    <p class="contact-email"><a href="mailto:{EMAIL}">{EMAIL}</a></p>
+    <p class="contact-email"><a href="mailto:{EMAIL}">{EMAIL_SHOW}</a></p>
     <button class="btn alt copy-email" type="button" data-email="{EMAIL}">Copy the address</button>
   </div>
   </div>

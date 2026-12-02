@@ -367,38 +367,25 @@ SET_BG = {"sea": "set-sea.webp", "wild": "set-wild.webp", "out": "set-out.webp",
 SET_BG_POS = {"sea": "center 40%", "wild": "center 30%", "out": "center 35%", "one": "center 30%"}
 
 
-# ---------------- Help me choose: three taps, one book ----------------
-# Points for each answer. The highest total wins; a tie goes to the book that comes out first.
-CHOOSER = [
-    ("Who will read it most?", [
-        ("Mummy or Daddy", {"b1": 3, "b4": 3, "b7": 3}),
-        ("Poppy", {"b2": 3, "b5": 2, "b6": 2, "b8": 3, "b9": 2}),
-        ("Nanny", {"b3": 3, "b5": 2, "b9": 3}),
-        ("Grandma", {"b6": 3, "b8": 2}),
-        ("The whole family", {"b10": 3, "b9": 1}),
-    ]),
-    ("What does your little one love?", [
-        ("The beach and the sea", {"b1": 3, "b2": 3, "b3": 3}),
-        ("Big wild animals", {"b7": 3, "b5": 2, "b4": 1}),
-        ("Bugs and flowers", {"b6": 3, "b4": 2}),
-        ("Splashing in the rain", {"b9": 3, "b4": 1}),
-        ("Birds and bush walks", {"b8": 3, "b5": 1}),
-        ("Family stories", {"b10": 3}),
-    ]),
-    ("What would you like to learn together?", [
-        ("Colours, shapes and sizes", {"b1": 2, "b2": 2, "b3": 2}),
-        ("Up, down, day and night", {"b4": 2, "b5": 2}),
-        ("Opposites", {"b7": 2}),
-        ("The five senses", {"b8": 2, "b6": 1}),
-        ("The weather", {"b9": 2}),
-        ("Where we come from", {"b10": 2}),
-    ]),
+# ---------------- Help me choose: two taps, two books ----------------
+# 2 Dec (Luke): two questions, two books. One book is picked for the grown-up reading it,
+# the other for what they'd like to learn, and each is labelled with why.
+READERS = [  # (label, books with that grown-up, best first)
+    ("Mummy or Daddy", ["b1", "b4", "b7", "b10"]),
+    ("Poppy", ["b2", "b5", "b6", "b8", "b9"]),
+    ("Nanny", ["b3", "b5", "b9", "b10"]),
+    ("Grandma", ["b6", "b8"]),
+    ("The whole family", ["b10", "b9", "b5", "b6"]),
 ]
+LESSONS = [(b["lesson"], b["id"]) for b in BOOKS]  # one lesson per book, in book order
+CHOOSER = [("Who will read it the most?", [l for l, _ in READERS]),
+           ("What would you like to learn together?", [l for l, _ in LESSONS])]
 
 
 def chooser(root=""):
     data = {
-        "q": [{"text": q, "a": [{"label": l, "pts": pts} for l, pts in opts]} for q, opts in CHOOSER],
+        "readers": [{"label": l, "books": ids} for l, ids in READERS],
+        "lessons": [{"label": l, "book": i} for l, i in LESSONS],
         "books": {b["id"]: {"n": b["n"], "title": b["title"], "href": root + b["href"],
                             "img": f"{root}images/thumbs/{b['id']}-cover.webp", "lesson": b["lesson"],
                             "with": b["grownup"], "when": RELEASE.get(b["id"], "soon")} for b in BOOKS},
@@ -406,7 +393,7 @@ def chooser(root=""):
     steps = "".join(f"""
       <fieldset class="ch-step" data-step="{i}"{'' if i == 0 else ' hidden'}>
         <legend><span class="ch-num">{i + 1} of {len(CHOOSER)}</span>{q}</legend>
-        <div class="ch-opts">{''.join(f'<button type="button" class="ch-opt" data-i="{j}">{l}</button>' for j, (l, _) in enumerate(opts))}</div>
+        <div class="ch-opts{' many' if len(opts) > 6 else ''}">{''.join(f'<button type="button" class="ch-opt" data-i="{j}">{l}</button>' for j, l in enumerate(opts))}</div>
       </fieldset>""" for i, (q, opts) in enumerate(CHOOSER))
     return f"""
 <section class="section chooser-wrap reveal" id="help-me-choose"><div class="wrap">
@@ -415,7 +402,7 @@ def chooser(root=""):
     <div class="ch-head">
       <p class="kicker">Can't choose?</p>
       <h2>Let Peanut help you pick</h2>
-      <p>Three quick taps and we'll find the best book to start with.</p>
+      <p>Two quick taps and Peanut picks two books: one for the grown-up reading, and one for what you'd like to learn.</p>
     </div>
     <div class="ch-body">{steps}
       <div class="ch-result" hidden aria-live="polite"></div>
@@ -506,7 +493,7 @@ def books():
   <h1>The Books</h1>
   <p class="lede">Ten small adventures, each with one of Peanut's grown-ups and one thing to learn. Tap a cover for the story, a look inside and where to buy it.</p>
   <nav class="tabs" aria-label="Show a set">{tabs}</nav>
-  <p class="choose-link"><a href="#help-me-choose">Can't choose? Three taps and Peanut will pick one for you</a></p>
+  <p class="choose-link"><a href="#help-me-choose">Can't choose? Two taps and Peanut will pick for you</a></p>
 </div></section>
 {sets}
 {chooser()}

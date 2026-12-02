@@ -739,3 +739,9 @@ html, body { overflow-x: clip; }
 .ch-pick:hover strong { color: var(--pink); }
 .series-intro .wrap { padding-right: 110px; }
 @media (max-width: 860px) { .series-intro .wrap { padding-right: 20px; } }
+/* Help me choose, two picks */
+.ch-opts.many { grid-template-columns: 1fr 1fr; }
+.ch-picks { display: grid; gap: 12px; }
+.ch-tag { display: inline-block; font: 600 .85rem var(--display); color: #fff; background: var(--sea-deep); border-radius: 999px; padding: 2px 10px; margin-bottom: 6px; }
+.ch-picks .ch-pick:nth-child(2) .ch-tag { background: var(--pink); }
+@media (max-width: 860px) { .ch-opts.many { grid-template-columns: 1fr 1fr; } .ch-opts.many .ch-opt { min-height: 52px; padding: 10px 12px; font-size: 1rem; } }

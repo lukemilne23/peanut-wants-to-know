@@ -185,7 +185,7 @@ if (rw && Object.values(PWTK.review).some(Boolean)) {
   rw.querySelectorAll("li").forEach((li) => { if (li.querySelector("[aria-disabled]")) li.remove(); });
 }
 
-/* Help me choose: three taps, then the book with the most points (ties go to the one that comes out first) */
+/* Help me choose: two taps, two books. One for the grown-up reading it, one for what they'd like to learn. */
 document.querySelectorAll(".chooser").forEach((box) => {
   const dataEl = box.closest("section").querySelector("#chooser-data");
   if (!dataEl) return;
@@ -199,24 +199,29 @@ document.querySelectorAll(".chooser").forEach((box) => {
     dots.forEach((d, k) => d.classList.toggle("on", k <= i));
   };
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const lower = (t) => ({ "weather": "the weather", "five senses": "the five senses" })[t.toLowerCase()] || t.toLowerCase();
+  const card = (b, tag, why) =>
+    `<a class="ch-pick" href="${esc(b.href)}"><img src="${esc(b.img)}" alt="Front cover of ${esc(b.title)}" width="600" height="600">` +
+    `<span><span class="ch-tag">${esc(tag)}</span><strong>${esc(b.title)}</strong><span class="ch-why">${why}</span>` +
+    `<span class="chip making">Coming ${esc(b.when)}</span></span></a>`;
   const finish = () => {
-    const score = {};
-    picks.forEach((ans, qi) => Object.entries(data.q[qi].a[ans].pts).forEach(([id, p]) => { score[id] = (score[id] || 0) + p; }));
-    const ranked = Object.keys(data.books).sort((a, b) => (score[b] || 0) - (score[a] || 0) || data.books[a].n - data.books[b].n);
-    const top = data.books[ranked[0]], next = data.books[ranked[1]];
-    const who = data.q[0].a[picks[0]].label, love = data.q[1].a[picks[1]].label.toLowerCase();
+    const reader = data.readers[picks[0]], lesson = data.lessons[picks[1]];
+    const learnId = lesson.book;
+    // the reader's book: their first book that isn't already the learning pick
+    const readId = reader.books.find((id) => id !== learnId) || reader.books[0];
+    const learn = data.books[learnId], read = data.books[readId];
+    const who = reader.label === "The whole family" ? "the whole family" : reader.label;
+    const inIt = { "Mummy or Daddy": "Mummy and Daddy are", "Poppy": "Poppy is", "Nanny": "Nanny is", "Grandma": "Grandma is" }[reader.label];
+    const alsoWho = reader.books.includes(learnId) && inIt ? ` ${inIt} in this one too.` : "";
     steps.forEach((s) => { s.hidden = true; });
     result.hidden = false;
     result.innerHTML =
-      `<p class="kicker">Peanut's pick for you</p>` +
-      `<a class="ch-pick" href="${esc(top.href)}"><img src="${esc(top.img)}" alt="Front cover of ${esc(top.title)}" width="600" height="600">` +
-      `<span><strong>${esc(top.title)}</strong><span class="ch-why">Read ${esc(top.with)}, for a little one who loves ${esc(love)}. It's all about ${esc(({"weather":"the weather","five senses":"the five senses","long ago and now":"long ago and now"})[top.lesson.toLowerCase()] || top.lesson.toLowerCase())}.</span>` +
-      `<span class="chip making">Coming ${esc(top.when)}</span></span></a>` +
-      `<p class="ch-also">Also lovely: <a href="${esc(next.href)}">${esc(next.title)}</a></p>` +
-      `<div class="actions"><a class="btn" href="${esc(top.href)}">See ${esc(top.title)}</a><button class="btn alt ch-again" type="button">Start again</button></div>`;
+      `<p class="kicker">Peanut's two picks for you</p><div class="ch-picks">` +
+      card(read, `For ${who}`, `Read ${esc(read.with)}. ${esc(read.title)} is all about ${esc(lower(read.lesson))}.`) +
+      card(learn, `For learning ${lower(lesson.label)}`, `A whole book about ${esc(lower(lesson.label))}, read ${esc(learn.with)}.`) +
+      `</div><div class="actions"><button class="btn alt ch-again" type="button">Start again</button></div>`;
     dots.forEach((d) => d.classList.add("on"));
     result.querySelector(".ch-again").addEventListener("click", () => { picks = []; result.hidden = true; show(0); steps[0].querySelector("button").focus(); });
-    result.querySelector(".ch-pick img").focus?.();
   };
   steps.forEach((s, i) => s.querySelectorAll(".ch-opt").forEach((b) => b.addEventListener("click", () => {
     picks[i] = Number(b.dataset.i);

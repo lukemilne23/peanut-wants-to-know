@@ -232,20 +232,3 @@ document.querySelectorAll(".chooser").forEach((box) => {
   })));
   show(0);
 });
-
-/* Read Together: "Read it with me" steps through a verse one line at a time, showing that line's cue */
-document.querySelectorAll(".ra-card").forEach((card) => {
-  const lines = [...card.querySelectorAll(".ra-line")];
-  const step = card.querySelector(".ra-step"), reset = card.querySelector(".ra-reset");
-  let at = -1;
-  card.classList.add("ra-ready");
-  const show = () => {
-    lines.forEach((l, k) => { l.classList.toggle("now", k === at); l.classList.toggle("done", k < at); });
-    step.textContent = at < 0 ? "Read it with me" : at < lines.length - 1 ? "Next line" : "All done!";
-    step.disabled = at >= lines.length - 1;
-    reset.hidden = at < 0;
-  };
-  step.addEventListener("click", () => { if (at < lines.length - 1) { at += 1; card.classList.add("stepping"); show(); } });
-  reset.addEventListener("click", () => { at = -1; card.classList.remove("stepping"); show(); step.focus(); });
-  show();
-});

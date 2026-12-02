@@ -613,73 +613,6 @@ def meet():
                 body)
 
 
-# ---------------- Read Together: "How to read it" (draft, 2 Dec) ----------------
-# Approved printed verse only. Each line can carry a cue: (label, what to do).
-READ_ALOUD = [
-    dict(book="b1", spread=1, skill="Joining in",
-         why="The refrain comes back again and again, so little ones learn it fast and start saying it with you. Joining in like this is one of the first steps to reading along.",
-         lines=[("In the sun, by the sea,", ("Point", "Point to the sun and the sea before you read.")),
-                ("Peanut laughs, [[\u201cLook at me!\u201d]]", ("Peanut's voice", "Pink words are Peanut talking. Try a little voice.")),
-                ("She has fins on her feet.", ("Point", "Find her flippers. Wiggle your toes.")),
-                ("Who is down there to meet?", ("Wonder", "Wonder out loud: who could it be?")),
-                ("[[Who is that? I want to KNOW!]]", ("Pause", "Stop just before KNOW and let them shout it."))]),
-    dict(book="b3", spread=3, skill="Shapes and counting",
-         why="The lesson word is always in capitals. Counting the sides out loud turns a new word, TRIANGLE, into something they can see and touch.",
-         lines=[("Here's a hat on the rock!", ("Point", "Find the little hat-shaped shell.")),
-                ("Is it stuck? Knock, knock!", ("Knock", "Knock twice on the page.")),
-                ("From the side: one, two, three!", ("Count", "Count the sides on your fingers together.")),
-                ("It's a TRIANGLE! Look and see!", ("Big word", "Say the capitals word big. That's the lesson."))]),
-    dict(book="b7", spread=10, skill="Opposites",
-         why="Opposites are easier to learn when you can hear them. Big voice, little voice: they feel the difference between LOUD and QUIET.",
-         lines=[("Now that LOUD lion gives a yawn...", ("Big voice", "Read it LOUD, with a big lion yawn.")),
-                ("soft and QUIET on the lawn.", ("Whisper", "Now whisper it, as quiet as you can.")),
-                ("Peanut giggles. Peanut grins.", ("Giggle", "Have a giggle together.")),
-                ("**A sleepy lion! Peanut WINS!**", ("Cheer", "Cheer it together, arms up. It's in every book."))]),
-    dict(book="b8", spread=4, skill="Rhyme and listening",
-         why="Rhyme lets children guess the word that's coming: strong and long, well and tell. Guessing the next word is how early readers start to read ahead.",
-         lines=[("Along the bush track, the wind blows strong,", ("Sound", "Make the wind sound together.")),
-                ("WHOOSH through the gum trees, all day long.", ("Big voice", "WHOOSH! As big as you like.")),
-                ("Close your eyes and LISTEN well...", ("Eyes shut", "Both close your eyes. What can you hear?")),
-                ("someone's laughing! Can you tell?", ("Guess", "Let them guess before you turn the page."))]),
-]
-CUE_KEYS = [("Point", "Point at the picture"), ("Pause", "Stop and let them finish"), ("Big voice", "Say it big"),
-            ("Whisper", "Say it soft"), ("Peanut's voice", "Pink words are Peanut")]
-
-
-def read_aloud():
-    cards = []
-    for i, v in enumerate(READ_ALOUD):
-        b = BOOKS[int(v["book"][1:]) - 1]
-        st = set_of(b)
-        lines = "".join(
-            f'<li class="ra-line" data-cue="{c[0]}">'
-            f'<span class="ra-verse">{verse_line(t)}</span>'
-            f'<span class="ra-cue"><b>{c[0]}</b> {c[1]}</span></li>' for t, c in v["lines"])
-        cards.append(f"""
-    <article class="ra-card reveal" style="--set:{st['colour']};--light:{st['light']}">
-      <a class="ra-book" href="{b['href']}"><img src="images/thumbs/{b['id']}-cover.webp" alt="" width="600" height="600" loading="lazy">
-        <span><strong>{b['title']}</strong><span class="badge">{b['lesson']}</span></span></a>
-      <p class="ra-skill">What they're learning: <strong>{v['skill']}</strong></p>
-      <ol class="ra-lines">{lines}</ol>
-      <div class="ra-controls">
-        <button class="btn ra-step" type="button">Read it with me</button>
-        <button class="btn alt ra-reset" type="button" hidden>Start again</button>
-      </div>
-      <p class="ra-why">{v['why']}</p>
-    </article>""")
-    keys = "".join(f'<li><b>{k}</b> {t}</li>' for k, t in CUE_KEYS)
-    return f"""
-<section class="section read-aloud" id="how-to-read-it"><div class="wrap">
-  <div class="ra-head">
-    <p class="kicker">How to read it</p>
-    <h2>Four verses, and how to make them come alive</h2>
-    <p>Each little cue tells you what to do on that line: point, pause, whisper, or say it big. Tap <strong>Read it with me</strong> to go line by line, or just read the cues as you go.</p>
-    <ul class="ra-keys">{keys}</ul>
-  </div>
-  <div class="ra-grid">{''.join(cards)}</div>
-</div></section>"""
-
-
 def read_together():
     tips = [("Let them say the line", "When you reach \u201cWho is that?\u201d, pause and let your little one finish it. Bigger voice each time."),
             ("Point before you read", "Look at the picture first. Ask what they can see, then turn to the words."),
@@ -696,8 +629,7 @@ def read_together():
   </div>
   <div class="hero-art">{critter('frog', 'at-tr')}<img class="art" src="images/b4-page2.jpg" alt="Peanut in her yellow raincoat finding a green frog under a leaf" width="1000" height="935"></div>
 </div></section>
-{read_aloud()}
-<section><div class="wrap"><h2 class="tips-h">More little ideas</h2><div class="tips">{t}</div></div></section>
+<section><div class="wrap"><div class="tips">{t}</div></div></section>
 
 <section class="section"><div class="wrap printables">
   <img class="art" src="images/b1-crab.jpg" alt="Peanut on the reef meeting a red crab" width="1000" height="1000" loading="lazy">

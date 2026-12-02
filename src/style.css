@@ -659,3 +659,83 @@ html, body { overflow-x: clip; }
 .at-cover { right: -18px; bottom: -40px; width: 78px; height: 78px; }
 @media (max-width: 860px) { .at-cover { right: -6px; bottom: -36px; width: 58px; height: 58px; } }
 .tab { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* =====================================================================
+   Draft 4: a painted background for each set, and Help me choose
+   ===================================================================== */
+.series-intro { padding: 56px 0 26px; }
+.series-intro .wrap { position: relative; }
+.series-head { display: grid; grid-template-columns: 1fr 1.3fr; gap: 32px; align-items: end; }
+.series-head h2 { margin: 0; }
+.series-head p { margin: 0; font-size: 1.15rem; max-width: none; }
+.series-head .refrain { font-size: 1.2rem; }
+.series-intro .at-tr { top: -10px; right: 12px; }
+
+.set-band { position: relative; color: #fff; padding: 46px 0 50px;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--set) 88%, #000) 0%, color-mix(in srgb, var(--set) 55%, transparent) 38%, color-mix(in srgb, var(--set) 30%, transparent) 62%, color-mix(in srgb, var(--set) 80%, #000) 100%),
+    var(--img) var(--pos, center) / cover no-repeat; }
+.set-band + .set-band { border-top: 6px solid var(--paper); }
+.set-band .shelf-block { margin: 0; }
+.set-band .shelf-head h3 { color: #fff; border-left-color: #fff; font-size: 1.8rem; text-shadow: 0 2px 10px rgba(0,0,0,.35); }
+.set-band .shelf-head p { color: #fff; opacity: 1; text-shadow: 0 1px 8px rgba(0,0,0,.45); }
+.set-band .bcover { box-shadow: 0 14px 30px rgba(0,0,0,.35); }
+.set-band .bmeta .chip { box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+.series-more { padding: 30px 0 0; text-align: center; }
+.series-more .wrap { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+/* Books page: painted set banners */
+.painted-banner { position: relative; border: 0; border-radius: 22px; padding: 34px 28px; color: #fff; overflow: hidden;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--set) 92%, #000) 0%, color-mix(in srgb, var(--set) 70%, transparent) 50%, transparent 85%),
+    var(--img) var(--pos, center) / cover no-repeat; min-height: 170px; display: flex; flex-direction: column; justify-content: center; }
+.painted-banner h2 { color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.3); }
+.painted-banner p { max-width: 46ch; text-shadow: 0 1px 8px rgba(0,0,0,.4); }
+.choose-link { font: 600 1.05rem var(--display); margin: 10px 0 0; }
+.choose-link a { color: var(--pink); }
+
+/* Help me choose */
+.chooser-wrap { scroll-margin-top: 90px; }
+.chooser { position: relative; display: grid; grid-template-columns: .8fr 1.2fr; gap: 32px; align-items: start;
+  background: #fffaf0; border-radius: 26px; padding: 34px; border: 3px solid var(--paper-deep);
+  box-shadow: 0 18px 40px rgba(27,58,92,.10); }
+.ch-head h2 { margin-bottom: .3em; }
+.ch-step { border: 0; padding: 0; margin: 0; min-width: 0; }
+.ch-step legend { font: 600 1.45rem/1.2 var(--display); color: var(--ink); padding: 0; margin-bottom: 14px; }
+.ch-num { display: block; font: 500 .95rem var(--display); color: var(--sea-deep); margin-bottom: 4px; }
+.ch-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ch-opt { font: 600 1.05rem var(--display); color: var(--ink); background: #fff; border: 3px solid var(--paper-deep);
+  border-radius: 18px; padding: 14px 16px; min-height: 56px; text-align: left; cursor: pointer;
+  transition: transform .15s ease, border-color .15s ease, background .15s ease; }
+.ch-opt:hover { border-color: var(--pink); transform: translateY(-2px); }
+.ch-opt.picked { background: var(--pink); border-color: var(--pink); color: #fff; }
+.ch-dots { display: flex; gap: 8px; margin-top: 18px; }
+.ch-dots span { width: 10px; height: 10px; border-radius: 50%; background: var(--paper-deep); transition: background .2s ease; }
+.ch-dots span.on { background: var(--pink); }
+.ch-pick { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: center; text-decoration: none; color: var(--ink);
+  background: #fff; border-radius: 18px; padding: 14px; box-shadow: 0 8px 20px rgba(27,58,92,.10); }
+.ch-pick img { border-radius: 10px; box-shadow: 0 8px 18px rgba(0,0,0,.2); }
+.ch-pick strong { display: block; font: 600 1.5rem/1.15 var(--display); margin-bottom: 6px; }
+.ch-why { display: block; margin-bottom: 8px; font-size: 1.02rem; }
+.ch-also { margin: 12px 0 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .ch-step:not([hidden]), .ch-result:not([hidden]) { animation: chIn .35s ease both; }
+}
+@keyframes chIn { from { opacity: 0; translate: 14px 0; } to { opacity: 1; translate: 0 0; } }
+
+@media (max-width: 860px) {
+  .series-head { grid-template-columns: 1fr; gap: 10px; }
+  .series-intro .at-tr { top: -24px; right: 4px; }
+  .series-head h2 { padding-right: 64px; }
+  .set-band { padding: 34px 0 36px; }
+  .painted-banner { padding: 26px 20px; min-height: 150px; background:
+    linear-gradient(180deg, color-mix(in srgb, var(--set) 40%, transparent) 0%, color-mix(in srgb, var(--set) 92%, #000) 100%),
+    var(--img) var(--pos, center) / cover no-repeat; justify-content: flex-end; }
+  .chooser { grid-template-columns: 1fr; padding: 24px 18px; gap: 14px; }
+  .ch-opts { grid-template-columns: 1fr; }
+  .ch-pick { grid-template-columns: 96px 1fr; gap: 12px; }
+  .ch-pick strong { font-size: 1.25rem; }
+}
+.ch-pick, .ch-pick:hover { color: var(--ink); }
+.ch-pick:hover strong { color: var(--pink); }
+.series-intro .wrap { padding-right: 110px; }
+@media (max-width: 860px) { .series-intro .wrap { padding-right: 20px; } }

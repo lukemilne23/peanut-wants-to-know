@@ -1,7 +1,7 @@
 """Builds the Peanut Wants to Know website from src/ into docs/ (what GitHub Pages publishes).
 Run: python3 build.py
 Every page shares one header and footer, so a change here updates the whole site."""
-import pathlib, shutil, re
+import pathlib, shutil, re, json
 
 ROOT = pathlib.Path(__file__).parent
 SRC, DIST = ROOT / "src", ROOT / "docs"  # GitHub Pages publishes the docs folder
@@ -363,14 +363,78 @@ def grandparents(root=""):
 # ---------------- Pages ----------------
 
 SHELF_CRITTER = {"sea": "starfish", "wild": "frog", "out": "giraffe", "one": "perch"}
+SET_BG = {"sea": "set-sea.webp", "wild": "set-wild.webp", "out": "set-out.webp", "one": "set-one.webp"}
+SET_BG_POS = {"sea": "center 40%", "wild": "center 30%", "out": "center 35%", "one": "center 30%"}
+
+
+# ---------------- Help me choose: three taps, one book ----------------
+# Points for each answer. The highest total wins; a tie goes to the book that comes out first.
+CHOOSER = [
+    ("Who will read it most?", [
+        ("Mummy or Daddy", {"b1": 3, "b4": 3, "b7": 3}),
+        ("Poppy", {"b2": 3, "b5": 2, "b6": 2, "b8": 3, "b9": 2}),
+        ("Nanny", {"b3": 3, "b5": 2, "b9": 3}),
+        ("Grandma", {"b6": 3, "b8": 2}),
+        ("The whole family", {"b10": 3, "b9": 1}),
+    ]),
+    ("What does your little one love?", [
+        ("The beach and the sea", {"b1": 3, "b2": 3, "b3": 3}),
+        ("Big wild animals", {"b7": 3, "b5": 2, "b4": 1}),
+        ("Bugs and flowers", {"b6": 3, "b4": 2}),
+        ("Splashing in the rain", {"b9": 3, "b4": 1}),
+        ("Birds and bush walks", {"b8": 3, "b5": 1}),
+        ("Family stories", {"b10": 3}),
+    ]),
+    ("What would you like to learn together?", [
+        ("Colours, shapes and sizes", {"b1": 2, "b2": 2, "b3": 2}),
+        ("Up, down, day and night", {"b4": 2, "b5": 2}),
+        ("Opposites", {"b7": 2}),
+        ("The five senses", {"b8": 2, "b6": 1}),
+        ("The weather", {"b9": 2}),
+        ("Where we come from", {"b10": 2}),
+    ]),
+]
+
+
+def chooser(root=""):
+    data = {
+        "q": [{"text": q, "a": [{"label": l, "pts": pts} for l, pts in opts]} for q, opts in CHOOSER],
+        "books": {b["id"]: {"n": b["n"], "title": b["title"], "href": root + b["href"],
+                            "img": f"{root}images/thumbs/{b['id']}-cover.webp", "lesson": b["lesson"],
+                            "with": b["grownup"], "when": RELEASE.get(b["id"], "soon")} for b in BOOKS},
+    }
+    steps = "".join(f"""
+      <fieldset class="ch-step" data-step="{i}"{'' if i == 0 else ' hidden'}>
+        <legend><span class="ch-num">{i + 1} of {len(CHOOSER)}</span>{q}</legend>
+        <div class="ch-opts">{''.join(f'<button type="button" class="ch-opt" data-i="{j}">{l}</button>' for j, (l, _) in enumerate(opts))}</div>
+      </fieldset>""" for i, (q, opts) in enumerate(CHOOSER))
+    return f"""
+<section class="section chooser-wrap reveal" id="help-me-choose"><div class="wrap">
+  <div class="chooser">
+    {critter('butterfly', 'at-tr', root, 'small')}
+    <div class="ch-head">
+      <p class="kicker">Can't choose?</p>
+      <h2>Let Peanut help you pick</h2>
+      <p>Three quick taps and we'll find the best book to start with.</p>
+    </div>
+    <div class="ch-body">{steps}
+      <div class="ch-result" hidden aria-live="polite"></div>
+      <div class="ch-dots" aria-hidden="true">{''.join('<span></span>' for _ in CHOOSER)}</div>
+    </div>
+  </div>
+</div>
+<script type="application/json" id="chooser-data">{json.dumps(data)}</script>
+</section>"""
 
 
 def home():
     shelves = "\n".join(f"""
-    <div class="shelf-block reveal" style="--set:{st['colour']}">
+<section class="set-band" style="--set:{st['colour']};--img:url(images/{SET_BG[st['id']]});--pos:{SET_BG_POS[st['id']]}"><div class="wrap">
+    <div class="shelf-block reveal">
       <div class="shelf-head"><h3>{st['name']}</h3><p>{st['intro']}</p>{critter(SHELF_CRITTER[st['id']], 'at-shelf', size='small')}</div>
       <div class="shelf{' one' if len(BY_SET[st['id']]) == 1 else ''}">{''.join(card(b, show_title=False) for b in BY_SET[st['id']])}</div>
-    </div>""" for st in SETS)
+    </div>
+</div></section>""" for st in SETS)
     perks = [("Ages 2 to 5", "Square paperbacks made for small hands and big laps."),
              ("A rhyme that bounces", "Short, singable lines little ones learn by heart."),
              ("One small lesson", "Colours, shapes, opposites, the weather and more."),
@@ -401,22 +465,16 @@ def home():
 
 <section class="perks-wrap"><div class="wrap"><ul class="perks">{perk_html}</ul></div></section>
 
-<section class="painted" style="--img:url(images/band-turtle.webp)"><div class="wrap">
-  <div class="painted-copy reveal">
-    <p class="painted-q">Who is that? I want to <span class="know"><span>K</span><span>N</span><span>O</span><span>W</span><span>!</span></span></p>
-    <p>The question in every book. Little readers learn it by page two, and they're shouting it with Peanut by page three.</p>
-  </div>
-  {critter('clownfish', 'at-band', size='big')}
-</div></section>
-
-<section class="sea"><div class="wrap">
-  <div class="sea-head reveal">
+<section class="series-intro"><div class="wrap">
+  <div class="series-head reveal">
     <h2>Ten books, three sets, and one to keep</h2>
-    <p>Each set has books with Mummy and Daddy and books with the grandparents, so there's one for every grown-up who reads with Peanut.</p>
+    <p>In every book Peanut asks the question every small child asks: <span class="peanut-says refrain">Who is that? I want to <span class="know"><span>K</span><span>N</span><span>O</span><span>W</span><span>!</span></span></span> Little readers are shouting it with her by page three.</p>
   </div>
-  {shelves}
-  <p class="sea-more reveal"><a class="btn light" href="books.html">Explore all ten books</a></p>
+  {critter('clownfish', 'at-tr')}
 </div></section>
+{shelves}
+<section class="series-more"><div class="wrap"><a class="btn" href="books.html">Explore all ten books</a> <a class="btn alt" href="#help-me-choose">Help me choose</a></div></section>
+{chooser()}
 
 <section class="section reveal"><div class="wrap note-split">
   <div class="note-side">
@@ -439,7 +497,7 @@ def books():
         for st in SETS)
     sets = "\n".join(f"""
 <section class="set-section reveal" id="set-{st['id']}" data-set="{st['id']}" style="--set:{st['colour']}"><div class="wrap">
-  <div class="set-banner"><h2>{st['name']}</h2><p>{st['intro']}</p></div>
+  <div class="set-banner painted-banner" style="--img:url(images/{SET_BG[st['id']]});--pos:{SET_BG_POS[st['id']]}"><h2>{st['name']}</h2><p>{st['intro']}</p></div>
   <div class="grid{' one' if len(BY_SET[st['id']]) == 1 else ''}">{''.join(card(b) for b in BY_SET[st['id']])}</div>
 </div></section>""" for st in SETS)
     body = f"""
@@ -448,8 +506,10 @@ def books():
   <h1>The Books</h1>
   <p class="lede">Ten small adventures, each with one of Peanut's grown-ups and one thing to learn. Tap a cover for the story, a look inside and where to buy it.</p>
   <nav class="tabs" aria-label="Show a set">{tabs}</nav>
+  <p class="choose-link"><a href="#help-me-choose">Can't choose? Three taps and Peanut will pick one for you</a></p>
 </div></section>
 {sets}
+{chooser()}
 <section class="wrap"><p class="fine spec">Every book is a 36-page square paperback, 8.5 &times; 8.5 in. <em>A Long Line of Love</em> runs to 40 pages. Inside each one: a "Can you find?" page, a moment to choose a favourite, and a note from Peanut's Dad.</p></section>
 {grandparents()}
 {signup()}"""

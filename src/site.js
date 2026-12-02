@@ -184,3 +184,46 @@ if (rw && Object.values(PWTK.review).some(Boolean)) {
   rw.hidden = false;
   rw.querySelectorAll("li").forEach((li) => { if (li.querySelector("[aria-disabled]")) li.remove(); });
 }
+
+/* Help me choose: three taps, then the book with the most points (ties go to the one that comes out first) */
+document.querySelectorAll(".chooser").forEach((box) => {
+  const dataEl = box.closest("section").querySelector("#chooser-data");
+  if (!dataEl) return;
+  const data = JSON.parse(dataEl.textContent);
+  const steps = [...box.querySelectorAll(".ch-step")];
+  const dots = [...box.querySelectorAll(".ch-dots span")];
+  const result = box.querySelector(".ch-result");
+  let picks = [];
+  const show = (i) => {
+    steps.forEach((s, k) => { s.hidden = k !== i; });
+    dots.forEach((d, k) => d.classList.toggle("on", k <= i));
+  };
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const finish = () => {
+    const score = {};
+    picks.forEach((ans, qi) => Object.entries(data.q[qi].a[ans].pts).forEach(([id, p]) => { score[id] = (score[id] || 0) + p; }));
+    const ranked = Object.keys(data.books).sort((a, b) => (score[b] || 0) - (score[a] || 0) || data.books[a].n - data.books[b].n);
+    const top = data.books[ranked[0]], next = data.books[ranked[1]];
+    const who = data.q[0].a[picks[0]].label, love = data.q[1].a[picks[1]].label.toLowerCase();
+    steps.forEach((s) => { s.hidden = true; });
+    result.hidden = false;
+    result.innerHTML =
+      `<p class="kicker">Peanut's pick for you</p>` +
+      `<a class="ch-pick" href="${esc(top.href)}"><img src="${esc(top.img)}" alt="Front cover of ${esc(top.title)}" width="600" height="600">` +
+      `<span><strong>${esc(top.title)}</strong><span class="ch-why">Read ${esc(top.with)}, for a little one who loves ${esc(love)}. It's all about ${esc(({"weather":"the weather","five senses":"the five senses","long ago and now":"long ago and now"})[top.lesson.toLowerCase()] || top.lesson.toLowerCase())}.</span>` +
+      `<span class="chip making">Coming ${esc(top.when)}</span></span></a>` +
+      `<p class="ch-also">Also lovely: <a href="${esc(next.href)}">${esc(next.title)}</a></p>` +
+      `<div class="actions"><a class="btn" href="${esc(top.href)}">See ${esc(top.title)}</a><button class="btn alt ch-again" type="button">Start again</button></div>`;
+    dots.forEach((d) => d.classList.add("on"));
+    result.querySelector(".ch-again").addEventListener("click", () => { picks = []; result.hidden = true; show(0); steps[0].querySelector("button").focus(); });
+    result.querySelector(".ch-pick img").focus?.();
+  };
+  steps.forEach((s, i) => s.querySelectorAll(".ch-opt").forEach((b) => b.addEventListener("click", () => {
+    picks[i] = Number(b.dataset.i);
+    s.querySelectorAll(".ch-opt").forEach((x) => x.classList.toggle("picked", x === b));
+    setTimeout(() => {
+      if (i + 1 < steps.length) { show(i + 1); steps[i + 1].querySelector("button").focus(); } else { finish(); }
+    }, 220);
+  })));
+  show(0);
+});

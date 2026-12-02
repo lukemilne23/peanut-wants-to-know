@@ -42,10 +42,11 @@
   <h1>The Books</h1>
   <p class="lede">Ten small adventures, each with one of Peanut's grown-ups and one thing to learn. Tap a cover for the story, a look inside and where to buy it.</p>
   <nav class="tabs" aria-label="Show a set"><a class="tab" href="#all" data-filter="all" aria-pressed="true">All ten</a><a class="tab" href="#set-sea" data-filter="sea" aria-pressed="false" style="--set:#1F6F8B">Sea Set</a><a class="tab" href="#set-wild" data-filter="wild" aria-pressed="false" style="--set:#B5643A">Wild Australia Set</a><a class="tab" href="#set-out" data-filter="out" aria-pressed="false" style="--set:#4E8A3E">Out and About Set</a><a class="tab" href="#set-one" data-filter="one" aria-pressed="false" style="--set:#7A3558">A book to keep</a></nav>
+  <p class="choose-link"><a href="#help-me-choose">Can't choose? Three taps and Peanut will pick one for you</a></p>
 </div></section>
 
 <section class="set-section reveal" id="set-sea" data-set="sea" style="--set:#1F6F8B"><div class="wrap">
-  <div class="set-banner"><h2>The Sea Set</h2><p>Peanut's first three adventures, all by the water: snorkelling the reef, out on Poppy's boat, and poking about the rock pools with Nanny.</p></div>
+  <div class="set-banner painted-banner" style="--img:url(images/set-sea.webp);--pos:center 40%"><h2>The Sea Set</h2><p>Peanut's first three adventures, all by the water: snorkelling the reef, out on Poppy's boat, and poking about the rock pools with Nanny.</p></div>
   <div class="grid">
         <a class="bcard" href="books/colours-on-the-reef.html" aria-label="Colours on the Reef, Book 1">
           <span class="bcover"><img class="cover" src="images/thumbs/b1-cover.webp" alt="Front cover of Colours on the Reef" width="900" height="900" loading="lazy"></span>
@@ -65,7 +66,7 @@
 </div></section>
 
 <section class="set-section reveal" id="set-wild" data-set="wild" style="--set:#B5643A"><div class="wrap">
-  <div class="set-banner"><h2>The Wild Australia Set</h2><p>Peanut heads inland: into the rainforest in her gumboots, camping under the outback stars, and out to a flower farm full of tiny things.</p></div>
+  <div class="set-banner painted-banner" style="--img:url(images/set-wild.webp);--pos:center 30%"><h2>The Wild Australia Set</h2><p>Peanut heads inland: into the rainforest in her gumboots, camping under the outback stars, and out to a flower farm full of tiny things.</p></div>
   <div class="grid">
         <a class="bcard" href="books/the-daintree-rainforest.html" aria-label="The Daintree Rainforest, Book 4">
           <span class="bcover"><img class="cover" src="images/thumbs/b4-cover.webp" alt="Front cover of The Daintree Rainforest" width="900" height="900" loading="lazy"></span>
@@ -85,7 +86,7 @@
 </div></section>
 
 <section class="set-section reveal" id="set-out" data-set="out" style="--set:#4E8A3E"><div class="wrap">
-  <div class="set-banner"><h2>The Out and About Set</h2><p>Adventures closer to home: a day at the zoo, a bush walk along the river, and a rainy day at Nanny and Poppy's house.</p></div>
+  <div class="set-banner painted-banner" style="--img:url(images/set-out.webp);--pos:center 35%"><h2>The Out and About Set</h2><p>Adventures closer to home: a day at the zoo, a bush walk along the river, and a rainy day at Nanny and Poppy's house.</p></div>
   <div class="grid">
         <a class="bcard" href="books/peanut-at-the-zoo.html" aria-label="Peanut at the Zoo, Book 7">
           <span class="bcover"><img class="cover" src="images/thumbs/b7-cover.webp" alt="Front cover of Peanut at the Zoo" width="900" height="900" loading="lazy"></span>
@@ -105,7 +106,7 @@
 </div></section>
 
 <section class="set-section reveal" id="set-one" data-set="one" style="--set:#7A3558"><div class="wrap">
-  <div class="set-banner"><h2>A book to keep</h2><p>One special book on its own, about the people who came before us and the things we still do together.</p></div>
+  <div class="set-banner painted-banner" style="--img:url(images/set-one.webp);--pos:center 30%"><h2>A book to keep</h2><p>One special book on its own, about the people who came before us and the things we still do together.</p></div>
   <div class="grid one">
         <a class="bcard" href="books/a-long-line-of-love.html" aria-label="A Long Line of Love, Book 10">
           <span class="bcover"><img class="cover" src="images/thumbs/b10-cover.webp" alt="Front cover of A Long Line of Love" width="900" height="900" loading="lazy"></span>
@@ -113,6 +114,35 @@
           <span class="bmeta"><span class="badge">Long ago and now</span><span class="chip making" data-soon="b10">Coming Q2 2027</span></span>
         </a></div>
 </div></section>
+
+<section class="section chooser-wrap reveal" id="help-me-choose"><div class="wrap">
+  <div class="chooser">
+    <button class="critter at-tr small" type="button" data-say="A blue butterfly!" aria-label="Who is that? A blue butterfly!"><img src="images/critters/butterfly.webp" alt="" width="240" height="240" loading="lazy"></button>
+    <div class="ch-head">
+      <p class="kicker">Can't choose?</p>
+      <h2>Let Peanut help you pick</h2>
+      <p>Three quick taps and we'll find the best book to start with.</p>
+    </div>
+    <div class="ch-body">
+      <fieldset class="ch-step" data-step="0">
+        <legend><span class="ch-num">1 of 3</span>Who will read it most?</legend>
+        <div class="ch-opts"><button type="button" class="ch-opt" data-i="0">Mummy or Daddy</button><button type="button" class="ch-opt" data-i="1">Poppy</button><button type="button" class="ch-opt" data-i="2">Nanny</button><button type="button" class="ch-opt" data-i="3">Grandma</button><button type="button" class="ch-opt" data-i="4">The whole family</button></div>
+      </fieldset>
+      <fieldset class="ch-step" data-step="1" hidden>
+        <legend><span class="ch-num">2 of 3</span>What does your little one love?</legend>
+        <div class="ch-opts"><button type="button" class="ch-opt" data-i="0">The beach and the sea</button><button type="button" class="ch-opt" data-i="1">Big wild animals</button><button type="button" class="ch-opt" data-i="2">Bugs and flowers</button><button type="button" class="ch-opt" data-i="3">Splashing in the rain</button><button type="button" class="ch-opt" data-i="4">Birds and bush walks</button><button type="button" class="ch-opt" data-i="5">Family stories</button></div>
+      </fieldset>
+      <fieldset class="ch-step" data-step="2" hidden>
+        <legend><span class="ch-num">3 of 3</span>What would you like to learn together?</legend>
+        <div class="ch-opts"><button type="button" class="ch-opt" data-i="0">Colours, shapes and sizes</button><button type="button" class="ch-opt" data-i="1">Up, down, day and night</button><button type="button" class="ch-opt" data-i="2">Opposites</button><button type="button" class="ch-opt" data-i="3">The five senses</button><button type="button" class="ch-opt" data-i="4">The weather</button><button type="button" class="ch-opt" data-i="5">Where we come from</button></div>
+      </fieldset>
+      <div class="ch-result" hidden aria-live="polite"></div>
+      <div class="ch-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</div>
+<script type="application/json" id="chooser-data">{"q": [{"text": "Who will read it most?", "a": [{"label": "Mummy or Daddy", "pts": {"b1": 3, "b4": 3, "b7": 3}}, {"label": "Poppy", "pts": {"b2": 3, "b5": 2, "b6": 2, "b8": 3, "b9": 2}}, {"label": "Nanny", "pts": {"b3": 3, "b5": 2, "b9": 3}}, {"label": "Grandma", "pts": {"b6": 3, "b8": 2}}, {"label": "The whole family", "pts": {"b10": 3, "b9": 1}}]}, {"text": "What does your little one love?", "a": [{"label": "The beach and the sea", "pts": {"b1": 3, "b2": 3, "b3": 3}}, {"label": "Big wild animals", "pts": {"b7": 3, "b5": 2, "b4": 1}}, {"label": "Bugs and flowers", "pts": {"b6": 3, "b4": 2}}, {"label": "Splashing in the rain", "pts": {"b9": 3, "b4": 1}}, {"label": "Birds and bush walks", "pts": {"b8": 3, "b5": 1}}, {"label": "Family stories", "pts": {"b10": 3}}]}, {"text": "What would you like to learn together?", "a": [{"label": "Colours, shapes and sizes", "pts": {"b1": 2, "b2": 2, "b3": 2}}, {"label": "Up, down, day and night", "pts": {"b4": 2, "b5": 2}}, {"label": "Opposites", "pts": {"b7": 2}}, {"label": "The five senses", "pts": {"b8": 2, "b6": 1}}, {"label": "The weather", "pts": {"b9": 2}}, {"label": "Where we come from", "pts": {"b10": 2}}]}], "books": {"b1": {"n": 1, "title": "Colours on the Reef", "href": "books/colours-on-the-reef.html", "img": "images/thumbs/b1-cover.webp", "lesson": "Colours", "with": "with Mummy and Daddy", "when": "January 2027"}, "b2": {"n": 2, "title": "Out on Poppy's Boat", "href": "books/out-on-poppys-boat.html", "img": "images/thumbs/b2-cover.webp", "lesson": "Big and small", "with": "with Poppy", "when": "January 2027"}, "b3": {"n": 3, "title": "The Rock Pool", "href": "books/the-rock-pool.html", "img": "images/thumbs/b3-cover.webp", "lesson": "Shapes", "with": "with Nanny", "when": "January 2027"}, "b4": {"n": 4, "title": "The Daintree Rainforest", "href": "books/the-daintree-rainforest.html", "img": "images/thumbs/b4-cover.webp", "lesson": "Up and down", "with": "with Mummy and Daddy", "when": "Q2 2027"}, "b5": {"n": 5, "title": "Outback Camping", "href": "books/outback-camping.html", "img": "images/thumbs/b5-cover.webp", "lesson": "Day and night", "with": "with Poppy and Nanny", "when": "Q2 2027"}, "b6": {"n": 6, "title": "The Flower Farm", "href": "books/the-flower-farm.html", "img": "images/thumbs/b6-cover.webp", "lesson": "Small things", "with": "with Poppy and Grandma", "when": "Q2 2027"}, "b7": {"n": 7, "title": "Peanut at the Zoo", "href": "books/peanut-at-the-zoo.html", "img": "images/thumbs/b7-cover.webp", "lesson": "Opposites", "with": "with Mummy and Daddy", "when": "Q2 2027"}, "b8": {"n": 8, "title": "The Murray River", "href": "books/the-murray-river.html", "img": "images/thumbs/b8-cover.webp", "lesson": "Five senses", "with": "with Poppy and Grandma", "when": "Q2 2027"}, "b9": {"n": 9, "title": "A Rainy Day", "href": "books/a-rainy-day.html", "img": "images/thumbs/b9-cover.webp", "lesson": "Weather", "with": "with Nanny and Poppy", "when": "Q2 2027"}, "b10": {"n": 10, "title": "A Long Line of Love", "href": "books/a-long-line-of-love.html", "img": "images/thumbs/b10-cover.webp", "lesson": "Long ago and now", "with": "with Nanny, Poppy, GG and Daddy", "when": "Q2 2027"}}}</script>
+</section>
 <section class="wrap"><p class="fine spec">Every book is a 36-page square paperback, 8.5 &times; 8.5 in. <em>A Long Line of Love</em> runs to 40 pages. Inside each one: a "Can you find?" page, a moment to choose a favourite, and a note from Peanut's Dad.</p></section>
 
 <section class="section reveal"><div class="wrap">

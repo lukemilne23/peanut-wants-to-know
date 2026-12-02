@@ -15,7 +15,6 @@ NAV = [
     ("letter.html", "A Note from Peanut's Dad"),
     ("meet-peanut.html", "Meet Peanut"),
     ("read-together.html", "Read Together"),
-    ("share.html", "Share Your Story"),
 ]
 
 NOTE = [  # approved 27 Nov (D119), Books 1 to 9
@@ -26,13 +25,13 @@ NOTE = [  # approved 27 Nov (D119), Books 1 to 9
 ]
 
 SETS = [
-    dict(id="sea", name="The Sea Set", colour="#1F6F8B",
+    dict(id="sea", name="The Sea Set", colour="#1F6F8B", light="#D3EDF3",
          intro="Peanut's first three adventures, all by the water: snorkelling the reef, out on Poppy's boat, and poking about the rock pools with Nanny."),
-    dict(id="wild", name="The Wild Australia Set", colour="#B5643A",
+    dict(id="wild", name="The Wild Australia Set", colour="#B5643A", light="#F6E0CE",
          intro="Peanut heads inland: into the rainforest in her gumboots, camping under the outback stars, and out to a flower farm full of tiny things."),
-    dict(id="out", name="The Out and About Set", colour="#4E8A3E",
+    dict(id="out", name="The Out and About Set", colour="#4E8A3E", light="#E0EED6",
          intro="Adventures closer to home: a day at the zoo, a bush walk along the river, and a rainy day at Nanny and Poppy's house."),
-    dict(id="one", name="A book to keep", colour="#7A3558",
+    dict(id="one", name="A book to keep", colour="#7A3558", light="#F1DDE7",
          intro="One special book on its own, about the people who came before us and the things we still do together."),
 ]
 
@@ -138,16 +137,34 @@ def look_inside(b, root=""):
         return ""
     cards = "".join(f"""
       <figure class="peek">
-        <img src="{root}images/{b['id']}-page{n}.jpg" alt="A page from {b['title']}, {where.lower()}" width="1000" height="1000" loading="lazy">
+        <button class="zoom" type="button" aria-label="Open this page full size"><img src="{root}images/{b['id']}-page{n}.jpg" alt="A page from {b['title']}, {where.lower()}" width="1000" height="1000" loading="lazy"><span class="zoom-tip" aria-hidden="true">Tap to open</span></button>
         <figcaption><span class="peek-where">{where}</span><span class="verse">{'<br>'.join(verse_line(l) for l in lines)}</span></figcaption>
       </figure>""" for n, where, lines in items)
-    return f'<section class="inside reveal" aria-label="A look inside"><h2 class="look-h">A look inside</h2><div class="peeks">{cards}</div></section>'
+    return f'<section class="inside reveal" aria-label="A look inside"><h2 class="look-h">A look inside <span class="look-tip">Tap a page to open it</span></h2><div class="peeks">{cards}</div></section>'
 
 
 # ---------------- Release dates and book pages (redesign, 2 Dec) ----------------
-# 2 Dec (Luke): the Sea Set arrives in January 2027. Every other book says "Coming soon".
+# 2 Dec (Luke): the Sea Set arrives in January 2027, Books 4 to 10 in Q2 2027.
 # Once a book's Amazon link is pasted into site.js, its chip disappears and the buy buttons show.
-RELEASE = {"b1": "January 2027", "b2": "January 2027", "b3": "January 2027"}
+RELEASE = {"b1": "January 2027", "b2": "January 2027", "b3": "January 2027",
+           **{f"b{n}": "Q2 2027" for n in range(4, 11)}}  # 2 Dec (Luke): Books 4 to 10 in Q2 2027
+
+
+CRITTERS = {  # name: (what Peanut says when you tap it, book id)
+    "crab": ("A red crab!", "b1"), "clownfish": ("An orange fish!", "b1"), "turtle": ("A sea turtle!", "b1"),
+    "dolphin": ("Two BIG dolphins!", "b2"), "starfish": ("A STAR, not a fish!", "b3"),
+    "frog": ("A frog, green as can be!", "b4"), "butterfly": ("A blue butterfly!", "b4"),
+    "grasshopper": ("BOING! A bouncy bug!", "b6"), "giraffe": ("A giraffe, as TALL as a tree!", "b7"),
+    "lion": ("A sleepy lion!", "b7"), "lizard": ("A blue-tongue lizard!", "b8"), "perch": ("Wobbly as jelly!", "b8"),
+}
+BOOK_CRITTER = {"b1": "crab", "b2": "dolphin", "b3": "starfish", "b4": "frog", "b5": "butterfly", "b6": "grasshopper",
+                "b7": "giraffe", "b8": "lizard", "b9": "frog", "b10": "turtle"}
+
+
+def critter(name, pos="", root="", size=""):
+    say, _ = CRITTERS[name]
+    return (f'<button class="critter {pos} {size}" type="button" data-say="{say}" aria-label="Who is that? {say}">'
+            f'<img src="{root}images/critters/{name}.webp" alt="" width="240" height="240" loading="lazy"></button>')
 
 
 def slug(b):
@@ -199,7 +216,7 @@ HAT_SVG = '<svg class="o" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20"
 MENU_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'
 
 
-def page(slug_, title, desc, body, root="", current=None):
+def page(slug_, title, desc, body, root="", current=None, og="images/og-card.jpg"):
     current = current or slug_
     nav = "\n".join(
         f'<a href="{root}{href}"{" aria-current=\"page\"" if href == current else ""}>{label}</a>' for href, label in NAV)
@@ -215,7 +232,7 @@ def page(slug_, title, desc, body, root="", current=None):
 <link rel="canonical" href="{canon}">
 <meta property="og:title" content="{full_title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{SITE}/images/og-card.jpg">
+<meta property="og:image" content="{SITE}/{og}">
 <meta property="og:type" content="website">
 <link rel="icon" href="{root}images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -256,6 +273,12 @@ def page(slug_, title, desc, body, root="", current=None):
     </nav>
   </div>
 </footer>
+<dialog class="lightbox" aria-label="Page from the book">
+  <div class="lb-track"></div>
+  <button class="lb-btn lb-prev" type="button" aria-label="Previous page">&larr;</button>
+  <button class="lb-btn lb-next" type="button" aria-label="Next page">&rarr;</button>
+  <button class="lb-close" type="button" aria-label="Close">&times;</button>
+</dialog>
 <script src="{root}site.js"></script>
 </body>
 </html>
@@ -330,16 +353,20 @@ def grandparents(root=""):
       <p>There's a Poppy book, a Nanny book and a Grandma book, so every grandparent can give the one that's about them. Read it together on the next visit, or send it straight to the grandkids.</p>
     </div>
     <div class="gp-row">{covers}</div>
+    {critter('lizard', 'at-gift')}
   </div>
 </div></section>"""
 
 
 # ---------------- Pages ----------------
 
+SHELF_CRITTER = {"sea": "starfish", "wild": "frog", "out": "giraffe", "one": "perch"}
+
+
 def home():
     shelves = "\n".join(f"""
     <div class="shelf-block reveal" style="--set:{st['colour']}">
-      <div class="shelf-head"><h3>{st['name']}</h3><p>{st['intro']}</p></div>
+      <div class="shelf-head"><h3>{st['name']}</h3><p>{st['intro']}</p>{critter(SHELF_CRITTER[st['id']], 'at-shelf', size='small')}</div>
       <div class="shelf{' one' if len(BY_SET[st['id']]) == 1 else ''}">{''.join(card(b, show_title=False) for b in BY_SET[st['id']])}</div>
     </div>""" for st in SETS)
     perks = [("Ages 2 to 5", "Square paperbacks made for small hands and big laps."),
@@ -349,28 +376,41 @@ def home():
     perk_html = "".join(f'<li><strong>{h}</strong><span>{t}</span></li>' for h, t in perks)
     body = f"""
 <section class="hero hero-home"><div class="wrap">
-  <div class="hero-copy">
+  <div class="hero-top">
     <a class="launch-pill" href="books.html#set-sea"><span class="dot"></span>The Sea Set arrives January 2027</a>
     <h1>Every question is <span class="pinkword">worth asking.</span></h1>
-    <p class="lede">Ten rhyming picture books I made for my daughter, for us to sit close and wonder about the world together. Now I'm sharing them with every family who wants those same moments.</p>
+  </div>
+  <div class="hero-bottom">
+    <p class="lede">Ten rhyming picture books I made for my daughter, to sit close and wonder about the world together. Now they're for your family too.</p>
     <div class="actions">
       <a class="btn" href="books.html">See the books</a>
       <a class="btn alt" href="letter.html">Why I wrote them</a>
     </div>
   </div>
+  <div class="hero-art">
+  {critter('butterfly', 'at-tl')}{critter('crab', 'at-bl')}
   <div class="cover-stack float" aria-label="The three books in the Sea Set">
     <img src="images/b2-cover.jpg" alt="Out on Poppy's Boat cover" width="900" height="900">
     <img src="images/b3-cover.jpg" alt="The Rock Pool cover" width="900" height="900">
     <img src="images/b1-cover.jpg" alt="Colours on the Reef cover" width="900" height="900">
   </div>
+  </div>
 </div></section>
 
 <section class="perks-wrap"><div class="wrap"><ul class="perks">{perk_html}</ul></div></section>
 
+<section class="painted" style="--img:url(images/band-turtle.jpg)"><div class="wrap">
+  <div class="painted-copy reveal">
+    <p class="painted-q">Who is that? I want to <span class="know"><span>K</span><span>N</span><span>O</span><span>W</span><span>!</span></span></p>
+    <p>The question in every book. Little readers learn it by page two, and they're shouting it with Peanut by page three.</p>
+  </div>
+  {critter('clownfish', 'at-band', size='big')}
+</div></section>
+
 <section class="sea"><div class="wrap">
   <div class="sea-head reveal">
     <h2>Ten books, three sets, and one to keep</h2>
-    <p>In every book Peanut asks the question every small child asks, again and again: <span class="peanut-says refrain">Who is that? I want to <span class="know"><span>K</span><span>N</span><span>O</span><span>W</span><span>!</span></span></span></p>
+    <p>Each set has books with Mummy and Daddy and books with the grandparents, so there's one for every grown-up who reads with Peanut.</p>
   </div>
   {shelves}
   <p class="sea-more reveal"><a class="btn light" href="books.html">Explore all ten books</a></p>
@@ -401,7 +441,8 @@ def books():
   <div class="grid{' one' if len(BY_SET[st['id']]) == 1 else ''}">{''.join(card(b) for b in BY_SET[st['id']])}</div>
 </div></section>""" for st in SETS)
     body = f"""
-<section class="page-head"><div class="wrap">
+<section class="page-head with-critters"><div class="wrap">
+  {critter('turtle', 'at-head1')}{critter('lion', 'at-head2', size='small')}
   <h1>The Books</h1>
   <p class="lede">Ten small adventures, each with one of Peanut's grown-ups and one thing to learn. Tap a cover for the story, a look inside and where to buy it.</p>
   <nav class="tabs" aria-label="Show a set">{tabs}</nav>
@@ -431,10 +472,10 @@ def book_page(b):
     if next_b:
         pn += f'<a class="pn next" href="{next_b["slug"]}.html"><span>Book {next_b["n"]} &rarr;</span>{next_b["title"]}</a>'
     body = f"""
-<section class="book-hero" style="--set:{st['colour']}"><div class="wrap">
+<section class="book-hero" style="--set:{st['colour']};--light:{st['light']}"><div class="wrap">
   <p class="crumbs"><a href="{r}books.html">The Books</a> <span aria-hidden="true">›</span> <a href="{r}books.html#set-{st['id']}">{label}</a></p>
   <div class="book-top">
-    <div class="book-cover">{cover(b, 'cover', False, r)}</div>
+    <div class="book-cover">{cover(b, 'cover', False, r)}{critter(BOOK_CRITTER[b['id']], 'at-cover', r)}</div>
     <div class="book-copy">
       <p class="kicker">{label} · Book {b['n']} {status_chip(b)}</p>
       <h1>{b['title']}</h1>
@@ -458,13 +499,18 @@ def book_page(b):
 </div></section>"""
     html = page(b["href"], b["title"],
                 f"{b['title']}: a Peanut Wants to Know picture book for ages 2 to 5. {b['lead']}",
-                body, root=r, current="books.html")
+                body, root=r, current="books.html", og=f"images/{b['id']}-cover.jpg")
     return html
+
+
+def page_band(img, pos="center"):
+    return f'<div class="band-strip" style="--img:url(images/{img});--pos:{pos}" aria-hidden="true"></div>'
 
 
 def letter():
     body = f"""
-<section class="section"><div class="wrap letter-wrap">
+{page_band('band-beach.jpg', 'center 60%')}
+<section class="section overlap"><div class="wrap letter-wrap">
 {letter_block(kicker="At the back of every book")}
 </div></section>
 <section class="section tight"><div class="wrap narrow">
@@ -506,7 +552,7 @@ def meet():
     <p>Peanut's grown-ups are always close by, but you only ever see their traces. It keeps Peanut at the centre of the story, and it lets every child imagine their own Mum, Dad, Poppy, Nanny or Grandma on the page.</p>
     <div class="traces">{tcards}</div>
   </div>
-  <img class="art" src="images/traces.jpg" alt="Painted traces of the grown-ups: footprints, a big hand holding a small one, a stripy towel, thongs, round sunglasses on a bucket, and a black hat with a fishing rod" width="1000" height="1000" loading="lazy">
+  <div class="hero-art">{critter('grasshopper', 'at-tr', size='small')}<img class="art" src="images/traces.jpg" alt="Painted traces of the grown-ups: footprints, a big hand holding a small one, a stripy towel, thongs, round sunglasses on a bucket, and a black hat with a fishing rod" width="1000" height="1000" loading="lazy"></div>
 </div></section>
 
 <section class="section tight"><div class="wrap brave">
@@ -530,9 +576,12 @@ def read_together():
             ("Say \u201cI don't know\u201d", "You don't need the answers. Wonder out loud together. That's the whole point.")]
     t = "\n".join(f'<div class="tip"><h3>{h}</h3><p>{p}</p></div>' for h, p in tips)
     body = f"""
-<section class="page-head"><div class="wrap">
+<section class="hero inner-hero"><div class="wrap">
+  <div>
   <h1>Read Together</h1>
   <p class="lede">Some small ideas for bedtime, from one parent to another. None of this is homework. It's just ways to make the moment last a little longer.</p>
+  </div>
+  <div class="hero-art">{critter('frog', 'at-tr')}<img class="art" src="images/b4-page2.jpg" alt="Peanut in her yellow raincoat finding a green frog under a leaf" width="1000" height="935"></div>
 </div></section>
 <section><div class="wrap"><div class="tips">{t}</div></div></section>
 
@@ -581,9 +630,12 @@ def share():
   </div>"""
     story_box = story_form if FORMS_LIVE else story_soon
     body = f"""
-<section class="page-head"><div class="wrap">
+<section class="hero inner-hero"><div class="wrap">
+  <div>
   <h1>Share Your Story</h1>
   <p class="lede">Did your little one shout along with Peanut? Find the grown-ups' traces? Want to read it again and again? I'd love to hear about it. Every message gets read, by me.</p>
+  </div>
+  <div class="hero-art">{critter('dolphin', 'at-tr')}<img class="art" src="images/b2-page1.jpg" alt="Peanut on Poppy's boat waving at two leaping dolphins" width="1000" height="908"></div>
 </div></section>
 
 <section><div class="wrap share-grid">

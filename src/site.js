@@ -116,3 +116,58 @@ document.querySelectorAll("form.feedback-form").forEach((f) =>
 
 const y = document.getElementById("year");
 if (y) y.textContent = new Date().getFullYear();
+
+/* Creatures: they pop in and wiggle when they scroll into view.
+   Tap one and it wiggles again and says who it is, like Peanut would. */
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const critters = document.querySelectorAll(".critter");
+if ("IntersectionObserver" in window && !calm) {
+  const co = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (en.isIntersecting) {
+      const el = en.target;
+      setTimeout(() => el.classList.add("in"), 120 + Math.random() * 380);
+      co.unobserve(el);
+    }
+  }), { rootMargin: "0px 0px -12% 0px" });
+  critters.forEach((c) => co.observe(c));
+} else {
+  critters.forEach((c) => c.classList.add("in"));
+}
+critters.forEach((c) => c.addEventListener("click", () => {
+  c.classList.remove("wiggle", "talk");
+  void c.offsetWidth; // restart the animation
+  c.classList.add("wiggle", "talk");
+  clearTimeout(c._t);
+  c._t = setTimeout(() => c.classList.remove("talk"), 2400);
+}));
+
+/* A look inside: tap a page to open it full size, then swipe or use the arrows */
+const lb = document.querySelector(".lightbox");
+const peeks = [...document.querySelectorAll(".peek")];
+if (lb && peeks.length && lb.showModal) {
+  const track = lb.querySelector(".lb-track");
+  track.innerHTML = peeks.map((f) => {
+    const img = f.querySelector("img");
+    const where = f.querySelector(".peek-where");
+    const verse = f.querySelector(".verse");
+    return `<figure class="lb-slide"><img src="${img.getAttribute("src")}" alt="${img.alt}">` +
+      `<figcaption><span class="peek-where">${where ? where.textContent : ""}</span>` +
+      `<span class="verse">${verse ? verse.innerHTML : ""}</span></figcaption></figure>`;
+  }).join("");
+  const slides = [...track.children];
+  const go = (i) => slides[Math.max(0, Math.min(slides.length - 1, i))].scrollIntoView({ behavior: calm ? "auto" : "smooth", inline: "start", block: "nearest" });
+  const current = () => Math.round(track.scrollLeft / track.clientWidth);
+  peeks.forEach((f, i) => f.querySelector(".zoom").addEventListener("click", () => {
+    lb.showModal(); document.body.classList.add("lb-open");
+    requestAnimationFrame(() => { track.scrollLeft = i * track.clientWidth; });
+  }));
+  lb.querySelector(".lb-prev").addEventListener("click", () => go(current() - 1));
+  lb.querySelector(".lb-next").addEventListener("click", () => go(current() + 1));
+  lb.querySelector(".lb-close").addEventListener("click", () => lb.close());
+  lb.addEventListener("close", () => document.body.classList.remove("lb-open"));
+  lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
+  lb.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") go(current() + 1);
+    if (e.key === "ArrowLeft") go(current() - 1);
+  });
+}

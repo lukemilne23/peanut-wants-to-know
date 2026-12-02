@@ -38,8 +38,7 @@ SETS = [
 
 # status: "ready" = finished and on its way to Amazon; "making" = being illustrated or written
 BOOKS = [
-    # Books 1-6: printed back-cover blurbs (website pack, 27 Nov). Books 7-10: lines from the approved verse,
-    # since their blurbs aren't written yet.
+    # Back-cover blurbs: Books 1-6 as printed; Books 7-10 approved (D130, D137). Titles 7-10 locked 1 Dec (D137).
     dict(id="b1", n=1, set="sea", status="ready", title="Colours on the Reef", lesson="Colours", grownup="with Mummy and Daddy",
          lead="Peanut wants to know who lives under the sea.",
          shout="A RED crab. A YELLOW fish. A BLUE star. And a shy little GREY shark!",
@@ -65,21 +64,21 @@ BOOKS = [
          shout="A buzzy bee. A snapping snapdragon. A peek-a-boo spider! And a SEED that grows taller than Poppy!",
          more="Visit Grandma and Poppy's flower farm and learn to look closer, with a bouncy rhyme for little readers to read aloud together."),
     dict(id="b7", n=7, set="out", status="making", title="Peanut at the Zoo", lesson="Opposites", grownup="with Mummy and Daddy",
-         lead="A big day at the zoo with Mummy and Daddy, all about opposites.",
-         shout="\u201cA giraffe, as TALL as a tree! / Peanut's SHORT as short can be.\u201d",
-         more="Fast and slow, wet and dry, loud and quiet: every animal teaches a new pair."),
+         lead="Peanut wants to know who lives at the zoo.",
+         shout="A TALL giraffe. A SLOW old tortoise. A LOUD, LOUD roar! And a sleepy lion who's QUIET as can be!",
+         more="Spend a day at Perth Zoo with Mummy and Daddy and learn opposites, with a bouncy rhyme for little readers to read aloud together."),
     dict(id="b8", n=8, set="out", status="making", title="The Murray River", lesson="Five senses", grownup="with Poppy and Grandma",
-         lead="A bush walk along the river with Poppy, using all five senses.",
-         shout="\u201cClose your eyes and LISTEN well... / someone's laughing! Can you tell?\u201d",
-         more="Poppy takes Peanut on the walks he once took Mummy on, full of birds, lizards and things to wonder about."),
-    dict(id="b9", n=9, set="out", status="making", title="Rainy Day at Nanny and Poppy's", lesson="Weather", grownup="with Nanny and Poppy",
+         lead="Peanut wants to know what lives along the river.",
+         shout="Parrots to SEE. A kookaburra to HEAR. A python to TOUCH! And a golden fish that wobbles like jelly!",
+         more="Go bush walking with Poppy and learn your five senses, with a bouncy rhyme for little readers to read aloud together."),
+    dict(id="b9", n=9, set="out", status="making", title="A Rainy Day", lesson="Weather", grownup="with Nanny and Poppy",
          lead="Peanut wants to know what the weather will do today.",
-         shout="SUNNY, WINDY, CLOUDY, then a BOOM of thunder! And a RAINBOW over Nanny and Poppy's garden!",  # approved blurb D130
-         more="Sunshine, wind, clouds, puddles, a clap of thunder, and plenty of cuddles."),
+         shout="SUNNY, WINDY, CLOUDY, then a BOOM of thunder! And a RAINBOW over Nanny and Poppy's garden!",
+         more="Spend a rainy day with Nanny and Poppy and learn about the weather, with a bouncy rhyme for little readers to read aloud together."),
     dict(id="b10", n=10, set="one", status="making", title="A Long Line of Love", lesson="Long ago and now", grownup="with Nanny, Poppy, GG and Daddy",
-         lead="A special book about the people who came before us, and the things we still do together.",
-         shout="\u201cLONG AGO, and NOW, and ONE DAY too... / a long, long line of love, to you!\u201d",
-         more="Peanut does the things her great-grandparents once did, and finds out that's how they live on."),
+         lead="Peanut wants to know: was Nanny little, LONG AGO?",
+         shout="An old recipe book. Hot chips after swimming. Cards for silver coins! The things our family did LONG AGO, we still do NOW.",
+         more="Share the traditions that make a long line of love, with a bouncy rhyme for little readers to read aloud together."),
 ]
 BY_SET = {st["id"]: [b for b in BOOKS if b["set"] == st["id"]] for st in SETS}
 

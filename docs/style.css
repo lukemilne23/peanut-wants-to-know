@@ -639,3 +639,23 @@ body.lb-open { overflow: hidden; }
   .painted { background: linear-gradient(180deg, rgba(8,38,60,.2) 0%, rgba(8,38,60,.85) 68%), var(--img) 30% 40% / cover no-repeat; }
   .at-tl { left: -6px; top: -6px; }
 }
+/* Contact page */
+.contact-card { background: #fffaf0; border-radius: 20px; padding: 20px 22px; border-left: 6px solid var(--pink); margin-top: 20px; max-width: 520px; }
+.contact-card .kicker { margin-bottom: .2em; }
+.contact-email { font: 600 clamp(1.2rem, 4.6vw, 1.6rem) var(--display); margin: 0 0 12px; overflow-wrap: anywhere; }
+.contact-email a { color: var(--ink); text-decoration-color: var(--pink); }
+.why-write { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 16px; }
+.reviews-wrap[hidden] { display: none; }
+@media (max-width: 860px) { .why-write { grid-template-columns: 1fr; } }
+/* Nothing may push the page sideways on a phone (tilted art, hidden speech bubbles) */
+html, body { overflow-x: clip; }
+/* Creatures near the right edge open their speech bubble to the left */
+.at-tr::after, .at-band::after, .at-shelf::after, .at-gift::after, .at-head2::after, .at-cover::after { left: auto; right: -4px; translate: 0 6px; }
+.at-tr.talk::after, .at-band.talk::after, .at-shelf.talk::after, .at-gift.talk::after, .at-head2.talk::after, .at-cover.talk::after { translate: 0 0; }
+.at-tr::before, .at-band::before, .at-shelf::before, .at-gift::before, .at-head2::before, .at-cover::before { left: auto; right: 30px; translate: 0 6px; }
+.at-tr.talk::before, .at-band.talk::before, .at-shelf.talk::before, .at-gift.talk::before, .at-head2.talk::before, .at-cover.talk::before { translate: 0 0; }
+.critter:not(.talk)::after, .critter:not(.talk)::before { visibility: hidden; }
+/* Creature beside each book cover: sit in the corner, clear of the title */
+.at-cover { right: -18px; bottom: -40px; width: 78px; height: 78px; }
+@media (max-width: 860px) { .at-cover { right: -6px; bottom: -36px; width: 58px; height: 58px; } }
+.tab { min-height: 44px; display: inline-flex; align-items: center; }

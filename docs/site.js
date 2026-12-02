@@ -171,3 +171,16 @@ if (lb && peeks.length && lb.showModal) {
     if (e.key === "ArrowLeft") go(current() - 1);
   });
 }
+
+/* Contact: copy the email address (mail links don't open for everyone) */
+document.querySelectorAll(".copy-email").forEach((b) => b.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(b.dataset.email); b.textContent = "Copied!"; }
+  catch (e) { b.textContent = b.dataset.email; }
+  setTimeout(() => { b.textContent = "Copy the address"; }, 2500);
+}));
+/* Review links only show once at least one book has one */
+const rw = document.querySelector(".reviews-wrap");
+if (rw && Object.values(PWTK.review).some(Boolean)) {
+  rw.hidden = false;
+  rw.querySelectorAll("li").forEach((li) => { if (li.querySelector("[aria-disabled]")) li.remove(); });
+}

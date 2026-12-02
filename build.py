@@ -15,6 +15,7 @@ NAV = [
     ("letter.html", "A Note from Peanut's Dad"),
     ("meet-peanut.html", "Meet Peanut"),
     ("read-together.html", "Read Together"),
+    ("contact.html", "Contact"),
 ]
 
 NOTE = [  # approved 27 Nov (D119), Books 1 to 9
@@ -81,7 +82,7 @@ BOOKS = [
 ]
 BY_SET = {st["id"]: [b for b in BOOKS if b["set"] == st["id"]] for st in SETS}
 
-NOTE_LAST = [  # approved 27 Nov (D119), wording updated 1 Dec (D135), Book 10 only
+NOTE_LAST = [  # Book 10 only (D119, D135). 2 Dec (Luke): not shown on the website; the standard note does the job
     "This last book is a little different. It's about the people who love our children: the ones they know, and the ones they only just missed.",
     "Peanut will never meet Grumpy, Nanna Evie or Gran, but she'll grow up with what they left behind: hot chips after swimming, an old recipe book stuffed with clippings, tiles across the table with a cup of tea, and far too many presents at Christmas. They live on in the things we still do together.",
     "Bake the old recipes, tell the stories and play one more game before bed. One day your kids will pass them on too.",
@@ -90,12 +91,13 @@ NOTE_LAST = [  # approved 27 Nov (D119), wording updated 1 Dec (D135), Book 10 o
 ]
 
 
-def cover(b, cls="cover", lazy=True, root=""):
+def cover(b, cls="cover", lazy=True, root="", thumb=False):
     """Real cover if the image exists, otherwise a painted title card."""
     path = SRC / "images" / f"{b['id']}-cover.jpg"
     ld = ' loading="lazy"' if lazy else ""
     if path.exists():
-        return f'<img class="{cls}" src="{root}images/{b["id"]}-cover.jpg" alt="Front cover of {b["title"]}" width="900" height="900"{ld}>'
+        src = f'{root}images/thumbs/{b["id"]}-cover.webp' if thumb else f'{root}images/{b["id"]}-cover.jpg'
+        return f'<img class="{cls}" src="{src}" alt="Front cover of {b["title"]}" width="900" height="900"{ld}>'
     colour = next(s["colour"] for s in SETS if s["id"] == b["set"])
     return (f'<div class="{cls} card-cover" style="--set:{colour}" role="img" aria-label="{b["title"]}, cover coming soon">'
             f'<img src="{root}images/logo-icon.jpg" alt="" width="360" height="360"{ld}>'
@@ -205,7 +207,7 @@ def card(b, root="", show_title=True, lazy=True):
     t = f'<span class="card-title">{b["title"]}</span>' if show_title else ""
     return f"""
         <a class="bcard" href="{root}{b['href']}" aria-label="{b['title']}, Book {b['n']}">
-          <span class="bcover">{cover(b, 'cover', lazy, root)}</span>
+          <span class="bcover">{cover(b, 'cover', lazy, root, thumb=True)}</span>
           {t}
           <span class="bmeta"><span class="badge">{b['lesson']}</span>{status_chip(b)}</span>
         </a>"""
@@ -268,7 +270,7 @@ def page(slug_, title, desc, body, root="", current=None, og="images/og-card.jpg
       <a href="{root}books.html">The Books</a>
       <a href="{root}letter.html">A Note from Peanut's Dad</a>
       <a href="{root}read-together.html">Read Together</a>
-      <a href="{root}share.html">Contact</a>
+      <a href="{root}contact.html">Contact</a>
       <a href="{root}privacy.html">Privacy</a>
     </nav>
   </div>
@@ -342,7 +344,7 @@ GRAND = [("b2", "Poppy"), ("b3", "Nanny"), ("b6", "Grandma")]
 
 def grandparents(root=""):
     covers = "".join(f"""
-      <a class="gp" href="{root}{BOOKS[int(i[1:]) - 1]['href']}">{cover(BOOKS[int(i[1:]) - 1], 'cover', True, root)}<span>The {who} book</span></a>"""
+      <a class="gp" href="{root}{BOOKS[int(i[1:]) - 1]['href']}">{cover(BOOKS[int(i[1:]) - 1], 'cover', True, root, thumb=True)}<span>The {who} book</span></a>"""
                      for i, who in GRAND)
     return f"""
 <section class="section reveal"><div class="wrap">
@@ -390,16 +392,16 @@ def home():
   <div class="hero-art">
   {critter('butterfly', 'at-tl')}{critter('crab', 'at-bl')}
   <div class="cover-stack float" aria-label="The three books in the Sea Set">
-    <img src="images/b2-cover.jpg" alt="Out on Poppy's Boat cover" width="900" height="900">
-    <img src="images/b3-cover.jpg" alt="The Rock Pool cover" width="900" height="900">
-    <img src="images/b1-cover.jpg" alt="Colours on the Reef cover" width="900" height="900">
+    <img src="images/thumbs/b2-cover.webp" alt="Out on Poppy's Boat cover" width="900" height="900">
+    <img src="images/thumbs/b3-cover.webp" alt="The Rock Pool cover" width="900" height="900">
+    <img src="images/thumbs/b1-cover.webp" alt="Colours on the Reef cover" width="900" height="900">
   </div>
   </div>
 </div></section>
 
 <section class="perks-wrap"><div class="wrap"><ul class="perks">{perk_html}</ul></div></section>
 
-<section class="painted" style="--img:url(images/band-turtle.jpg)"><div class="wrap">
+<section class="painted" style="--img:url(images/band-turtle.webp)"><div class="wrap">
   <div class="painted-copy reveal">
     <p class="painted-q">Who is that? I want to <span class="know"><span>K</span><span>N</span><span>O</span><span>W</span><span>!</span></span></p>
     <p>The question in every book. Little readers learn it by page two, and they're shouting it with Peanut by page three.</p>
@@ -517,10 +519,7 @@ def letter():
   <h2>Why I'm sharing them</h2>
   <p>I didn't set out to write books to sell. I wanted to make something special for my daughter, something that was ours. Somewhere along the way I realised the moment we share at bedtime isn't just ours. It's every parent's, and every grandparent's.</p>
     <p>The grown-ups only ever appear as hands, shoes and sunglasses, so every family reading can picture their own.</p>
-  <p>If a book helps you find one of those moments with your own kids, that's the best thing it could do. <a href="share.html">I'd love to hear about it.</a></p>
-</div></section>
-<section class="section"><div class="wrap letter-wrap">
-{letter_block(NOTE_LAST, heading="The last note", hid="letter-last", sign="Stay curious, and keep remembering.", kicker="From A Long Line of Love, Book 10")}
+  <p>If a book helps you find one of those moments with your own kids, that's the best thing it could do. <a href="contact.html">I'd love to hear about it.</a></p>
 </div></section>
 {signup("Write to me, and I'll write back", "Join the letters and I'll send a short note now and then: new books, a free colouring page, and a read-together idea. No more than once a month.")}"""
     return page("letter.html", "A Note from Peanut's Dad",
@@ -629,32 +628,37 @@ def share():
     <p class="fine">Please don't include your child's full name or photos.</p>
   </div>"""
     story_box = story_form if FORMS_LIVE else story_soon
+    story_box = story_form if FORMS_LIVE else ""
     body = f"""
 <section class="hero inner-hero"><div class="wrap">
   <div>
-  <h1>Share Your Story</h1>
-  <p class="lede">Did your little one shout along with Peanut? Find the grown-ups' traces? Want to read it again and again? I'd love to hear about it. Every message gets read, by me.</p>
+  <h1>Say hello</h1>
+  <p class="lede">Did your little one shout along with Peanut? Spot the grown-ups' traces? Ask for it again and again? I'd love to hear about it. Every message gets read, by me.</p>
+  <div class="contact-card">
+    <p class="kicker">Email Peanut's Dad</p>
+    <p class="contact-email"><a href="mailto:{EMAIL}">{EMAIL}</a></p>
+    <button class="btn alt copy-email" type="button" data-email="{EMAIL}">Copy the address</button>
+  </div>
   </div>
   <div class="hero-art">{critter('dolphin', 'at-tr')}<img class="art" src="images/b2-page1.jpg" alt="Peanut on Poppy's boat waving at two leaping dolphins" width="1000" height="908"></div>
 </div></section>
 
-<section><div class="wrap share-grid">
-  {story_box}
-
-  <div>
-    <h2>From families</h2>
-    <div class="callout">
-      <p>The first families are reading now. With their permission, their stories will appear here.</p>
-    </div>
-    <h3>Leaving a review</h3>
-    <p>If a book found a place on your shelf, an honest review on Amazon helps other parents find it. It means a lot to a small, home-made series.</p>
-    <ul class="list">{reviews}</ul>
-    <h3>Anything else</h3>
-    <p>For schools, libraries and everything else, email <strong>{EMAIL}</strong></p>
+<section class="section tight"><div class="wrap">
+  <div class="why-write">
+    <div class="tip"><h3>Your reading moments</h3><p>The line they shout, the page they always turn back to, the grown-up they spotted. Once story sharing opens, I'd love to show some here, but only with your permission.</p></div>
+    <div class="tip"><h3>Schools, libraries and groups</h3><p>Reading Peanut with a class, a playgroup or a library story time? Get in touch about copies for your group.</p></div>
+    <div class="tip"><h3>Anything else</h3><p>A question about the books, a kind word, or a spelling mistake I missed. All welcome.</p></div>
   </div>
-</div></section>"""
-    return page("share.html", "Share Your Story",
-                "Tell Peanut's Dad about your family's reading moments, leave a review, or get in touch.",
+  <p class="fine">Please don't include your child's full name or photos. See the <a href="privacy.html">privacy policy</a>.</p>
+</div></section>
+<section class="reviews-wrap" hidden><div class="wrap">
+  <h2>Leaving a review</h2>
+  <p>If a book found a place on your shelf, an honest review on Amazon helps other parents find it. It means a lot to a small, home-made series.</p>
+  <ul class="list">{reviews}</ul>
+</div></section>
+{story_box}"""
+    return page("contact.html", "Contact",
+                "Get in touch with Peanut's Dad: share your family's reading moments, ask about copies for schools and libraries, or just say hello.",
                 body)
 
 
@@ -690,10 +694,13 @@ def main():
     shutil.copytree(SRC, DIST)
     pages = {"index.html": home(), "books.html": books(), "letter.html": letter(),
              "meet-peanut.html": meet(), "read-together.html": read_together(),
-             "share.html": share(), "privacy.html": privacy()}
+             "contact.html": share(), "privacy.html": privacy()}
     for b in BOOKS:
         pages[b["href"]] = book_page(b)
     (DIST / "books").mkdir(exist_ok=True)
+    (DIST / "share.html").write_text('<!DOCTYPE html><meta charset="utf-8"><title>Contact | Peanut Wants to Know</title>'
+                                     '<meta http-equiv="refresh" content="0; url=contact.html"><link rel="canonical" href="' + SITE + '/contact.html">'
+                                     '<a href="contact.html">Contact Peanut\'s Dad</a>', encoding="utf-8")
     for name, html in pages.items():
         (DIST / name).write_text(html, encoding="utf-8")
     # sitemap for search engines

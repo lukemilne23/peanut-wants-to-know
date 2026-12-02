@@ -23,20 +23,64 @@ const PWTK = {
   feedbackEndpoint: "", // Formspree form URL
 };
 
-/* Amazon buttons: <a data-book="b1" data-store="au"> */
+/* Buy blocks: <div data-buy="b1">. With no Amazon link yet, one quiet "Coming to Amazon" line shows.
+   Paste a link above and the buy buttons appear, and the book's "Coming soon" tag disappears. */
 document.querySelectorAll("[data-book][data-store]").forEach((a) => {
   const url = (PWTK.amazon[a.dataset.book] || {})[a.dataset.store];
-  if (url) {
-    a.href = url;
-    a.removeAttribute("aria-disabled");
-    a.rel = "noopener";
-  } else {
-    a.setAttribute("aria-disabled", "true");
-    a.removeAttribute("href");
-    const store = a.dataset.store === "au" ? "Amazon.com.au" : "Amazon.com";
-    a.textContent = `Coming soon to ${store}`;
+  if (url) { a.href = url; a.rel = "noopener"; } else { a.remove(); }
+});
+document.querySelectorAll("[data-buy]").forEach((box) => {
+  const links = PWTK.amazon[box.dataset.buy] || {};
+  if (links.au || links.us) {
+    box.querySelector(".buy-live").hidden = false;
+    box.querySelector(".buy-soon").hidden = true;
   }
 });
+document.querySelectorAll("[data-soon]").forEach((chip) => {
+  const links = PWTK.amazon[chip.dataset.soon] || {};
+  if (links.au || links.us) chip.remove();
+});
+
+/* Phone menu */
+const menuBtn = document.querySelector(".menu-btn");
+if (menuBtn) {
+  menuBtn.addEventListener("click", () => {
+    const open = menuBtn.getAttribute("aria-expanded") !== "true";
+    menuBtn.setAttribute("aria-expanded", String(open));
+    document.body.classList.toggle("nav-open", open);
+  });
+}
+/* Header gets a soft shadow once you scroll */
+const head = document.querySelector(".site-head");
+const onScroll = () => head && head.classList.toggle("scrolled", window.scrollY > 8);
+window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+/* The Books: set filter tabs */
+const tabs = document.querySelectorAll(".tab[data-filter]");
+tabs.forEach((t) => t.addEventListener("click", (e) => {
+  e.preventDefault();
+  const f = t.dataset.filter;
+  tabs.forEach((x) => x.setAttribute("aria-pressed", String(x === t)));
+  document.querySelectorAll(".set-section[data-set]").forEach((s) => {
+    s.hidden = f !== "all" && s.dataset.set !== f;
+    s.classList.add("in");
+  });
+}));
+if (location.hash.startsWith("#set-")) {
+  const t = document.querySelector(`.tab[data-filter="${location.hash.slice(5)}"]`);
+  if (t) t.click();
+}
+
+/* Gentle fade-in as sections scroll into view */
+const reveals = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+  }), { rootMargin: "0px 0px -8% 0px" });
+  reveals.forEach((r) => io.observe(r));
+} else {
+  reveals.forEach((r) => r.classList.add("in"));
+}
 
 document.querySelectorAll("[data-review]").forEach((a) => {
   const url = PWTK.review[a.dataset.review];

@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -23,7 +24,8 @@
     <a class="brand" href="index.html" aria-label="Peanut Wants to Know, home">
       <img class="wordmark" src="images/logo-wordmark.jpg" alt="Peanut Wants to Know" width="720" height="384">
     </a>
-    <nav class="nav" aria-label="Main">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Menu</span></button>
+    <nav class="nav" id="site-nav" aria-label="Main">
 <a href="index.html">Home</a>
 <a href="books.html">The Books</a>
 <a href="letter.html">A Note from Peanut's Dad</a>
@@ -59,12 +61,14 @@
 <footer class="site-foot">
   <div class="wrap">
     <div>
-      <p><strong>Peanut Wants to Know</strong><br>Picture books by Peanut's Dad, published by Peanut's Dad Books.</p>
+      <img class="foot-mark" src="images/logo-icon.jpg" alt="" width="360" height="360" loading="lazy">
+      <p><strong>Peanut Wants to Know</strong><br>Rhyming picture books for ages 2 to 5, by Peanut's Dad. Published by Peanut's Dad Books.</p>
       <p class="fine">&copy; <span id="year">2026</span> Peanut's Dad Books. Written in Australia.</p>
     </div>
     <nav aria-label="Footer">
       <a href="books.html">The Books</a>
       <a href="letter.html">A Note from Peanut's Dad</a>
+      <a href="read-together.html">Read Together</a>
       <a href="share.html">Contact</a>
       <a href="privacy.html">Privacy</a>
     </nav>

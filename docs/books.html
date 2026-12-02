@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -23,7 +24,8 @@
     <a class="brand" href="index.html" aria-label="Peanut Wants to Know, home">
       <img class="wordmark" src="images/logo-wordmark.jpg" alt="Peanut Wants to Know" width="720" height="384">
     </a>
-    <nav class="nav" aria-label="Main">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Menu</span></button>
+    <nav class="nav" id="site-nav" aria-label="Main">
 <a href="index.html">Home</a>
 <a href="books.html" aria-current="page">The Books</a>
 <a href="letter.html">A Note from Peanut's Dad</a>
@@ -37,262 +39,96 @@
 
 <section class="page-head"><div class="wrap">
   <h1>The Books</h1>
-  <p class="lede">Each book follows Peanut on one small adventure with her grown-ups. Inside every book you'll find a "Can you find?" page, a moment for your little one to choose their favourite, and my note at the back.</p>
-  <p class="jump"><a href="#set-sea">The Sea Set</a> · <a href="#set-wild">The Wild Australia Set</a> · <a href="#set-out">The Out and About Set</a> · <a href="#set-one">A book to keep</a></p>
-  <p class="fine">Every book is a 36-page paperback, 8.5 &times; 8.5 in. <em>A Long Line of Love</em> runs to 40 pages.</p>
+  <p class="lede">Ten small adventures, each with one of Peanut's grown-ups and one thing to learn. Tap a cover for the story, a look inside and where to buy it.</p>
+  <nav class="tabs" aria-label="Show a set"><a class="tab" href="#all" data-filter="all" aria-pressed="true">All ten</a><a class="tab" href="#set-sea" data-filter="sea" aria-pressed="false" style="--set:#1F6F8B">Sea Set</a><a class="tab" href="#set-wild" data-filter="wild" aria-pressed="false" style="--set:#B5643A">Wild Australia Set</a><a class="tab" href="#set-out" data-filter="out" aria-pressed="false" style="--set:#4E8A3E">Out and About Set</a><a class="tab" href="#set-one" data-filter="one" aria-pressed="false" style="--set:#7A3558">A book to keep</a></nav>
 </div></section>
 
-<section class="set-section" id="set-sea" style="--set:#1F6F8B"><div class="wrap">
+<section class="set-section reveal" id="set-sea" data-set="sea" style="--set:#1F6F8B"><div class="wrap">
   <div class="set-banner"><h2>The Sea Set</h2><p>Peanut's first three adventures, all by the water: snorkelling the reef, out on Poppy's boat, and poking about the rock pools with Nanny.</p></div>
-  
-  <article class="book-row" id="b1">
-    <div><img class="cover" src="images/b1-cover.jpg" alt="Front cover of Colours on the Reef" width="900" height="900" loading="lazy"></div>
-    <div>
-      <p class="kicker">The Sea Set, Book 1 </p>
-      <h3 class="row-title">Colours on the Reef</h3>
-      <p class="blurb">Peanut wants to know who lives under the sea.<br><span class="shout">A RED crab. A YELLOW fish. A BLUE star. And a shy little GREY shark!</span></p>
-      <p>Dive in with Peanut and learn your colours on the reef, with a bouncy rhyme for little readers to read aloud together.</p>
-      <dl class="facts">
-        <dt>Learning</dt><dd>Colours</dd>
-        <dt>Reading with</dt><dd>Mummy and Daddy</dd>
-        <dt>Ages</dt><dd>2 to 5</dd>
-      </dl>
-      <div class="actions buy"><a class="btn alt" data-book="b1" data-store="au">Buy on Amazon.com.au</a><a class="btn alt" data-book="b1" data-store="us">Buy on Amazon.com</a></div>
-    </div>
-    <div class="inside"><p class="look-label">A look inside</p><div class="peeks">
-      <figure class="peek">
-        <img src="images/b1-page1.jpg" alt="A page from Colours on the Reef, spread 1" width="1000" height="1000" loading="lazy">
-        <figcaption><span class="peek-where">Spread 1</span><span class="verse">In the sun, by the sea,<br>Peanut laughs, <span class="pk">“Look at me!”</span><br>She has fins on her feet.<br>Who is down there to meet?<br><span class="pk">Who is that? I want to KNOW!</span></span></figcaption>
-      </figure>
-      <figure class="peek">
-        <img src="images/b1-page2.jpg" alt="A page from Colours on the Reef, spread 5" width="1000" height="1000" loading="lazy">
-        <figcaption><span class="peek-where">Spread 5</span><span class="verse">An ORANGE fish, look!<br>She peeps out of her nook.<br>Her nook is all wiggly.<br>It's soft and it's jiggly!<br><span class="pk">Who is that? I want to KNOW!</span></span></figcaption>
-      </figure></div></div>
-  </article>
-  <article class="book-row" id="b2">
-    <div><img class="cover" src="images/b2-cover.jpg" alt="Front cover of Out on Poppy's Boat" width="900" height="900" loading="lazy"></div>
-    <div>
-      <p class="kicker">The Sea Set, Book 2 </p>
-      <h3 class="row-title">Out on Poppy's Boat</h3>
-      <p class="blurb">Peanut wants to know what lives out in the big blue sea.<br><span class="shout">A SMALL silver fish. Two BIG dolphins. And the BIGGEST splash of all!</span></p>
-      <p>Hop aboard Poppy's boat and learn big and small, with a bouncy rhyme for little readers to read aloud together.</p>
-      <dl class="facts">
-        <dt>Learning</dt><dd>Big and small</dd>
-        <dt>Reading with</dt><dd>Poppy</dd>
-        <dt>Ages</dt><dd>2 to 5</dd>
-      </dl>
-      <div class="actions buy"><a class="btn alt" data-book="b2" data-store="au">Buy on Amazon.com.au</a><a class="btn alt" data-book="b2" data-store="us">Buy on Amazon.com</a></div>
-    </div>
-    <div class="inside"><p class="look-label">A look inside</p><div class="peeks">
-      <figure class="peek">
-        <img src="images/b2-page1.jpg" alt="A page from Out on Poppy's Boat, spread 4" width="1000" height="1000" loading="lazy">
-        <figcaption><span class="peek-where">Spread 4</span><span class="verse">Who comes leaping so near?<br>Two BIG dolphins are here!<br>They go up. They go down.<br>They go round and around!</span></figcaption>
-      </figure>
-      <figure class="peek">
-        <img src="images/b2-page2.jpg" alt="A page from Out on Poppy's Boat, spread 10" width="1000" height="1000" loading="lazy">
-        <figcaption><span class="peek-where">Spread 10</span><span class="verse">But this BIG fish just eats<br>teeny, tiny sea treats!<br><strong class="cheer">Peanut giggles. Peanut grins.</strong><br><strong class="cheer">What a gentle giant! Peanut WINS!</strong></span></figcaption>
-      </figure></div></div>
-  </article>
-  <article class="book-row" id="b3">
-    <div><img class="cover" src="images/b3-cover.jpg" alt="Front cover of The Rock Pool" width="900" height="900" loading="lazy"></div>
-    <div>
-      <p class="kicker">The Sea Set, Book 3 </p>
-      <h3 class="row-title">The Rock Pool</h3>
-      <p class="blurb">Peanut wants to know what hides in the rock pools.<br><span class="shout">A SPIRAL snail. A STAR with five arms. And a rock that looks back!</span></p>
-      <p>Explore the rock pools with Nanny and learn your shapes, with a bouncy rhyme for little readers to read aloud together.</p>
-      <dl class="facts">
-        <dt>Learning</dt><dd>Shapes</dd>
-        <dt>Reading with</dt><dd>Nanny</dd>
-        <dt>Ages</dt><dd>2 to 5</dd>
-      </dl>
-      <div class="actions buy"><a class="btn alt" data-book="b3" data-store="au">Buy on Amazon.com.au</a><a class="btn alt" data-book="b3" data-store="us">Buy on Amazon.com</a></div>
-    </div>
-    <div class="inside"><p class="look-label">A look inside</p><div class="peeks">
-      <figure class="peek">
-        <img src="images/b3-page2.jpg" alt="A page from The Rock Pool, spread 4" width="1000" height="1000" loading="lazy">
-        <figcaption><span class="peek-where">Spread 4</span><span class="verse">In the weed, what is there?<br>Five long arms, everywhere!<br>They go wiggle and swish.<br>It's a STAR, not a fish!<br><span class="pk">Who is that? I want to KNOW!</span></span></figcaption>
-      </figure>
-      <figure class="peek">
-        <img src="images/b3-page1.jpg" alt="A page from The Rock Pool, spread 11" width="1000" height="1000" loading="lazy">
-        <figcaption><span class="peek-where">Spread 11</span><span class="verse">Then a shell starts to creep!<br><span class="pk">“Is it magic? Let's peep!”</span><br>Out pop legs, and two eyes.<br>It's a crab! What a surprise!<br><span class="pk">Who is that? I want to KNOW!</span></span></figcaption>
-      </figure></div></div>
-  </article>
+  <div class="grid">
+        <a class="bcard" href="books/colours-on-the-reef.html" aria-label="Colours on the Reef, Book 1">
+          <span class="bcover"><img class="cover" src="images/b1-cover.jpg" alt="Front cover of Colours on the Reef" width="900" height="900" loading="lazy"></span>
+          <span class="card-title">Colours on the Reef</span>
+          <span class="bmeta"><span class="badge">Colours</span><span class="chip making" data-soon="b1">Coming January 2027</span></span>
+        </a>
+        <a class="bcard" href="books/out-on-poppys-boat.html" aria-label="Out on Poppy's Boat, Book 2">
+          <span class="bcover"><img class="cover" src="images/b2-cover.jpg" alt="Front cover of Out on Poppy's Boat" width="900" height="900" loading="lazy"></span>
+          <span class="card-title">Out on Poppy's Boat</span>
+          <span class="bmeta"><span class="badge">Big and small</span><span class="chip making" data-soon="b2">Coming January 2027</span></span>
+        </a>
+        <a class="bcard" href="books/the-rock-pool.html" aria-label="The Rock Pool, Book 3">
+          <span class="bcover"><img class="cover" src="images/b3-cover.jpg" alt="Front cover of The Rock Pool" width="900" height="900" loading="lazy"></span>
+          <span class="card-title">The Rock Pool</span>
+          <span class="bmeta"><span class="badge">Shapes</span><span class="chip making" data-soon="b3">Coming January 2027</span></span>
+        </a></div>
 </div></section>
 
-<section class="set-section" id="set-wild" style="--set:#B5643A"><div class="wrap">
+<section class="set-section reveal" id="set-wild" data-set="wild" style="--set:#B5643A"><div class="wrap">
   <div class="set-banner"><h2>The Wild Australia Set</h2><p>Peanut heads inland: into the rainforest in her gumboots, camping under the outback stars, and out to a flower farm full of tiny things.</p></div>
-  
-  <article class="book-row" id="b4">
-    <div><img class="cover" src="images/b4-cover.jpg" alt="Front cover of The Daintree Rainforest" width="900" height="900" loading="lazy"></div>
-    <div>
-      <p class="kicker">The Wild Australia Set, Book 4 </p>
-      <h3 class="row-title">The Daintree Rainforest</h3>
-      <p class="blurb">Peanut wants to know who lives in the rainforest.<br><span class="shout">A laughing bird UP high. A frog hiding UNDER a leaf. And a lizard who hides AROUND the tree!</span></p>
-      <p>Explore the Daintree with Mum and Dad and learn where things are, with a bouncy rhyme for little readers to read aloud together.</p>
-      <dl class="facts">
-        <dt>Learning</dt><dd>Up and down</dd>
-        <dt>Reading with</dt><dd>Mummy and Daddy</dd>
-        <dt>Ages</dt><dd>2 to 5</dd>
-      </dl>
-      <div class="actions buy"><a class="btn alt" data-book="b4" data-store="au">Buy on Amazon.com.au</a><a class="btn alt" data-book="b4" data-store="us">Buy on Amazon.com</a></div>
-    </div>
-    <div class="inside"><p class="look-label">A look inside</p><div class="peeks">
-      <figure class="peek">
-        <img src="images/b4-page2.jpg" alt="A page from The Daintree Rainforest, spread 4" width="1000" height="1000" loading="lazy">
-        <figcaption><span class="peek-where">Spread 4</span><span class="verse">It is raining! Drip, drop!<br>UNDER leaves, hop, hop, hop!<br><span class="pk">“Who is hiding? Let's see...”</span><br>It's a frog, green as can be!</span></figcaption>
-      </figure>
-      <figure class="peek">
-        <img src="images/b4-page1.jpg" alt="A page from The Daintree Rainforest, spread 5" width="1000" height="1000" loading="lazy">
-        <figcaption><span class="peek-where">Spread 5</span><span class="verse"><span class="pk">“OVER ferns, OVER me,</span><br><span class="pk">flutters something blue and free!”</span><br>Is it a piece of the sky?<br>It's a blue butterfly!<br><span class="pk">Who is that? I want to KNOW!</span></span></figcaption>
-      </figure></div></div>
-  </article>
-  <article class="book-row" id="b5">
-    <div><img class="cover" src="images/b5-cover.jpg" alt="Front cover of Outback Camping" width="900" height="900" loading="lazy"></div>
-    <div>
-      <p class="kicker">The Wild Australia Set, Book 5 </p>
-      <h3 class="row-title">Outback Camping</h3>
-      <p class="blurb">Peanut wants to know who is out in the outback.<br><span class="shout">Budgies in the MORNING. A dingo at NIGHT. And a river of stars across the sky!</span></p>
-      <p>Go camping with Poppy and Nanny and learn day and night, with a bouncy rhyme for little readers to read aloud together.</p>
-      <dl class="facts">
-        <dt>Learning</dt><dd>Day and night</dd>
-        <dt>Reading with</dt><dd>Poppy and Nanny</dd>
-        <dt>Ages</dt><dd>2 to 5</dd>
-      </dl>
-      <div class="actions buy"><a class="btn alt" data-book="b5" data-store="au">Buy on Amazon.com.au</a><a class="btn alt" data-book="b5" data-store="us">Buy on Amazon.com</a></div>
-    </div>
-    <div class="inside"><p class="look-label">A look inside</p><div class="peeks">
-      <figure class="peek">
-        <img src="images/b5-page1.jpg" alt="A page from Outback Camping, spread 2" width="1000" height="1000" loading="lazy">
-        <figcaption><span class="peek-where">Spread 2</span><span class="verse">Whoosh! A green cloud flies by,<br>swooping low, swooping high!<br>Hundreds of budgies, small and bright,<br>chirping in the MORNING light!</span></figcaption>
-      </figure>
-      <figure class="peek">
-        <img src="images/b5-page2.jpg" alt="A page from Outback Camping, spread 10" width="1000" height="1000" loading="lazy">
-        <figcaption><span class="peek-where">Spread 10</span><span class="verse">It's a dingo! Up high,<br>singing songs to the sky!<br><strong class="cheer">Peanut giggles. Peanut grins.</strong><br><strong class="cheer">A MOON song! Peanut WINS!</strong></span></figcaption>
-      </figure></div></div>
-  </article>
-  <article class="book-row" id="b6">
-    <div><img class="cover" src="images/b6-cover.jpg" alt="Front cover of The Flower Farm" width="900" height="900" loading="lazy"></div>
-    <div>
-      <p class="kicker">The Wild Australia Set, Book 6 </p>
-      <h3 class="row-title">The Flower Farm</h3>
-      <p class="blurb">Peanut wants to know what lives among the flowers.<br><span class="shout">A buzzy bee. A snapping snapdragon. A peek-a-boo spider! And a SEED that grows taller than Poppy!</span></p>
-      <p>Visit Grandma and Poppy's flower farm and learn to look closer, with a bouncy rhyme for little readers to read aloud together.</p>
-      <dl class="facts">
-        <dt>Learning</dt><dd>Small things</dd>
-        <dt>Reading with</dt><dd>Poppy and Grandma</dd>
-        <dt>Ages</dt><dd>2 to 5</dd>
-      </dl>
-      <div class="actions buy"><a class="btn alt" data-book="b6" data-store="au">Buy on Amazon.com.au</a><a class="btn alt" data-book="b6" data-store="us">Buy on Amazon.com</a></div>
-    </div>
-    <div class="inside"><p class="look-label">A look inside</p><div class="peeks">
-      <figure class="peek">
-        <img src="images/b6-page1.jpg" alt="A page from The Flower Farm, spread 6" width="1000" height="1000" loading="lazy">
-        <figcaption><span class="peek-where">Spread 6</span><span class="verse">Snapdragons, tall in a row.<br>Squeeze one gently... SNAP! Hello!<br>A red ladybird! Count the spots:<br>one, two, three... lots and lots!</span></figcaption>
-      </figure>
-      <figure class="peek">
-        <img src="images/b6-page2.jpg" alt="A page from The Flower Farm, spread 7" width="1000" height="1000" loading="lazy">
-        <figcaption><span class="peek-where">Spread 7</span><span class="verse">Poppy grows POPPIES! It's true!<br>Bright red flowers, just for you!<br>Hiding in the red, something green...<br>BOING! The bounciest bug she's seen!</span></figcaption>
-      </figure></div></div>
-  </article>
+  <div class="grid">
+        <a class="bcard" href="books/the-daintree-rainforest.html" aria-label="The Daintree Rainforest, Book 4">
+          <span class="bcover"><img class="cover" src="images/b4-cover.jpg" alt="Front cover of The Daintree Rainforest" width="900" height="900" loading="lazy"></span>
+          <span class="card-title">The Daintree Rainforest</span>
+          <span class="bmeta"><span class="badge">Up and down</span><span class="chip making" data-soon="b4">Coming soon</span></span>
+        </a>
+        <a class="bcard" href="books/outback-camping.html" aria-label="Outback Camping, Book 5">
+          <span class="bcover"><img class="cover" src="images/b5-cover.jpg" alt="Front cover of Outback Camping" width="900" height="900" loading="lazy"></span>
+          <span class="card-title">Outback Camping</span>
+          <span class="bmeta"><span class="badge">Day and night</span><span class="chip making" data-soon="b5">Coming soon</span></span>
+        </a>
+        <a class="bcard" href="books/the-flower-farm.html" aria-label="The Flower Farm, Book 6">
+          <span class="bcover"><img class="cover" src="images/b6-cover.jpg" alt="Front cover of The Flower Farm" width="900" height="900" loading="lazy"></span>
+          <span class="card-title">The Flower Farm</span>
+          <span class="bmeta"><span class="badge">Small things</span><span class="chip making" data-soon="b6">Coming soon</span></span>
+        </a></div>
 </div></section>
 
-<section class="set-section" id="set-out" style="--set:#4E8A3E"><div class="wrap">
+<section class="set-section reveal" id="set-out" data-set="out" style="--set:#4E8A3E"><div class="wrap">
   <div class="set-banner"><h2>The Out and About Set</h2><p>Adventures closer to home: a day at the zoo, a bush walk along the river, and a rainy day at Nanny and Poppy's house.</p></div>
-  
-  <article class="book-row" id="b7">
-    <div><img class="cover" src="images/b7-cover.jpg" alt="Front cover of Peanut at the Zoo" width="900" height="900" loading="lazy"></div>
-    <div>
-      <p class="kicker">The Out and About Set, Book 7 <span class="chip making">Coming soon</span></p>
-      <h3 class="row-title">Peanut at the Zoo</h3>
-      <p class="blurb">Peanut wants to know who lives at the zoo.<br><span class="shout">A TALL giraffe. A SLOW old tortoise. A LOUD, LOUD roar! And a sleepy lion who's QUIET as can be!</span></p>
-      <p>Spend a day at Perth Zoo with Mummy and Daddy and learn opposites, with a bouncy rhyme for little readers to read aloud together.</p>
-      <dl class="facts">
-        <dt>Learning</dt><dd>Opposites</dd>
-        <dt>Reading with</dt><dd>Mummy and Daddy</dd>
-        <dt>Ages</dt><dd>2 to 5</dd>
-      </dl>
-      <p class="soon">This one is still being made, and it's coming soon.</p>
-    </div>
-    <div class="inside"><p class="look-label">A look inside</p><div class="peeks">
-      <figure class="peek">
-        <img src="images/b7-page1.jpg" alt="A page from Peanut at the Zoo, spread 2" width="1000" height="1000" loading="lazy">
-        <figcaption><span class="peek-where">Spread 2</span><span class="verse">A giraffe, as TALL as a tree!<br>Peanut's SHORT as short can be.<br>Up on Daddy's shoulders... WOW!<br><span class="pk">“Look at me! I'm TALL now!”</span></span></figcaption>
-      </figure>
-      <figure class="peek">
-        <img src="images/b7-page2.jpg" alt="A page from Peanut at the Zoo, spread 10" width="1000" height="1000" loading="lazy">
-        <figcaption><span class="peek-where">Spread 10</span><span class="verse">It's the lion! Just a yawn,<br>soft and QUIET on the lawn.<br><strong class="cheer">Peanut giggles. Peanut grins.</strong><br><strong class="cheer">A sleepy lion! Peanut WINS!</strong></span></figcaption>
-      </figure></div></div>
-  </article>
-  <article class="book-row" id="b8">
-    <div><img class="cover" src="images/b8-cover.jpg" alt="Front cover of The Murray River" width="900" height="900" loading="lazy"></div>
-    <div>
-      <p class="kicker">The Out and About Set, Book 8 <span class="chip making">Coming soon</span></p>
-      <h3 class="row-title">The Murray River</h3>
-      <p class="blurb">Peanut wants to know what lives along the river.<br><span class="shout">Parrots to SEE. A kookaburra to HEAR. A python to TOUCH! And a golden fish that wobbles like jelly!</span></p>
-      <p>Go bush walking with Poppy and learn your five senses, with a bouncy rhyme for little readers to read aloud together.</p>
-      <dl class="facts">
-        <dt>Learning</dt><dd>Five senses</dd>
-        <dt>Reading with</dt><dd>Poppy and Grandma</dd>
-        <dt>Ages</dt><dd>2 to 5</dd>
-      </dl>
-      <p class="soon">This one is still being made, and it's coming soon.</p>
-    </div>
-    <div class="inside"><p class="look-label">A look inside</p><div class="peeks">
-      <figure class="peek">
-        <img src="images/b8-page2.jpg" alt="A page from The Murray River, spread 7" width="1000" height="1000" loading="lazy">
-        <figcaption><span class="peek-where">Spread 7</span><span class="verse">LOOK! What's sunning on a log?<br>Short and stumpy... not a frog!<br>Out pops a tongue, as BLUE as the sky!<br><span class="pk">“A blue-tongue lizard! Hello! Hi!”</span></span></figcaption>
-      </figure>
-      <figure class="peek">
-        <img src="images/b8-page1.jpg" alt="A page from The Murray River, spread 11" width="1000" height="1000" loading="lazy">
-        <figcaption><span class="peek-where">Spread 11</span><span class="verse">Splash! Poppy's line goes TUG and pull.<br>Peanut can FEEL it... the line is full!<br>Up comes a fish with a golden belly!<br><span class="pk">“A yellowbelly! Wobbly as jelly!”</span></span></figcaption>
-      </figure></div></div>
-  </article>
-  <article class="book-row" id="b9">
-    <div><img class="cover" src="images/b9-cover.jpg" alt="Front cover of A Rainy Day" width="900" height="900" loading="lazy"></div>
-    <div>
-      <p class="kicker">The Out and About Set, Book 9 <span class="chip making">Coming soon</span></p>
-      <h3 class="row-title">A Rainy Day</h3>
-      <p class="blurb">Peanut wants to know what the weather will do today.<br><span class="shout">SUNNY, WINDY, CLOUDY, then a BOOM of thunder! And a RAINBOW over Nanny and Poppy's garden!</span></p>
-      <p>Spend a rainy day with Nanny and Poppy and learn about the weather, with a bouncy rhyme for little readers to read aloud together.</p>
-      <dl class="facts">
-        <dt>Learning</dt><dd>Weather</dd>
-        <dt>Reading with</dt><dd>Nanny and Poppy</dd>
-        <dt>Ages</dt><dd>2 to 5</dd>
-      </dl>
-      <p class="soon">This one is still being made, and it's coming soon.</p>
-    </div>
-    
-  </article>
+  <div class="grid">
+        <a class="bcard" href="books/peanut-at-the-zoo.html" aria-label="Peanut at the Zoo, Book 7">
+          <span class="bcover"><img class="cover" src="images/b7-cover.jpg" alt="Front cover of Peanut at the Zoo" width="900" height="900" loading="lazy"></span>
+          <span class="card-title">Peanut at the Zoo</span>
+          <span class="bmeta"><span class="badge">Opposites</span><span class="chip making" data-soon="b7">Coming soon</span></span>
+        </a>
+        <a class="bcard" href="books/the-murray-river.html" aria-label="The Murray River, Book 8">
+          <span class="bcover"><img class="cover" src="images/b8-cover.jpg" alt="Front cover of The Murray River" width="900" height="900" loading="lazy"></span>
+          <span class="card-title">The Murray River</span>
+          <span class="bmeta"><span class="badge">Five senses</span><span class="chip making" data-soon="b8">Coming soon</span></span>
+        </a>
+        <a class="bcard" href="books/a-rainy-day.html" aria-label="A Rainy Day, Book 9">
+          <span class="bcover"><img class="cover" src="images/b9-cover.jpg" alt="Front cover of A Rainy Day" width="900" height="900" loading="lazy"></span>
+          <span class="card-title">A Rainy Day</span>
+          <span class="bmeta"><span class="badge">Weather</span><span class="chip making" data-soon="b9">Coming soon</span></span>
+        </a></div>
 </div></section>
 
-<section class="set-section" id="set-one" style="--set:#7A3558"><div class="wrap">
+<section class="set-section reveal" id="set-one" data-set="one" style="--set:#7A3558"><div class="wrap">
   <div class="set-banner"><h2>A book to keep</h2><p>One special book on its own, about the people who came before us and the things we still do together.</p></div>
-  
-  <article class="book-row" id="b10">
-    <div><img class="cover" src="images/b10-cover.jpg" alt="Front cover of A Long Line of Love" width="900" height="900" loading="lazy"></div>
-    <div>
-      <p class="kicker">A book to keep, Book 10 <span class="chip making">Coming soon</span></p>
-      <h3 class="row-title">A Long Line of Love</h3>
-      <p class="blurb">Peanut wants to know: was Nanny little, LONG AGO?<br><span class="shout">An old recipe book. Hot chips after swimming. Cards for silver coins! The things our family did LONG AGO, we still do NOW.</span></p>
-      <p>Share the traditions that make a long line of love, with a bouncy rhyme for little readers to read aloud together.</p>
-      <dl class="facts">
-        <dt>Learning</dt><dd>Long ago and now</dd>
-        <dt>Reading with</dt><dd>Nanny, Poppy, GG and Daddy</dd>
-        <dt>Ages</dt><dd>2 to 5</dd>
-      </dl>
-      <p class="soon">This one is still being made, and it's coming soon.</p>
-    </div>
-    
-  </article>
+  <div class="grid one">
+        <a class="bcard" href="books/a-long-line-of-love.html" aria-label="A Long Line of Love, Book 10">
+          <span class="bcover"><img class="cover" src="images/b10-cover.jpg" alt="Front cover of A Long Line of Love" width="900" height="900" loading="lazy"></span>
+          <span class="card-title">A Long Line of Love</span>
+          <span class="bmeta"><span class="badge">Long ago and now</span><span class="chip making" data-soon="b10">Coming soon</span></span>
+        </a></div>
 </div></section>
-<section><div class="wrap">
-  <aside class="callout">
-    <h3>A book for every grandparent</h3>
-    <p>Grandparents, these are made for you. There's a Poppy book, a Nanny book and a Grandma book, so you can give the one that's about you. Order through Amazon and send it straight to the grandkids.</p>
-  </aside>
+<section class="wrap"><p class="fine spec">Every book is a 36-page square paperback, 8.5 &times; 8.5 in. <em>A Long Line of Love</em> runs to 40 pages. Inside each one: a "Can you find?" page, a moment to choose a favourite, and a note from Peanut's Dad.</p></section>
+
+<section class="section reveal"><div class="wrap">
+  <div class="gift">
+    <div>
+      <p class="kicker">A gift idea</p>
+      <h2>A book for every grandparent</h2>
+      <p>There's a Poppy book, a Nanny book and a Grandma book, so every grandparent can give the one that's about them. Read it together on the next visit, or send it straight to the grandkids.</p>
+    </div>
+    <div class="gp-row">
+      <a class="gp" href="books/out-on-poppys-boat.html"><img class="cover" src="images/b2-cover.jpg" alt="Front cover of Out on Poppy's Boat" width="900" height="900" loading="lazy"><span>The Poppy book</span></a>
+      <a class="gp" href="books/the-rock-pool.html"><img class="cover" src="images/b3-cover.jpg" alt="Front cover of The Rock Pool" width="900" height="900" loading="lazy"><span>The Nanny book</span></a>
+      <a class="gp" href="books/the-flower-farm.html"><img class="cover" src="images/b6-cover.jpg" alt="Front cover of The Flower Farm" width="900" height="900" loading="lazy"><span>The Grandma book</span></a></div>
+  </div>
 </div></section>
 
-<section class="section"><div class="wrap">
+<section class="section reveal" id="letters"><div class="wrap">
   <div class="signup">
     <div>
       <h2>Letters from Peanut's Dad</h2>
@@ -309,12 +145,14 @@
 <footer class="site-foot">
   <div class="wrap">
     <div>
-      <p><strong>Peanut Wants to Know</strong><br>Picture books by Peanut's Dad, published by Peanut's Dad Books.</p>
+      <img class="foot-mark" src="images/logo-icon.jpg" alt="" width="360" height="360" loading="lazy">
+      <p><strong>Peanut Wants to Know</strong><br>Rhyming picture books for ages 2 to 5, by Peanut's Dad. Published by Peanut's Dad Books.</p>
       <p class="fine">&copy; <span id="year">2026</span> Peanut's Dad Books. Written in Australia.</p>
     </div>
     <nav aria-label="Footer">
       <a href="books.html">The Books</a>
       <a href="letter.html">A Note from Peanut's Dad</a>
+      <a href="read-together.html">Read Together</a>
       <a href="share.html">Contact</a>
       <a href="privacy.html">Privacy</a>
     </nav>

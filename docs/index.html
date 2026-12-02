@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -23,7 +24,8 @@
     <a class="brand" href="index.html" aria-label="Peanut Wants to Know, home">
       <img class="wordmark" src="images/logo-wordmark.jpg" alt="Peanut Wants to Know" width="720" height="384">
     </a>
-    <nav class="nav" aria-label="Main">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Menu</span></button>
+    <nav class="nav" id="site-nav" aria-label="Main">
 <a href="index.html" aria-current="page">Home</a>
 <a href="books.html">The Books</a>
 <a href="letter.html">A Note from Peanut's Dad</a>
@@ -35,123 +37,134 @@
 </header>
 <main id="main">
 
-<section class="hero"><div class="wrap">
-  <div>
-    <p class="kicker">Rhyming picture books for ages 2 to 5</p>
+<section class="hero hero-home"><div class="wrap">
+  <div class="hero-copy">
+    <a class="launch-pill" href="books.html#set-sea"><span class="dot"></span>The Sea Set arrives January 2027</a>
     <h1>Every question is <span class="pinkword">worth asking.</span></h1>
-    <p class="lede">Ten picture books I made for my daughter, for us to sit close and wonder about the world together. Now I'm sharing them with every family who wants those same moments.</p>
+    <p class="lede">Ten rhyming picture books I made for my daughter, for us to sit close and wonder about the world together. Now I'm sharing them with every family who wants those same moments.</p>
     <div class="actions">
-      <a class="btn" href="letter.html">Read my note</a>
-      <a class="btn alt" href="books.html">See the books</a>
+      <a class="btn" href="books.html">See the books</a>
+      <a class="btn alt" href="letter.html">Why I wrote them</a>
     </div>
   </div>
-  <div class="cover-stack" aria-label="Three of the book covers">
-    <img src="images/b4-cover.jpg" alt="The Daintree Rainforest cover" width="900" height="900">
-    <img src="images/b6-cover.jpg" alt="The Flower Farm cover" width="900" height="900">
+  <div class="cover-stack float" aria-label="The three books in the Sea Set">
+    <img src="images/b2-cover.jpg" alt="Out on Poppy's Boat cover" width="900" height="900">
+    <img src="images/b3-cover.jpg" alt="The Rock Pool cover" width="900" height="900">
     <img src="images/b1-cover.jpg" alt="Colours on the Reef cover" width="900" height="900">
   </div>
 </div></section>
 
+<section class="perks-wrap"><div class="wrap"><ul class="perks"><li><strong>Ages 2 to 5</strong><span>Square paperbacks made for small hands and big laps.</span></li><li><strong>A rhyme that bounces</strong><span>Short, singable lines little ones learn by heart.</span></li><li><strong>One small lesson</strong><span>Colours, shapes, opposites, the weather and more.</span></li><li><strong>Grown-ups in hiding</strong><span>Only their hands, shoes and hats. Who could it be?</span></li></ul></div></section>
+
 <section class="sea"><div class="wrap">
-  <div class="sea-head">
+  <div class="sea-head reveal">
     <h2>Ten books, three sets, and one to keep</h2>
-    <p>Each set has a book with Mummy and Daddy and books with the grandparents, so there's one for every grown-up who reads with Peanut. And in every book she asks the question every small child asks, again and again: <span class="peanut-says refrain">Who is that? I want to <span class="know"><span>K</span><span>N</span><span>O</span><span>W</span><span>!</span></span></span></p>
+    <p>In every book Peanut asks the question every small child asks, again and again: <span class="peanut-says refrain">Who is that? I want to <span class="know"><span>K</span><span>N</span><span>O</span><span>W</span><span>!</span></span></span></p>
   </div>
   
-    <div class="set-block">
-      <div class="set-head"><h3>The Sea Set</h3><p>Peanut's first three adventures, all by the water: snorkelling the reef, out on Poppy's boat, and poking about the rock pools with Nanny.</p></div>
-      <div class="minis">
-        <a class="mini" href="books.html#b1">
-          <img class="cover" src="images/b1-cover.jpg" alt="Front cover of Colours on the Reef" width="900" height="900" loading="lazy">
-          <span class="mini-title">Colours on the Reef</span>
-          <span class="mini-meta"><span class="badge">Colours</span> </span>
+    <div class="shelf-block reveal" style="--set:#1F6F8B">
+      <div class="shelf-head"><h3>The Sea Set</h3><p>Peanut's first three adventures, all by the water: snorkelling the reef, out on Poppy's boat, and poking about the rock pools with Nanny.</p></div>
+      <div class="shelf">
+        <a class="bcard" href="books/colours-on-the-reef.html" aria-label="Colours on the Reef, Book 1">
+          <span class="bcover"><img class="cover" src="images/b1-cover.jpg" alt="Front cover of Colours on the Reef" width="900" height="900" loading="lazy"></span>
+          
+          <span class="bmeta"><span class="badge">Colours</span><span class="chip making" data-soon="b1">Coming January 2027</span></span>
         </a>
-        <a class="mini" href="books.html#b2">
-          <img class="cover" src="images/b2-cover.jpg" alt="Front cover of Out on Poppy's Boat" width="900" height="900" loading="lazy">
-          <span class="mini-title">Out on Poppy's Boat</span>
-          <span class="mini-meta"><span class="badge">Big and small</span> </span>
+        <a class="bcard" href="books/out-on-poppys-boat.html" aria-label="Out on Poppy's Boat, Book 2">
+          <span class="bcover"><img class="cover" src="images/b2-cover.jpg" alt="Front cover of Out on Poppy's Boat" width="900" height="900" loading="lazy"></span>
+          
+          <span class="bmeta"><span class="badge">Big and small</span><span class="chip making" data-soon="b2">Coming January 2027</span></span>
         </a>
-        <a class="mini" href="books.html#b3">
-          <img class="cover" src="images/b3-cover.jpg" alt="Front cover of The Rock Pool" width="900" height="900" loading="lazy">
-          <span class="mini-title">The Rock Pool</span>
-          <span class="mini-meta"><span class="badge">Shapes</span> </span>
+        <a class="bcard" href="books/the-rock-pool.html" aria-label="The Rock Pool, Book 3">
+          <span class="bcover"><img class="cover" src="images/b3-cover.jpg" alt="Front cover of The Rock Pool" width="900" height="900" loading="lazy"></span>
+          
+          <span class="bmeta"><span class="badge">Shapes</span><span class="chip making" data-soon="b3">Coming January 2027</span></span>
         </a></div>
     </div>
 
-    <div class="set-block">
-      <div class="set-head"><h3>The Wild Australia Set</h3><p>Peanut heads inland: into the rainforest in her gumboots, camping under the outback stars, and out to a flower farm full of tiny things.</p></div>
-      <div class="minis">
-        <a class="mini" href="books.html#b4">
-          <img class="cover" src="images/b4-cover.jpg" alt="Front cover of The Daintree Rainforest" width="900" height="900" loading="lazy">
-          <span class="mini-title">The Daintree Rainforest</span>
-          <span class="mini-meta"><span class="badge">Up and down</span> </span>
+    <div class="shelf-block reveal" style="--set:#B5643A">
+      <div class="shelf-head"><h3>The Wild Australia Set</h3><p>Peanut heads inland: into the rainforest in her gumboots, camping under the outback stars, and out to a flower farm full of tiny things.</p></div>
+      <div class="shelf">
+        <a class="bcard" href="books/the-daintree-rainforest.html" aria-label="The Daintree Rainforest, Book 4">
+          <span class="bcover"><img class="cover" src="images/b4-cover.jpg" alt="Front cover of The Daintree Rainforest" width="900" height="900" loading="lazy"></span>
+          
+          <span class="bmeta"><span class="badge">Up and down</span><span class="chip making" data-soon="b4">Coming soon</span></span>
         </a>
-        <a class="mini" href="books.html#b5">
-          <img class="cover" src="images/b5-cover.jpg" alt="Front cover of Outback Camping" width="900" height="900" loading="lazy">
-          <span class="mini-title">Outback Camping</span>
-          <span class="mini-meta"><span class="badge">Day and night</span> </span>
+        <a class="bcard" href="books/outback-camping.html" aria-label="Outback Camping, Book 5">
+          <span class="bcover"><img class="cover" src="images/b5-cover.jpg" alt="Front cover of Outback Camping" width="900" height="900" loading="lazy"></span>
+          
+          <span class="bmeta"><span class="badge">Day and night</span><span class="chip making" data-soon="b5">Coming soon</span></span>
         </a>
-        <a class="mini" href="books.html#b6">
-          <img class="cover" src="images/b6-cover.jpg" alt="Front cover of The Flower Farm" width="900" height="900" loading="lazy">
-          <span class="mini-title">The Flower Farm</span>
-          <span class="mini-meta"><span class="badge">Small things</span> </span>
+        <a class="bcard" href="books/the-flower-farm.html" aria-label="The Flower Farm, Book 6">
+          <span class="bcover"><img class="cover" src="images/b6-cover.jpg" alt="Front cover of The Flower Farm" width="900" height="900" loading="lazy"></span>
+          
+          <span class="bmeta"><span class="badge">Small things</span><span class="chip making" data-soon="b6">Coming soon</span></span>
         </a></div>
     </div>
 
-    <div class="set-block">
-      <div class="set-head"><h3>The Out and About Set</h3><p>Adventures closer to home: a day at the zoo, a bush walk along the river, and a rainy day at Nanny and Poppy's house.</p></div>
-      <div class="minis">
-        <a class="mini" href="books.html#b7">
-          <img class="cover" src="images/b7-cover.jpg" alt="Front cover of Peanut at the Zoo" width="900" height="900" loading="lazy">
-          <span class="mini-title">Peanut at the Zoo</span>
-          <span class="mini-meta"><span class="badge">Opposites</span> <span class="chip making">Coming soon</span></span>
+    <div class="shelf-block reveal" style="--set:#4E8A3E">
+      <div class="shelf-head"><h3>The Out and About Set</h3><p>Adventures closer to home: a day at the zoo, a bush walk along the river, and a rainy day at Nanny and Poppy's house.</p></div>
+      <div class="shelf">
+        <a class="bcard" href="books/peanut-at-the-zoo.html" aria-label="Peanut at the Zoo, Book 7">
+          <span class="bcover"><img class="cover" src="images/b7-cover.jpg" alt="Front cover of Peanut at the Zoo" width="900" height="900" loading="lazy"></span>
+          
+          <span class="bmeta"><span class="badge">Opposites</span><span class="chip making" data-soon="b7">Coming soon</span></span>
         </a>
-        <a class="mini" href="books.html#b8">
-          <img class="cover" src="images/b8-cover.jpg" alt="Front cover of The Murray River" width="900" height="900" loading="lazy">
-          <span class="mini-title">The Murray River</span>
-          <span class="mini-meta"><span class="badge">Five senses</span> <span class="chip making">Coming soon</span></span>
+        <a class="bcard" href="books/the-murray-river.html" aria-label="The Murray River, Book 8">
+          <span class="bcover"><img class="cover" src="images/b8-cover.jpg" alt="Front cover of The Murray River" width="900" height="900" loading="lazy"></span>
+          
+          <span class="bmeta"><span class="badge">Five senses</span><span class="chip making" data-soon="b8">Coming soon</span></span>
         </a>
-        <a class="mini" href="books.html#b9">
-          <img class="cover" src="images/b9-cover.jpg" alt="Front cover of A Rainy Day" width="900" height="900" loading="lazy">
-          <span class="mini-title">A Rainy Day</span>
-          <span class="mini-meta"><span class="badge">Weather</span> <span class="chip making">Coming soon</span></span>
+        <a class="bcard" href="books/a-rainy-day.html" aria-label="A Rainy Day, Book 9">
+          <span class="bcover"><img class="cover" src="images/b9-cover.jpg" alt="Front cover of A Rainy Day" width="900" height="900" loading="lazy"></span>
+          
+          <span class="bmeta"><span class="badge">Weather</span><span class="chip making" data-soon="b9">Coming soon</span></span>
         </a></div>
     </div>
 
-    <div class="set-block">
-      <div class="set-head"><h3>A book to keep</h3><p>One special book on its own, about the people who came before us and the things we still do together.</p></div>
-      <div class="minis single">
-        <a class="mini" href="books.html#b10">
-          <img class="cover" src="images/b10-cover.jpg" alt="Front cover of A Long Line of Love" width="900" height="900" loading="lazy">
-          <span class="mini-title">A Long Line of Love</span>
-          <span class="mini-meta"><span class="badge">Long ago and now</span> <span class="chip making">Coming soon</span></span>
+    <div class="shelf-block reveal" style="--set:#7A3558">
+      <div class="shelf-head"><h3>A book to keep</h3><p>One special book on its own, about the people who came before us and the things we still do together.</p></div>
+      <div class="shelf one">
+        <a class="bcard" href="books/a-long-line-of-love.html" aria-label="A Long Line of Love, Book 10">
+          <span class="bcover"><img class="cover" src="images/b10-cover.jpg" alt="Front cover of A Long Line of Love" width="900" height="900" loading="lazy"></span>
+          
+          <span class="bmeta"><span class="badge">Long ago and now</span><span class="chip making" data-soon="b10">Coming soon</span></span>
         </a></div>
     </div>
+  <p class="sea-more reveal"><a class="btn light" href="books.html">Explore all ten books</a></p>
 </div></section>
 
-<section class="section"><div class="wrap letter-wrap">
-
+<section class="section reveal"><div class="wrap note-split">
+  <div class="note-side">
+    <p class="kicker">At the back of every book</p>
+    <h2>Why a dad wrote ten picture books</h2>
+    <p>I didn't set out to write books to sell. I wanted to make something special for my daughter. Every book ends with this note to the grown-up reading it.</p>
+  </div>
+  
 <article class="letter" aria-labelledby="letter-h">
   <img class="letter-icon" src="images/logo-icon.jpg" alt="" width="360" height="360">
   <h2 id="letter-h">A note from Peanut's Dad</h2>
   <p>These books started at our fish tank. My daughter would sit in her high chair right beside it, her eyes following every fish as it swam past the corals.</p>
 <p>I wanted more of those moments, sitting close and wondering about the world together, so I started writing them down.</p>
-<p>She's still little. I hope she grows up curious about everything, close to the people who love her, and sure that every question is worth asking.</p>
-<p>I wrote these books for her, and for every grown-up who wants that same moment with a little one. You don't need to know the answers. Just sit close, point at the pictures, and say, “I want to know too.”</p>
-  <p class="letter-sign"><span>Peanut's Dad</span></p>
+  <p class="letter-more"><a class="btn" href="letter.html">Read the whole note</a></p>
 </article>
 </div></section>
 
-<section class="section tight"><div class="wrap">
-  <h2>Made for reading out loud</h2>
-  <div class="trio">
-    <div class="item"><h3>A rhyme that bounces</h3><p>Short, singable lines that little ones learn by heart, so they can "read" along before they can read.</p></div>
-    <div class="item"><h3>One small lesson</h3><p>Colours, shapes, opposites, the weather, the five senses. Each book teaches one idea and never feels like a lesson.</p></div>
-    <div class="item"><h3>Grown-ups hiding in plain sight</h3><p>You never see Mummy, Daddy, Poppy, Nanny or Grandma's faces, only their traces: a hand, big shoes, round sunglasses. Ask your child who they think it is.</p></div>
+<section class="section reveal"><div class="wrap">
+  <div class="gift">
+    <div>
+      <p class="kicker">A gift idea</p>
+      <h2>A book for every grandparent</h2>
+      <p>There's a Poppy book, a Nanny book and a Grandma book, so every grandparent can give the one that's about them. Read it together on the next visit, or send it straight to the grandkids.</p>
+    </div>
+    <div class="gp-row">
+      <a class="gp" href="books/out-on-poppys-boat.html"><img class="cover" src="images/b2-cover.jpg" alt="Front cover of Out on Poppy's Boat" width="900" height="900" loading="lazy"><span>The Poppy book</span></a>
+      <a class="gp" href="books/the-rock-pool.html"><img class="cover" src="images/b3-cover.jpg" alt="Front cover of The Rock Pool" width="900" height="900" loading="lazy"><span>The Nanny book</span></a>
+      <a class="gp" href="books/the-flower-farm.html"><img class="cover" src="images/b6-cover.jpg" alt="Front cover of The Flower Farm" width="900" height="900" loading="lazy"><span>The Grandma book</span></a></div>
   </div>
 </div></section>
 
-<section class="section"><div class="wrap">
+<section class="section reveal" id="letters"><div class="wrap">
   <div class="signup">
     <div>
       <h2>Letters from Peanut's Dad</h2>
@@ -168,12 +181,14 @@
 <footer class="site-foot">
   <div class="wrap">
     <div>
-      <p><strong>Peanut Wants to Know</strong><br>Picture books by Peanut's Dad, published by Peanut's Dad Books.</p>
+      <img class="foot-mark" src="images/logo-icon.jpg" alt="" width="360" height="360" loading="lazy">
+      <p><strong>Peanut Wants to Know</strong><br>Rhyming picture books for ages 2 to 5, by Peanut's Dad. Published by Peanut's Dad Books.</p>
       <p class="fine">&copy; <span id="year">2026</span> Peanut's Dad Books. Written in Australia.</p>
     </div>
     <nav aria-label="Footer">
       <a href="books.html">The Books</a>
       <a href="letter.html">A Note from Peanut's Dad</a>
+      <a href="read-together.html">Read Together</a>
       <a href="share.html">Contact</a>
       <a href="privacy.html">Privacy</a>
     </nav>

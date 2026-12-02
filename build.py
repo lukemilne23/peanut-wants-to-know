@@ -1,7 +1,7 @@
 """Builds the Peanut Wants to Know website from src/ into docs/ (what GitHub Pages publishes).
 Run: python3 build.py
 Every page shares one header and footer, so a change here updates the whole site."""
-import pathlib, shutil
+import pathlib, shutil, re
 
 ROOT = pathlib.Path(__file__).parent
 SRC, DIST = ROOT / "src", ROOT / "docs"  # GitHub Pages publishes the docs folder
@@ -91,15 +91,15 @@ NOTE_LAST = [  # approved 27 Nov (D119), wording updated 1 Dec (D135), Book 10 o
 ]
 
 
-def cover(b, cls="cover", lazy=True):
+def cover(b, cls="cover", lazy=True, root=""):
     """Real cover if the image exists, otherwise a painted title card."""
     path = SRC / "images" / f"{b['id']}-cover.jpg"
     ld = ' loading="lazy"' if lazy else ""
     if path.exists():
-        return f'<img class="{cls}" src="images/{b["id"]}-cover.jpg" alt="Front cover of {b["title"]}" width="900" height="900"{ld}>'
+        return f'<img class="{cls}" src="{root}images/{b["id"]}-cover.jpg" alt="Front cover of {b["title"]}" width="900" height="900"{ld}>'
     colour = next(s["colour"] for s in SETS if s["id"] == b["set"])
     return (f'<div class="{cls} card-cover" style="--set:{colour}" role="img" aria-label="{b["title"]}, cover coming soon">'
-            f'<img src="images/logo-icon.jpg" alt="" width="360" height="360"{ld}>'
+            f'<img src="{root}images/logo-icon.jpg" alt="" width="360" height="360"{ld}>'
             f'<span class="badge">{b["lesson"]}</span><span class="cc-title">{b["title"]}</span><span class="cc-by">by Peanut\'s Dad</span></div>')
 
 
@@ -131,41 +131,80 @@ def verse_line(t):
     return t
 
 
-def look_inside(b):
+def look_inside(b, root=""):
     items = INSIDE.get(b["id"], [])
     items = [it for it in items if (SRC / "images" / f"{b['id']}-page{it[0]}.jpg").exists()]
     if not items:
         return ""
     cards = "".join(f"""
       <figure class="peek">
-        <img src="images/{b['id']}-page{n}.jpg" alt="A page from {b['title']}, {where.lower()}" width="1000" height="1000" loading="lazy">
+        <img src="{root}images/{b['id']}-page{n}.jpg" alt="A page from {b['title']}, {where.lower()}" width="1000" height="1000" loading="lazy">
         <figcaption><span class="peek-where">{where}</span><span class="verse">{'<br>'.join(verse_line(l) for l in lines)}</span></figcaption>
       </figure>""" for n, where, lines in items)
-    return f'<div class="inside"><p class="look-label">A look inside</p><div class="peeks">{cards}</div></div>'
+    return f'<section class="inside reveal" aria-label="A look inside"><h2 class="look-h">A look inside</h2><div class="peeks">{cards}</div></section>'
 
 
-def look_inside_old(b):
-    pages = [p for p in (1, 2) if (SRC / "images" / f"{b['id']}-page{p}.jpg").exists()]
-    if not pages:
-        return ""
-    imgs = "".join(f'<img src="images/{b["id"]}-page{p}.jpg" alt="A page from {b["title"]}" width="1000" height="1000" loading="lazy">' for p in pages)
-    return f'<p class="look-label">A look inside</p><div class="look">{imgs}</div>'
+# ---------------- Release dates and book pages (redesign, 2 Dec) ----------------
+# 2 Dec (Luke): the Sea Set arrives in January 2027. Every other book says "Coming soon".
+# Once a book's Amazon link is pasted into site.js, its chip disappears and the buy buttons show.
+RELEASE = {"b1": "January 2027", "b2": "January 2027", "b3": "January 2027"}
+
+
+def slug(b):
+    return re.sub(r"[^a-z0-9]+", "-", b["title"].lower().replace("'", "")).strip("-")
+
+
+for _b in BOOKS:
+    _b["slug"] = slug(_b)
+    _b["href"] = f"books/{_b['slug']}.html"
+
+
+def set_of(b):
+    return next(x for x in SETS if x["id"] == b["set"])
 
 
 def status_chip(b):
-    # 28 Nov (Luke): no "Finished" tag; only books still being made get a tag
-    return "" if b["status"] == "ready" else '<span class="chip making">Coming soon</span>'
+    # 28 Nov (Luke): no "Finished" tag. 2 Dec: the Sea Set shows its month.
+    when = RELEASE.get(b["id"])
+    text = f"Coming {when}" if when else "Coming soon"
+    return f'<span class="chip making" data-soon="{b["id"]}">{text}</span>'
 
+
+def buy_block(b, root=""):
+    when = RELEASE.get(b["id"])
+    soon = f"Coming to Amazon in {when}." if when else "Coming to Amazon soon."
+    return f"""
+      <div class="buy-block" data-buy="{b['id']}">
+        <div class="buy-live" hidden>
+          <a class="btn" data-book="{b['id']}" data-store="au">Buy on Amazon.com.au</a>
+          <a class="btn alt" data-book="{b['id']}" data-store="us">Buy on Amazon.com</a>
+        </div>
+        <p class="buy-soon"><strong>{soon}</strong> <a href="{root}index.html#letters">Get a note from Peanut's Dad when it's out</a></p>
+      </div>"""
+
+
+def card(b, root="", show_title=True, lazy=True):
+    """A book card: cover, badge and tag. The cover already carries the title."""
+    t = f'<span class="card-title">{b["title"]}</span>' if show_title else ""
+    return f"""
+        <a class="bcard" href="{root}{b['href']}" aria-label="{b['title']}, Book {b['n']}">
+          <span class="bcover">{cover(b, 'cover', lazy, root)}</span>
+          {t}
+          <span class="bmeta"><span class="badge">{b['lesson']}</span>{status_chip(b)}</span>
+        </a>"""
 
 
 HAT_SVG = '<svg class="o" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="24" r="14" fill="#2A9DB5"/><path d="M12 20c3-2 6 1 9-1s5 3 8 1" stroke="#8DBF6A" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M5 17c0-9 7-14 15-14s15 5 15 14c-5 2-25 2-30 0z" fill="#D6336C"/></svg>'
 
+MENU_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'
 
-def page(slug, title, desc, body):
+
+def page(slug_, title, desc, body, root="", current=None):
+    current = current or slug_
     nav = "\n".join(
-        f'<a href="{href}"{" aria-current=\"page\"" if href == slug else ""}>{label}</a>' for href, label in NAV)
-    full_title = "Peanut Wants to Know" if slug == "index.html" else f"{title} | Peanut Wants to Know"
-    canon = SITE + "/" + ("" if slug == "index.html" else slug)
+        f'<a href="{root}{href}"{" aria-current=\"page\"" if href == current else ""}>{label}</a>' for href, label in NAV)
+    full_title = "Peanut Wants to Know" if slug_ == "index.html" else f"{title} | Peanut Wants to Know"
+    canon = SITE + "/" + ("" if slug_ == "index.html" else slug_)
     return f"""<!DOCTYPE html>
 <html lang="en-AU">
 <head>
@@ -178,20 +217,22 @@ def page(slug, title, desc, body):
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{SITE}/images/og-card.jpg">
 <meta property="og:type" content="website">
-<link rel="icon" href="images/favicon.png">
+<link rel="icon" href="{root}images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="{root}style.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="Peanut Wants to Know, home">
-      <img class="wordmark" src="images/logo-wordmark.jpg" alt="Peanut Wants to Know" width="720" height="384">
+    <a class="brand" href="{root}index.html" aria-label="Peanut Wants to Know, home">
+      <img class="wordmark" src="{root}images/logo-wordmark.jpg" alt="Peanut Wants to Know" width="720" height="384">
     </a>
-    <nav class="nav" aria-label="Main">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">{MENU_SVG}<span>Menu</span></button>
+    <nav class="nav" id="site-nav" aria-label="Main">
 {nav}
     </nav>
   </div>
@@ -202,26 +243,23 @@ def page(slug, title, desc, body):
 <footer class="site-foot">
   <div class="wrap">
     <div>
-      <p><strong>Peanut Wants to Know</strong><br>Picture books by Peanut's Dad, published by Peanut's Dad Books.</p>
+      <img class="foot-mark" src="{root}images/logo-icon.jpg" alt="" width="360" height="360" loading="lazy">
+      <p><strong>Peanut Wants to Know</strong><br>Rhyming picture books for ages 2 to 5, by Peanut's Dad. Published by Peanut's Dad Books.</p>
       <p class="fine">&copy; <span id="year">2026</span> Peanut's Dad Books. Written in Australia.</p>
     </div>
     <nav aria-label="Footer">
-      <a href="books.html">The Books</a>
-      <a href="letter.html">A Note from Peanut's Dad</a>
-      <a href="share.html">Contact</a>
-      <a href="privacy.html">Privacy</a>
+      <a href="{root}books.html">The Books</a>
+      <a href="{root}letter.html">A Note from Peanut's Dad</a>
+      <a href="{root}read-together.html">Read Together</a>
+      <a href="{root}share.html">Contact</a>
+      <a href="{root}privacy.html">Privacy</a>
     </nav>
   </div>
 </footer>
-<script src="site.js"></script>
+<script src="{root}site.js"></script>
 </body>
 </html>
 """
-
-
-def buy_buttons(b, cls="btn alt"):
-    return (f'<div class="actions buy"><a class="{cls}" data-book="{b["id"]}" data-store="au">Buy on Amazon.com.au</a>'
-            f'<a class="{cls}" data-book="{b["id"]}" data-store="us">Buy on Amazon.com</a></div>')
 
 
 def signup(heading="Letters from Peanut's Dad", text=None):
@@ -229,7 +267,7 @@ def signup(heading="Letters from Peanut's Dad", text=None):
                     "from the art, and a read-together idea for the week. No more than once a month, and you can leave any time.")
     if not FORMS_LIVE:
         return f"""
-<section class="section"><div class="wrap">
+<section class="section reveal" id="letters"><div class="wrap">
   <div class="signup">
     <div>
       <h2>{heading}</h2>
@@ -243,7 +281,7 @@ def signup(heading="Letters from Peanut's Dad", text=None):
   </div>
 </div></section>"""
     return f"""
-<section class="section"><div class="wrap">
+<section class="section reveal" id="letters"><div class="wrap">
   <div class="signup">
     <div>
       <h2>{heading}</h2>
@@ -263,126 +301,165 @@ def signup(heading="Letters from Peanut's Dad", text=None):
 </div></section>"""
 
 
-def letter_block(note=None, heading="A note from Peanut's Dad", hid="letter-h", sign="", kicker=""):
+def letter_block(note=None, heading="A note from Peanut's Dad", hid="letter-h", sign="", kicker="", more=""):
     paras = "\n".join(f"<p>{p}</p>" for p in (note or NOTE))
     k = f'<p class="letter-kicker">{kicker}</p>' if kicker else ""
+    signline = f'<p class="letter-sign">{sign + "<br>" if sign else ""}<span>Peanut\'s Dad</span></p>' if not more else more
     return f"""
 <article class="letter" aria-labelledby="{hid}">
   <img class="letter-icon" src="images/logo-icon.jpg" alt="" width="360" height="360">
   {k}<h2 id="{hid}">{heading}</h2>
   {paras}
-  <p class="letter-sign">{sign + "<br>" if sign else ""}<span>Peanut's Dad</span></p>
+  {signline}
 </article>"""
+
+
+GRAND = [("b2", "Poppy"), ("b3", "Nanny"), ("b6", "Grandma")]
+
+
+def grandparents(root=""):
+    covers = "".join(f"""
+      <a class="gp" href="{root}{BOOKS[int(i[1:]) - 1]['href']}">{cover(BOOKS[int(i[1:]) - 1], 'cover', True, root)}<span>The {who} book</span></a>"""
+                     for i, who in GRAND)
+    return f"""
+<section class="section reveal"><div class="wrap">
+  <div class="gift">
+    <div>
+      <p class="kicker">A gift idea</p>
+      <h2>A book for every grandparent</h2>
+      <p>There's a Poppy book, a Nanny book and a Grandma book, so every grandparent can give the one that's about them. Read it together on the next visit, or send it straight to the grandkids.</p>
+    </div>
+    <div class="gp-row">{covers}</div>
+  </div>
+</div></section>"""
 
 
 # ---------------- Pages ----------------
 
 def home():
-    def mini(b):
-        return f"""
-        <a class="mini" href="books.html#{b['id']}">
-          {cover(b, 'cover')}
-          <span class="mini-title">{b['title']}</span>
-          <span class="mini-meta"><span class="badge">{b['lesson']}</span> {status_chip(b)}</span>
-        </a>"""
-    sets = "\n".join(f"""
-    <div class="set-block">
-      <div class="set-head"><h3>{st['name']}</h3><p>{st['intro']}</p></div>
-      <div class="minis{' single' if len(BY_SET[st['id']]) == 1 else ''}">{''.join(mini(b) for b in BY_SET[st['id']])}</div>
+    shelves = "\n".join(f"""
+    <div class="shelf-block reveal" style="--set:{st['colour']}">
+      <div class="shelf-head"><h3>{st['name']}</h3><p>{st['intro']}</p></div>
+      <div class="shelf{' one' if len(BY_SET[st['id']]) == 1 else ''}">{''.join(card(b, show_title=False) for b in BY_SET[st['id']])}</div>
     </div>""" for st in SETS)
+    perks = [("Ages 2 to 5", "Square paperbacks made for small hands and big laps."),
+             ("A rhyme that bounces", "Short, singable lines little ones learn by heart."),
+             ("One small lesson", "Colours, shapes, opposites, the weather and more."),
+             ("Grown-ups in hiding", "Only their hands, shoes and hats. Who could it be?")]
+    perk_html = "".join(f'<li><strong>{h}</strong><span>{t}</span></li>' for h, t in perks)
     body = f"""
-<section class="hero"><div class="wrap">
-  <div>
-    <p class="kicker">Rhyming picture books for ages 2 to 5</p>
+<section class="hero hero-home"><div class="wrap">
+  <div class="hero-copy">
+    <a class="launch-pill" href="books.html#set-sea"><span class="dot"></span>The Sea Set arrives January 2027</a>
     <h1>Every question is <span class="pinkword">worth asking.</span></h1>
-    <p class="lede">Ten picture books I made for my daughter, for us to sit close and wonder about the world together. Now I'm sharing them with every family who wants those same moments.</p>
+    <p class="lede">Ten rhyming picture books I made for my daughter, for us to sit close and wonder about the world together. Now I'm sharing them with every family who wants those same moments.</p>
     <div class="actions">
-      <a class="btn" href="letter.html">Read my note</a>
-      <a class="btn alt" href="books.html">See the books</a>
+      <a class="btn" href="books.html">See the books</a>
+      <a class="btn alt" href="letter.html">Why I wrote them</a>
     </div>
   </div>
-  <div class="cover-stack" aria-label="Three of the book covers">
-    <img src="images/b4-cover.jpg" alt="The Daintree Rainforest cover" width="900" height="900">
-    <img src="images/b6-cover.jpg" alt="The Flower Farm cover" width="900" height="900">
+  <div class="cover-stack float" aria-label="The three books in the Sea Set">
+    <img src="images/b2-cover.jpg" alt="Out on Poppy's Boat cover" width="900" height="900">
+    <img src="images/b3-cover.jpg" alt="The Rock Pool cover" width="900" height="900">
     <img src="images/b1-cover.jpg" alt="Colours on the Reef cover" width="900" height="900">
   </div>
 </div></section>
 
+<section class="perks-wrap"><div class="wrap"><ul class="perks">{perk_html}</ul></div></section>
+
 <section class="sea"><div class="wrap">
-  <div class="sea-head">
+  <div class="sea-head reveal">
     <h2>Ten books, three sets, and one to keep</h2>
-    <p>Each set has a book with Mummy and Daddy and books with the grandparents, so there's one for every grown-up who reads with Peanut. And in every book she asks the question every small child asks, again and again: <span class="peanut-says refrain">Who is that? I want to <span class="know"><span>K</span><span>N</span><span>O</span><span>W</span><span>!</span></span></span></p>
+    <p>In every book Peanut asks the question every small child asks, again and again: <span class="peanut-says refrain">Who is that? I want to <span class="know"><span>K</span><span>N</span><span>O</span><span>W</span><span>!</span></span></span></p>
   </div>
-  {sets}
+  {shelves}
+  <p class="sea-more reveal"><a class="btn light" href="books.html">Explore all ten books</a></p>
 </div></section>
 
-<section class="section"><div class="wrap letter-wrap">
-{letter_block()}
-</div></section>
-
-<section class="section tight"><div class="wrap">
-  <h2>Made for reading out loud</h2>
-  <div class="trio">
-    <div class="item"><h3>A rhyme that bounces</h3><p>Short, singable lines that little ones learn by heart, so they can "read" along before they can read.</p></div>
-    <div class="item"><h3>One small lesson</h3><p>Colours, shapes, opposites, the weather, the five senses. Each book teaches one idea and never feels like a lesson.</p></div>
-    <div class="item"><h3>Grown-ups hiding in plain sight</h3><p>You never see Mummy, Daddy, Poppy, Nanny or Grandma's faces, only their traces: a hand, big shoes, round sunglasses. Ask your child who they think it is.</p></div>
+<section class="section reveal"><div class="wrap note-split">
+  <div class="note-side">
+    <p class="kicker">At the back of every book</p>
+    <h2>Why a dad wrote ten picture books</h2>
+    <p>I didn't set out to write books to sell. I wanted to make something special for my daughter. Every book ends with this note to the grown-up reading it.</p>
   </div>
+  {letter_block(NOTE[:2], more='<p class="letter-more"><a class="btn" href="letter.html">Read the whole note</a></p>')}
 </div></section>
+{grandparents()}
 {signup()}"""
     return page("index.html", "Home",
                 "Peanut Wants to Know: ten rhyming picture books for ages 2 to 5, written by a dad for his daughter.",
                 body)
 
 
-def book_row(b):
-    action = buy_buttons(b) if b["status"] == "ready" else (
-        '<p class="soon">This one is still being made, and it\'s coming soon.</p>')
-    st = next(x for x in SETS if x["id"] == b["set"])
-    label = st["name"] if b["set"] != "one" else "A book to keep"
-    return f"""
-  <article class="book-row" id="{b['id']}">
-    <div>{cover(b)}</div>
-    <div>
-      <p class="kicker">{label}, Book {b['n']} {status_chip(b)}</p>
-      <h3 class="row-title">{b['title']}</h3>
-      <p class="blurb">{b['lead']}<br><span class="shout">{b['shout']}</span></p>
-      <p>{b['more']}</p>
-      <dl class="facts">
-        <dt>Learning</dt><dd>{b['lesson']}</dd>
-        <dt>Reading with</dt><dd>{b['grownup'].replace('with ', '')}</dd>
-        <dt>Ages</dt><dd>2 to 5</dd>
-      </dl>
-      {action}
-    </div>
-    {look_inside(b)}
-  </article>"""
-
-
 def books():
-    jump = " · ".join(f'<a href="#set-{st["id"]}">{st["name"]}</a>' for st in SETS)
+    tabs = '<a class="tab" href="#all" data-filter="all" aria-pressed="true">All ten</a>' + "".join(
+        f'<a class="tab" href="#set-{st["id"]}" data-filter="{st["id"]}" aria-pressed="false" style="--set:{st["colour"]}">{st["name"].replace("The ", "")}</a>'
+        for st in SETS)
     sets = "\n".join(f"""
-<section class="set-section" id="set-{st['id']}" style="--set:{st['colour']}"><div class="wrap">
+<section class="set-section reveal" id="set-{st['id']}" data-set="{st['id']}" style="--set:{st['colour']}"><div class="wrap">
   <div class="set-banner"><h2>{st['name']}</h2><p>{st['intro']}</p></div>
-  {''.join(book_row(b) for b in BY_SET[st['id']])}
+  <div class="grid{' one' if len(BY_SET[st['id']]) == 1 else ''}">{''.join(card(b) for b in BY_SET[st['id']])}</div>
 </div></section>""" for st in SETS)
     body = f"""
 <section class="page-head"><div class="wrap">
   <h1>The Books</h1>
-  <p class="lede">Each book follows Peanut on one small adventure with her grown-ups. Inside every book you'll find a "Can you find?" page, a moment for your little one to choose their favourite, and my note at the back.</p>
-  <p class="jump">{jump}</p>
-  <p class="fine">Every book is a 36-page paperback, 8.5 &times; 8.5 in. <em>A Long Line of Love</em> runs to 40 pages.</p>
+  <p class="lede">Ten small adventures, each with one of Peanut's grown-ups and one thing to learn. Tap a cover for the story, a look inside and where to buy it.</p>
+  <nav class="tabs" aria-label="Show a set">{tabs}</nav>
 </div></section>
 {sets}
-<section><div class="wrap">
-  <aside class="callout">
-    <h3>A book for every grandparent</h3>
-    <p>Grandparents, these are made for you. There's a Poppy book, a Nanny book and a Grandma book, so you can give the one that's about you. Order through Amazon and send it straight to the grandkids.</p>
-  </aside>
-</div></section>
+<section class="wrap"><p class="fine spec">Every book is a 36-page square paperback, 8.5 &times; 8.5 in. <em>A Long Line of Love</em> runs to 40 pages. Inside each one: a "Can you find?" page, a moment to choose a favourite, and a note from Peanut's Dad.</p></section>
+{grandparents()}
 {signup()}"""
     return page("books.html", "The Books",
                 "All ten Peanut Wants to Know books: the Sea Set, the Wild Australia Set, the Out and About Set, and A Long Line of Love.",
                 body)
+
+
+def book_page(b):
+    r = "../"
+    st = set_of(b)
+    label = st["name"] if b["set"] != "one" else "A book to keep"
+    others = [x for x in BY_SET[b["set"]] if x is not b] or [x for x in BOOKS if x["set"] == "sea"]
+    others_h = f"More from {st['name']}" if b["set"] != "one" else "Start with the Sea Set"
+    i = BOOKS.index(b)
+    prev_b, next_b = BOOKS[i - 1] if i else None, BOOKS[i + 1] if i + 1 < len(BOOKS) else None
+    pn = ""
+    if prev_b:
+        pn += f'<a class="pn prev" href="{prev_b["slug"]}.html"><span>&larr; Book {prev_b["n"]}</span>{prev_b["title"]}</a>'
+    else:
+        pn += '<span></span>'
+    if next_b:
+        pn += f'<a class="pn next" href="{next_b["slug"]}.html"><span>Book {next_b["n"]} &rarr;</span>{next_b["title"]}</a>'
+    body = f"""
+<section class="book-hero" style="--set:{st['colour']}"><div class="wrap">
+  <p class="crumbs"><a href="{r}books.html">The Books</a> <span aria-hidden="true">›</span> <a href="{r}books.html#set-{st['id']}">{label}</a></p>
+  <div class="book-top">
+    <div class="book-cover">{cover(b, 'cover', False, r)}</div>
+    <div class="book-copy">
+      <p class="kicker">{label} · Book {b['n']} {status_chip(b)}</p>
+      <h1>{b['title']}</h1>
+      <p class="blurb">{b['lead']}<br><span class="shout">{b['shout']}</span></p>
+      <p>{b['more']}</p>
+      <dl class="facts">
+        <dt>Learning</dt><dd><span class="badge">{b['lesson']}</span></dd>
+        <dt>Reading with</dt><dd>{b['grownup'].replace('with ', '')}</dd>
+        <dt>Ages</dt><dd>2 to 5</dd>
+        <dt>Format</dt><dd>{'40' if b['id'] == 'b10' else '36'}-page paperback, 8.5 &times; 8.5 in</dd>
+      </dl>
+      {buy_block(b, r)}
+    </div>
+  </div>
+</div></section>
+<div class="wrap">{look_inside(b, r)}</div>
+<section class="section tight reveal"><div class="wrap">
+  <h2 class="more-h">{others_h}</h2>
+  <div class="grid">{''.join(card(x, r) for x in others)}</div>
+  <nav class="prevnext" aria-label="Other books">{pn}</nav>
+</div></section>"""
+    html = page(b["href"], b["title"],
+                f"{b['title']}: a Peanut Wants to Know picture book for ages 2 to 5. {b['lead']}",
+                body, root=r, current="books.html")
+    return html
 
 
 def letter():
@@ -562,6 +639,9 @@ def main():
     pages = {"index.html": home(), "books.html": books(), "letter.html": letter(),
              "meet-peanut.html": meet(), "read-together.html": read_together(),
              "share.html": share(), "privacy.html": privacy()}
+    for b in BOOKS:
+        pages[b["href"]] = book_page(b)
+    (DIST / "books").mkdir(exist_ok=True)
     for name, html in pages.items():
         (DIST / name).write_text(html, encoding="utf-8")
     # sitemap for search engines
@@ -574,7 +654,7 @@ def main():
     # remove working files that shouldn't be published
     for junk in ("australia_path.txt", "map-painted.jpg"):
         (DIST / "images" / junk).unlink(missing_ok=True)
-    print("built:", ", ".join(pages))
+    print("built:", len(pages), "pages")
 
 
 if __name__ == "__main__":

@@ -238,9 +238,8 @@ def page(slug_, title, desc, body, root="", current=None, og="images/og-card.jpg
 <meta property="og:image" content="{SITE}/{og}">
 <meta property="og:type" content="website">
 <link rel="icon" href="{root}images/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="{root}fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{root}fonts/andika-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}style.css">
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -710,6 +709,21 @@ def share():
                 body)
 
 
+def not_found():
+    body = f"""
+<section class="hero inner-hero"><div class="wrap">
+  <div>
+    <p class="kicker">Page not found</p>
+    <h1>Who is that? <span class="pinkword">I want to know!</span></h1>
+    <p class="lede">Peanut looked everywhere, under every rock and behind every tree, but this page isn't here. It may have moved, or the link might have a little typo.</p>
+    <div class="actions"><a class="btn" href="/index.html">Go to the home page</a> <a class="btn alt" href="/books.html">See the books</a></div>
+  </div>
+  <div class="hero-art">{critter('crab', 'at-tr', '/')}<img class="art" src="/images/b3-page1.jpg" alt="Peanut crouching by a rock pool, peeking at a little crab" width="1000" height="888"></div>
+</div></section>"""
+    # absolute paths, because GitHub shows this page at whatever address was mistyped
+    return page("404.html", "Page not found", "This page isn't here.", body, root="/")
+
+
 def privacy():
     body = f"""
 <section class="page-head"><div class="wrap narrow">
@@ -720,8 +734,7 @@ def privacy():
   <h2>What we collect</h2>
   <ul class="list">
     <li><strong>Letters from Peanut's Dad:</strong> your first name (optional) and email, and the fact that you said yes to emails.</li>
-    <li><strong>Share Your Story:</strong> your first name, email, town if you give it, which book, your message, and whether we may quote you.</li>
-    <li><strong>Basic site statistics:</strong> pages viewed and rough location by country, with no advertising tracking.</li>
+    <li><strong>Story sharing (on the Contact page, once it opens):</strong> your first name, email, town if you give it, which book, your message, and whether we may quote you.</li>
   </ul>
   <p>The books and this site are for families. We never ask for a child's name, age, photo or any other details about a child. Please don't send them.</p>
   <h2>How we use it</h2>
@@ -730,7 +743,9 @@ def privacy():
   <p>Our email service and form service store the details on our behalf. Some of these services keep data outside Australia. We don't sell, rent or share your details with anyone else. Buying a book happens on Amazon, under Amazon's own privacy policy.</p>
   <h2>Your choices</h2>
   <p>Every email has an unsubscribe link. You can ask to see, correct or delete what we hold about you by emailing us, and we'll reply within 30 days. If you're not happy with how we've handled your information, you can contact the Office of the Australian Information Commissioner at oaic.gov.au.</p>
-  <p class="fine">Last updated November 2026.</p>
+  <h2>No tracking</h2>
+  <p>This site doesn't use advertising trackers, analytics or third-party cookies, and the fonts and pictures are served from the site itself. Browsing it doesn't share anything about you with anyone.</p>
+  <p class="fine">Last updated December 2026.</p>
 </div></section>"""
     return page("privacy.html", "Privacy",
                 "How Peanut's Dad Books handles the details you share on this website.", body)
@@ -745,7 +760,9 @@ def main():
              "contact.html": share(), "privacy.html": privacy()}
     for b in BOOKS:
         pages[b["href"]] = book_page(b)
+    not_found_html = not_found()
     (DIST / "books").mkdir(exist_ok=True)
+    (DIST / "404.html").write_text(not_found_html, encoding="utf-8")
     (DIST / "share.html").write_text('<!DOCTYPE html><meta charset="utf-8"><title>Contact | Peanut Wants to Know</title>'
                                      '<meta http-equiv="refresh" content="0; url=contact.html"><link rel="canonical" href="' + SITE + '/contact.html">'
                                      '<a href="contact.html">Contact Peanut\'s Dad</a>', encoding="utf-8")

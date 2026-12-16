@@ -1,10 +1,11 @@
 /* Homepage draft 2: one loop drives the cover stage.
+   Each set gets a long, still hold, so wherever you stop scrolling the page looks finished.
    Beats, in units of u (0 = top of the stage; each whole number is one painting):
-     k+0.60 – k+0.95   painting k parts along its hand-cut edge; painting k+1 settles from 1.12
-     k-0.12 – k+0.12   set k's words come in; its title letters bounce up
-     k+0.02 – k+0.40   set k's covers fall out of the painting into the band, one after another
-     k+0.62 – k+0.80   set k's words leave (the last set stays)
-     0.45   – 0.70     the wordmark fades and the small hat appears in the header           */
+     k+0.60 – k+0.74   set k's words and covers fade out (the last set stays)
+     k+0.64 – k+0.90   painting k parts along its hand-cut edge; the next painting settles
+     k-0.26 – k-0.08   set k's words come in; its covers rise into place one after another
+     k-0.08 – k+0.60   hold: nothing moves except one creature crossing the painting
+     0.45   – 0.70     the wordmark fades and the small hat appears in the header          */
 (() => {
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const range = (v, a, b) => clamp((v - a) / (b - a));
@@ -49,59 +50,54 @@
     if (reduced && Math.abs(u - lastU) < 0.0004) return;
     lastU = u;
     const t = performance.now() / 1000;
-    const fall = innerWidth < 768 ? 22 : 42;
 
     // Paintings part, the next one settles
     paints.forEach((el, k) => {
-      const part = k < N - 1 ? smooth(range(u, k + 0.6, k + 0.95)) : 0;
+      const part = k < N - 1 ? out3(range(u, k + 0.64, k + 0.9)) : 0;
+      el.classList.toggle('parting', part > 0 && part < 1);
       const [L, R] = el._halves;
-      L.style.transform = part ? `translate3d(${-part * 60}%,0,0) rotate(${-part * 5}deg)` : '';
-      R.style.transform = part ? `translate3d(${part * 60}%,0,0) rotate(${part * 5}deg)` : '';
-      const settle = k === 0 ? 1 : out3(range(u, k - 0.4, k + 0.15));
-      el.style.transform = `scale(${lerp(1.12, 1, settle)})`;
+      L.style.transform = part ? `translate3d(${-part * 60}%,0,0) rotate(${-part * 4}deg)` : '';
+      R.style.transform = part ? `translate3d(${part * 60}%,0,0) rotate(${part * 4}deg)` : '';
+      const settle = k === 0 ? 1 : out3(range(u, k - 0.4, k + 0.05));
+      el.style.transform = `scale(${lerp(1.08, 1, settle)})`;
       el.style.visibility = part >= 0.999 || u < k - 0.45 ? 'hidden' : 'visible';
-      // Creatures swim or fly across, faster than the painting moves (the near layer)
+      // One creature crosses slowly along the bottom of the painting
       el._crits.forEach((c, j) => {
-        const x = range(u, k - 0.35 + j * 0.18, k + 0.9 + j * 0.18);
-        const bob = reduced ? 0 : Math.sin(t * 2 + j) * 6;
-        c.style.transform = `translate3d(${lerp(108, -30, x)}vw, ${bob}px, 0)`;
-        c.style.top = j % 2 ? '14%' : '58%';
+        const x = range(u, k - 0.3, k + 0.75);
+        const bob = reduced ? 0 : Math.sin(t * 2 + j) * 5;
+        c.style.transform = `translate3d(${lerp(104, -24, x)}vw, ${bob}px, 0)`;
       });
     });
 
     // Badge text follows the painting in view
-    const idx = clamp(Math.floor(u + 0.25), 0, N - 1);
+    const idx = clamp(Math.floor(u + 0.3), 0, N - 1);
     if (idx !== badgeIdx && BADGES[idx]) {
       badgeIdx = idx;
       badgeText.innerHTML = BADGES[idx];
-      badge.classList.remove('pop'); void badge.offsetWidth; badge.classList.add('pop');
+      if (!reduced) { badge.classList.remove('pop'); void badge.offsetWidth; badge.classList.add('pop'); }
     }
 
     // Wordmark hands over to the header hat
     const m = 1 - range(u, 0.45, 0.7);
     mark.style.opacity = String(m);
-    mark.style.transform = `translate3d(0, ${-(1 - m) * 30}px, 0)`;
+    mark.style.transform = `translate3d(0, ${-(1 - m) * 24}px, 0)`;
     const on = u > 0.62;
     if (on !== topOn) { topOn = on; top.classList.toggle('on', on); }
 
-    // The band: words in and out, letters bounce, covers fall into place
+    // The band: one set at a time, a short fade between, then a long hold
     blocks.forEach((b) => {
       const k = b._k;
-      const tin = k === 0 ? 1 : out3(range(u, k - 0.2, k + 0.02));
-      const tout = k === N - 1 ? 0 : range(u, k + 0.66, k + 0.8);
+      const tin = k === 0 ? 1 : out3(range(u, k - 0.26, k - 0.08));
+      const tout = k === N - 1 ? 0 : range(u, k + 0.6, k + 0.74);
       const o = tin * (1 - tout);
       b.style.opacity = String(o);
       b.style.visibility = o > 0.01 ? 'visible' : 'hidden';
-      b.style.transform = `translate3d(0, ${(1 - tin) * 28 - tout * 28}px, 0)`;
+      b.style.transform = o >= 0.999 ? '' : `translate3d(0, ${(1 - tin) * 14 - tout * 10}px, 0)`;
       if (k === 0) return;
-      b._letters.forEach((l, i) => {
-        const e = back(range(u, k - 0.2 + i * 0.014, k + 0.02 + i * 0.014));
-        l.style.transform = e >= 1 ? '' : `translate3d(0, ${(1 - e) * 0.9}em, 0) rotate(${(1 - e) * -12}deg)`;
-      });
       b._covers.forEach((c, i) => {
-        const e = out3(range(u, k - 0.1 + i * 0.07, k + 0.22 + i * 0.07));
-        c.style.transform = e >= 1 ? '' : `translate3d(0, ${-(1 - e) * fall}vh, 0) rotate(${(1 - e) * (i - 1) * 9}deg)`;
-        c.style.opacity = String(clamp(e * 3));
+        const e = out3(range(u, k - 0.22 + i * 0.03, k - 0.06 + i * 0.03));
+        c.style.opacity = String(e);
+        c.style.transform = e >= 0.999 ? '' : `translate3d(0, ${(1 - e) * 18}px, 0) scale(${0.94 + 0.06 * e})`;
       });
     });
   }

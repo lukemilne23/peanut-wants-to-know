@@ -23,10 +23,10 @@ LIVE = "https://peanutwantstoknow.com"
 STAGE = [
     dict(id="intro", img="band-beach.jpg", pos="48% 60%", critters=[],
          alt="An empty beach with small footprints leading to the water and a pink bucket hat left on a towel"),
-    dict(id="sea", img="set-sea.webp", pos="30% 45%", critters=["clownfish", "starfish"],
+    dict(id="sea", img="set-sea.webp", pos="30% 45%", critters=["clownfish"],
          question="Who lives under the sea?",
          alt="Peanut in her snorkel mask swimming beside a big green sea turtle"),
-    dict(id="wild", img="set-wild.webp", pos="34% 40%", critters=["butterfly", "frog"],
+    dict(id="wild", img="set-wild.webp", pos="34% 40%", critters=["butterfly"],
          question="Who is out in the wild?",
          alt="Peanut in her pink hat watching a flock of green budgies fly past"),
     dict(id="out", img="set-out.webp", pos="26% 45%", critters=["giraffe"],
@@ -76,7 +76,7 @@ def set_block(k, st, item):
         act = f'<a class="pill buy" href="{e(url)}">{"Buy it" if single else "Buy the set of 3"}</a>'
     else:
         act = f'<a class="pill" href="#letters">Tell me when {"it" if single else "the set"} is out</a>'
-    note = "" if single else '<span class="fine">Sold together as a set of 3. Bundle price to come.</span>'
+    note = "" if single else '<span class="fine">Sold as a set of 3. Bundle price to come.</span>'
     covers = "".join(
         f'<a class="drop" href="{LIVE}/{b["href"]}" style="--i:{i}">{cover_img(b)}'
         f'<span class="lesson">{e(b["lesson"])}</span></a>' for i, b in enumerate(bs))
@@ -84,7 +84,7 @@ def set_block(k, st, item):
     <div class="blk" data-k="{k}" id="set-{st['id']}">
       <div class="blk-words">
         <p class="kick">{label}</p>
-        <h2 class="title">{letters(st['name'])}</h2>
+        <h2 class="title">{e(st['name'])}</h2>
         <p class="ask">{e(item['question'])}</p>
         <p class="intro">{e(st['intro'])}</p>
         <div class="act">{act}{note}</div>
@@ -120,8 +120,8 @@ def painting(k, item):
                    for j, c in enumerate(item["critters"]))
     return f"""
       <div class="paint" data-k="{k}" role="img" aria-label="{e(item['alt'])}">
-        <div class="half l" style="clip-path:{left}">{pic}</div>
-        <div class="half r" style="clip-path:{right}">{pic}</div>
+        <div class="half l"><div class="cut" style="clip-path:{left}">{pic}</div></div>
+        <div class="half r"><div class="cut" style="clip-path:{right}">{pic}</div></div>
         {crit}
       </div>"""
 

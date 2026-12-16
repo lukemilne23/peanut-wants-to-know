@@ -37,6 +37,16 @@ STAGE = [
          alt="Peanut stirring a mixing bowl in a sunny kitchen beside an old recipe book"),
 ]
 
+# Phones (16 Dec, Luke chose option 1): no pinned stage. Each set is its own section with a square
+# picture from inside the book, framed so the faces show. (source, crop box or None, creature sticker)
+PHONE = {
+    "intro": ("b1-page1.jpg", None, None),
+    "sea": ("b1-turtle.jpg", None, "clownfish"),
+    "wild": ("b4-page1.jpg", None, "frog"),
+    "out": ("b7-page1.jpg", None, "lion"),
+    "one": ("set-one.webp", (0, 0, 830, 830), None),
+}
+
 # Set bundles are planned (16 Dec, Luke) but not priced. Paste a link here when one exists and the
 # button switches from "Tell me when" to "Buy the set of 3". Never type a price that isn't real.
 BUNDLE_URL = {"sea": "", "wild": "", "out": "", "one": ""}
@@ -91,6 +101,47 @@ def set_block(k, st, item):
       </div>
       <div class="covers n{len(bs)}">{covers}</div>
     </div>"""
+
+
+def phone_sections():
+    out = []
+    for k, it in enumerate(STAGE):
+        src, _, crit = PHONE[it["id"]]
+        badge = ("10 books<br>3 sets + 1 to keep" if k == 0 else badge_text(B.SETS[k - 1]["id"]))
+        load = 'fetchpriority="high"' if k == 0 else 'loading="lazy"'
+        art = (f'<img class="art" src="img/m-{it["id"]}.webp" width="900" height="900" alt="{e(it["alt"])}" '
+               f'decoding="async" {load}>')
+        mark = '<img class="mmark" src="img/wordmark.webp" alt="Peanut Wants to Know" width="692" height="326">' if k == 0 else ""
+        sticker = f'<img class="mcrit" src="img/{crit}.webp" alt="" width="240" height="240" loading="lazy">' if crit else ""
+        if k == 0:
+            words = f"""<p class="kick">Rhyming picture books for ages 2 to 5</p>
+        <h1 class="title hero"><span class="q">Who is that?</span> {letters("I want to KNOW!", "pink")}</h1>
+        <p class="intro show">Ten books: three sets of three, and one to keep. Written by a dad for his daughter, to read aloud and wonder about together.</p>"""
+        else:
+            st = B.SETS[k - 1]
+            bs = books_in(st["id"])
+            single = len(bs) == 1
+            when = B.RELEASE.get(bs[0]["id"], "soon")
+            n3 = sum(1 for x in B.SETS if len(books_in(x["id"])) > 1)
+            label = (f"Book {bs[0]['n']}" if single else f"Set {k} of {n3}") + f" &middot; Coming {e(when)}"
+            url = BUNDLE_URL.get(st["id"])
+            act = (f'<a class="pill buy" href="{e(url)}">{"Buy it" if single else "Buy the set of 3"}</a>' if url
+                   else f'<a class="pill" href="#letters">Tell me when {"it" if single else "the set"} is out</a>')
+            note = "" if single else '<p class="fine">Sold as a set of 3. Bundle price to come.</p>'
+            covers = "".join(f'<a href="{LIVE}/{b["href"]}" style="--i:{i}">{cover_img(b)}</a>' for i, b in enumerate(bs))
+            words = f"""<p class="kick">{label}</p>
+        <h2 class="title">{e(st['name'])}</h2>
+        <p class="ask">{e(it['question'])}</p>
+        <div class="mcovers n{len(bs)}">{covers}</div>
+        <div class="act">{act}</div>{note}"""
+        out.append(f"""
+  <section class="mset" data-m="{k}">
+    <div class="mart">{art}{mark}{sticker}<div class="badge mb" aria-hidden="true"><span>{badge}</span></div></div>
+    <div class="mband">
+        {words}
+    </div>
+  </section>""")
+    return '<div class="mstack">' + "".join(out) + "\n</div>"
 
 
 def wave(seed, n=26, amp=3.6):
@@ -195,6 +246,8 @@ def page():
   </div>
 </section>
 
+{phone_sections()}
+
 <section class="shelf" aria-labelledby="shelf-h">
   <div class="wrap">
     <h2 id="shelf-h" data-reveal>All ten, set by set</h2>
@@ -247,6 +300,16 @@ def images():
             if x.width > w:
                 x = x.resize((w, round(x.height * w / x.width)), Image.LANCZOS)
             x.save(img / f"p-{it['id']}-{tag}.webp", "WEBP", quality=78, method=6)
+    for it in STAGE:
+        f, box, crit = PHONE[it["id"]]
+        x = Image.open(src / f).convert("RGB")
+        if box:
+            x = x.crop(box)
+        side = min(x.size)
+        x = x.crop(((x.width - side) // 2, (x.height - side) // 2, (x.width + side) // 2, (x.height + side) // 2))
+        x.resize((900, 900), Image.LANCZOS).save(img / f"m-{it['id']}.webp", "WEBP", quality=80, method=6)
+        if crit:
+            shutil.copy(src / "critters" / f"{crit}.webp", img / f"{crit}.webp")
     for b in B.BOOKS:
         x = Image.open(src / f"{b['id']}-cover.jpg").convert("RGB").resize((600, 600), Image.LANCZOS)
         x.save(img / f"{b['id']}-cover.webp", "WEBP", quality=80, method=6)

@@ -41,7 +41,15 @@
 
   let lastU = -1, badgeIdx = 0, topOn = false;
 
+  const phone = matchMedia('(max-width: 767px)');
+  document.querySelectorAll('.bounce').forEach((w) => w.querySelectorAll('.l').forEach((l, i) => l.style.setProperty('--i', i)));
+
   function render() {
+    if (phone.matches) {
+      const on = scrollY > innerHeight * 0.6;
+      if (on !== topOn) { topOn = on; top.classList.toggle('on', on); }
+      return;
+    }
     const r = stage.getBoundingClientRect();
     const vh = innerHeight;
     if (r.bottom < -vh || r.top > vh) return;
@@ -118,6 +126,12 @@
     if (lenis) lenis.scrollTo(el, { duration: 1.4 });
     else if (el === 0) scrollTo(0, 0); else el.scrollIntoView();
   }));
+
+  // Phone sections: badge, creature and covers arrive as each set scrolls in
+  const mio = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('is-in'); mio.unobserve(e.target); }
+  }), { threshold: 0.3 }) : null;
+  document.querySelectorAll('.mset').forEach((el) => (mio ? mio.observe(el) : el.classList.add('is-in')));
 
   // Reveals below the stage
   const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => {

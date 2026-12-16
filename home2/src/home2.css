@@ -82,7 +82,7 @@ a { color: inherit; }
 .title.hero { font-size: clamp(38px, 6vw, 96px); line-height: .98; }
 .title .q { display: block; }
 .bounce { display: inline-block; padding-right: .1em; }
-.bounce .w { display: inline-block; white-space: nowrap; }
+.bounce .w { display: inline-block; white-space: nowrap; padding-right: .08em; }
 .l { display: inline-block; }
 .pink { color: var(--pink-text); }
 .ask { margin: 10px 0 0; font: 600 clamp(19px, 1.7vw, 25px)/1.2 'Fredoka', sans-serif; color: var(--pink-text); }
@@ -169,4 +169,45 @@ a { color: inherit; }
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
   .js .blk[data-k="0"] .l, .cue::after, .badge.pop { animation: none; }
   .drop, .blk { transition: none; }
+}
+
+/* ---------- Phones: stacked sets, ordinary scrolling (16 Dec, option 1) ---------- */
+/* The pinned giant cover is for desktop. On a phone each set is its own section: a square page
+   from inside the book (faces always in frame), then the navy band. Nothing holds the scroll. */
+.mstack { display: none; }
+@media (max-width: 767px) {
+  .stage { display: none; }
+  .mstack { display: block; }
+  .shelf { display: none; }
+  .js .top:not(.on) .hat { opacity: 0; }
+}
+.mset { background: var(--navy); }
+.mart { position: relative; }
+.mart .art { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.mmark { position: absolute; top: 14px; left: 14px; width: 46%; height: auto; filter: drop-shadow(0 3px 6px rgb(255 255 255 / .45)); }
+.badge.mb { top: auto; bottom: -34px; right: 18px; width: 92px; padding: 10px; border-width: 3px; z-index: 3; }
+.badge.mb span { font-size: 11.5px; }
+.mcrit { position: absolute; z-index: 3; left: 18px; bottom: -30px; width: 74px; height: auto; filter: drop-shadow(0 6px 10px rgb(0 0 0 / .25)); }
+.mband { padding: 48px 20px 44px; }
+.mband .title { font-size: clamp(28px, 8vw, 34px); }
+.mband .title.hero { font-size: clamp(36px, 10.5vw, 46px); }
+.mband .ask { font-size: 19px; margin-top: 8px; }
+.mband .intro.show { display: block; font-size: 17px; }
+.mcovers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 20px; }
+.mcovers.n1 { grid-template-columns: minmax(0, 44%); }
+.mcovers img { width: 100%; height: auto; aspect-ratio: 1; border-radius: 6px; box-shadow: 0 8px 18px rgb(0 0 0 / .35); }
+.mband .act { margin-top: 20px; }
+.mband .fine { margin: 12px 0 0; font-size: 13px; }
+
+/* Small touches as each set arrives; the scroll itself is never held */
+.js .mset .badge.mb { transform: scale(.6) rotate(-12deg); opacity: 0; transition: transform .7s var(--pop), opacity .3s; }
+.js .mset .mcrit { transform: translateY(16px) rotate(-14deg) scale(.7); opacity: 0; transition: transform .8s var(--pop) .15s, opacity .3s .15s; }
+.js .mset .mcovers a { display: block; transform: translateY(18px); opacity: 0; transition: transform .7s var(--ease), opacity .7s var(--ease); transition-delay: calc(.12s + var(--i) * 90ms); }
+.js .mset.is-in .badge.mb, .js .mset.is-in .mcrit, .js .mset.is-in .mcovers a { transform: none; opacity: 1; }
+.js .mset.is-in .mcrit { animation: wiggle 1.2s ease-in-out 1s 2; }
+@keyframes wiggle { 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
+.js .mset[data-m="0"] .l { animation: hop .9s var(--pop) both; animation-delay: calc(.35s + var(--i) * 45ms); }
+@media (prefers-reduced-motion: reduce) {
+  .js .mset .badge.mb, .js .mset .mcrit, .js .mset .mcovers a { transform: none; opacity: 1; transition: none; animation: none; }
+  .js .mset[data-m="0"] .l { animation: none; }
 }
